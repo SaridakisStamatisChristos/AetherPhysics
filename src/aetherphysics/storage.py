@@ -61,7 +61,7 @@ def seal(run, output_dir):
         np.savez(stage / "trajectory.npz", **{k: getattr(run, k) for k in fields})
         (stage / "events.jsonl").write_bytes(b"".join(x + b"\n" for x in run.events))
         (stage / "diagnostics.json").write_bytes(
-            canonical({"reason": run.reason, "solver": run.solver_diagnostics})
+            canonical({"reason": run.reason, "solver": dict(run.solver_diagnostics)})
         )
         (stage / "metrics.json").write_bytes(
             canonical(

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from collections.abc import Mapping
 from threading import Condition, Event
 from types import MappingProxyType
 from uuid import uuid4
@@ -143,7 +144,10 @@ class RunRecord:
     penetration: np.ndarray | None = None
     constraint_error: np.ndarray | None = None
     run_id: str = field(default_factory=lambda: uuid4().hex)
-    solver_diagnostics: dict = field(default_factory=dict)
+    solver_diagnostics: Mapping[str, float | int] = field(default_factory=dict)
+
+    def __post_init__(self):
+        object.__setattr__(self, "solver_diagnostics", MappingProxyType(dict(self.solver_diagnostics)))
 
 
 def run_point(config, on_progress=None, cancel_token=None, sample_sink=None):

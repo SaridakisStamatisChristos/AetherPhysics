@@ -985,6 +985,11 @@ class Studio(W.QMainWindow):
             self.metrics.text()
             + f"\nEnergy: {run.energy[0]:.6g} → {run.energy[-1]:.6g}\nWork residual: {m['work'].get('residual', 'unavailable')}"
         )
+        if self.project.project_id == "coupled":
+            mode_info = analyze(run, ["modes"])["modes"]
+            if mode_info["support"] == "supported":
+                frequencies = ", ".join(f"{w:.4g}" for w in mode_info["angular_frequencies"])
+                self.metrics.setText(self.metrics.text() + f"\nModal angular frequencies: {frequencies}")
         if self.project.project_id == "spring" and len(self.project.bodies) == 1:
             body = self.project.bodies[0]
             springs = [f for f in self.project.forces if f.type == "spring_anchor"]

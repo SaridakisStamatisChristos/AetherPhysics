@@ -27,6 +27,7 @@ def simulate(scene, output_dir=None, on_progress=None, cancel_token=None):
 
 def analyze(run, metrics=None):
     from .analysis import invariants, orbital_elements, period, summarize_observable
+    from .metrics import metric_record
 
     project = Project.model_validate_json(run.config.project_bytes)
     unit = "J" if project.units == "SI" else "1"
@@ -119,6 +120,13 @@ def analyze(run, metrics=None):
                 "final": float(a[-1]),
                 "units": "kg m²/s" if project.units == "SI" else "1",
             }
+        elif key == "modes":
+            from .oscillators import modal_analysis
+
+            try:
+                result[key] = {"support": "supported", **modal_analysis(run)}
+            except SimulationError as e:
+                result[key] = {"support": "unsupported", "reason": str(e)}
         elif key == "orbit":
             try:
                 result[key] = {"support": "supported", **orbital_elements(run)}
@@ -128,7 +136,7 @@ def analyze(run, metrics=None):
             result[key] = {}
             for probe in project.probes:
                 try:
-                    result[key][probe.id] = summarize_observable(run, probe.body, probe.quantity)
+                    result[key][probe.id] = {"support": "estimated", **summarize_observable(run, probe.body, probe.quantity)}
                 except SimulationError as e:
                     result[key][probe.id] = {"support": "unsupported", "reason": str(e)}
         elif key == "period":
@@ -142,4 +150,9 @@ def analyze(run, metrics=None):
             }
         else:
             result[key] = {"support": "unsupported"}
+    for key in result:
+        if key == "probes":
+            result[key] = {name: metric_record(value, len(run.time), name) for name, value in result[key].items()}
+        else:
+            result[key] = metric_record(result[key], len(run.time))
     return result

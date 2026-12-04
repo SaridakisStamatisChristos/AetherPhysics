@@ -5,12 +5,15 @@ from .core import CancelToken, RunConfig, RunControl, RunRecord
 from .experiments import sweep, sweep_grid
 from .exports import bundle, export, import_bundle
 from .journal import recover_journal
+from .metrics import Metric
+from .migration import migrate_project, steps_for_duration
 from .sdk import analyze, simulate
 from .storage import load_run, state_digest
 
 __all__ = [
     "CancelToken",
     "Capabilities",
+    "Metric",
     "Project",
     "RunConfig",
     "RunControl",
@@ -27,6 +30,8 @@ __all__ = [
     "load_run",
     "observable",
     "recover_journal",
+    "migrate_project",
+    "steps_for_duration",
     "simulate",
     "state_digest",
     "sweep",
