@@ -140,8 +140,14 @@ def spring_polyline(a, b, turns=12):
 def bounds(project, q, angles=None, trajectory=None):
     pts = [np.asarray(q).reshape(-1, 2)]
     if trajectory is not None:
-        flat = trajectory.reshape(-1, 2)
-        pts.append(np.stack((flat.min(axis=0), flat.max(axis=0))))
+        # Include swept geometry, not only body centers; rotations cannot crop a corner.
+        low, high = trajectory.min(axis=0), trajectory.max(axis=0)
+        for i,b in enumerate(sorted(project.bodies,key=lambda x:x.id)):
+            if b.kind == "static":
+                continue
+            g=getattr(b,"geometry",None)
+            radius = g.radius if isinstance(g,Circle) else max(np.linalg.norm(v) for v in g.vertices) if isinstance(g,Polygon) else max(np.linalg.norm(g.a),np.linalg.norm(g.b))+g.radius if isinstance(g,Segment) else .05
+            pts.append(np.stack((low[i]-radius,high[i]+radius)))
     for item in primitives(project, q, angles):
         if item["kind"] in ("circle", "point"):
             pts.extend(

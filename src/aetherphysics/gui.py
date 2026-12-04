@@ -1163,7 +1163,7 @@ class Studio(W.QMainWindow):
             contacts=self.contact_index.get(i, [])[:100],
         )
         self.timeline.setText(
-            f"Replay · {t:.4f} s / {r.time[-1]:.4f} s · {r.status}"
+            f"Replay · {t:.4f} / {r.time[-1]:.4f} {'s' if self.project.units == 'SI' else '(normalized)'} · {r.status}"
             + (" · causal saved contact state" if r.angle is not None else "")
         )
         if self.cursor is not None:
@@ -1213,7 +1213,7 @@ class Studio(W.QMainWindow):
             contacts=self.contact_index.get(i, [])[:100],
         )
         self.timeline.setText(
-            f"Replay · {t:.4f} s / {r.time[-1]:.4f} s"
+            f"Replay · {t:.4f} / {r.time[-1]:.4f} {'s' if self.project.units == 'SI' else '(normalized)'} · {r.status}"
             + (" · causal sample" if a is not None else "")
         )
         if self.cursor is not None:

@@ -1,4 +1,4 @@
-from .analysis import compare_runs, convergence, observable
+from .analysis import compare_phase, compare_runs, convergence, observable, sinusoid_fit
 from .capabilities import Capabilities
 from .contracts import Project, SimulationError, ValidationReport, load_project, validate
 from .core import CancelToken, RunConfig, RunControl, RunRecord
@@ -22,7 +22,9 @@ __all__ = [
     "ValidationReport",
     "analyze",
     "bundle",
+    "compare_phase",
     "compare_runs",
+    "sinusoid_fit",
     "convergence",
     "export",
     "import_bundle",
