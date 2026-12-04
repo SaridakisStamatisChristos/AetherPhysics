@@ -22,17 +22,25 @@ def doctor():
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="aetherphysics")
     sub = parser.add_subparsers(dest="command",required=True)
-    for cmd in ["doctor","validate","run","analyze","schema"]:
+    for cmd in ["doctor","validate","run","analyze","schema","gui"]:
         p = sub.add_parser(cmd)
         p.add_argument("--json",action="store_true")
         if cmd in ["validate","run","analyze"]:
             p.add_argument("path")
+        if cmd=="gui":
+            p.add_argument("path",nargs="?")
         if cmd=="run":
             p.add_argument("--out",required=True)
         if cmd=="analyze":
             p.add_argument("--metric",action="append")
     a = parser.parse_args(argv)
     try:
+        if a.command=="gui":
+            try:
+                from .gui import main as gui_main
+            except ImportError as e:
+                raise SimulationError("DEPENDENCY_UNAVAILABLE","install aetherphysics[gui]") from e
+            return gui_main(a.path)
         if a.command=="doctor":
             result=doctor()
         elif a.command=="schema":
