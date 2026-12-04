@@ -33,7 +33,9 @@ def analyze(run, metrics=None):
     selected = metrics or ["energy", "momentum", "work"]
     result = {}
     for key in selected:
-        if key == "energy":
+        if key == "solver":
+            result[key] = {"support": "supported", "method": project.solver.method, **run.solver_diagnostics}
+        elif key == "energy":
             result[key] = {
                 "units": unit,
                 "support": "supported",
@@ -95,6 +97,8 @@ def analyze(run, metrics=None):
                     run.energy[-1] - run.energy[0] - run.external_work[-1] + run.dissipation[-1]
                 ),
             }
+        elif key in ("com", "angular_momentum") and not run.config.mass.sum() > 0:
+            result[key] = {"support": "unsupported", "reason": "no massive dynamic body"}
         elif key == "com":
             c, _ = invariants(run)
             result[key] = {

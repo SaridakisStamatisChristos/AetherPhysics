@@ -10,7 +10,7 @@ from uuid import uuid4
 import numpy as np
 
 from .contracts import Project, SimulationError, canonical
-from .mechanics import evaluate, fixed_step
+from .mechanics import compile_evaluator, fixed_step
 
 
 def immutable(a):
@@ -143,6 +143,7 @@ class RunRecord:
     penetration: np.ndarray | None = None
     constraint_error: np.ndarray | None = None
     run_id: str = field(default_factory=lambda: uuid4().hex)
+    solver_diagnostics: dict = field(default_factory=dict)
 
 
 def run_point(config, on_progress=None, cancel_token=None, sample_sink=None):
@@ -156,8 +157,10 @@ def run_point(config, on_progress=None, cancel_token=None, sample_sink=None):
     t = 0.0
     status, reason = "COMPLETED", None
 
+    force_model = compile_evaluator(project, config.index, m)
+
     def diagnostic(t, y):
-        return evaluate(project, config.index, m, y[0], y[1], t)
+        return force_model(y[0], y[1], t)
 
     def rhs(t, y):
         f, _, _, _ = diagnostic(t, y)

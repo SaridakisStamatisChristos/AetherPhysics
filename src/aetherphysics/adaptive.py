@@ -18,6 +18,9 @@ def run_adaptive(config, on_progress=None, cancel_token=None, sample_sink=None):
     y = np.concatenate((config.initial.reshape(-1), [0.0, 0.0]))
     times, samples = [], []
     energies = []
+    nfev = 0
+    accepted_steps = 0
+    segments = 0
     component_atol = np.concatenate(
         (
             np.full(2 * n, s.position_atol or s.atol),
@@ -46,20 +49,23 @@ def run_adaptive(config, on_progress=None, cancel_token=None, sample_sink=None):
             return
         q, v = z[:-2].reshape(2, n, 2)
         _, u, _, _ = diag(t, z)
+        energy = float(0.5 * np.sum(m[:,None] * v**2) + u)
+        if not np.isfinite(energy):
+            raise SimulationError("NUMERIC_FAILURE", "nonfinite adaptive energy")
         if sample_sink is not None:
             sample_sink(
                 {
                     "time": t,
                     "position": q,
                     "velocity": v,
-                    "energy": float(0.5 * np.sum(m[:, None] * v**2) + u),
+                    "energy": energy,
                     "momentum": np.sum(m[:, None] * v, axis=0),
                     "external_work": z[-2],
                     "dissipation": z[-1],
                 },
                 events,
             )
-        energies.append(float(0.5 * np.sum(m[:, None] * v**2) + u))
+        energies.append(energy)
         times.append(float(t))
         samples.append(z.copy())
 
@@ -120,6 +126,9 @@ def run_adaptive(config, on_progress=None, cancel_token=None, sample_sink=None):
                     dense_output=True,
                     events=None if floor is None else [crossing(i) for i in range(n)],
                 )
+                nfev += result.nfev
+                accepted_steps += len(result.t) - 1
+                segments += 1
                 if not result.success or result.sol is None:
                     raise SimulationError("NUMERIC_FAILURE", result.message)
                 actual = float(result.t[-1])
@@ -158,4 +167,5 @@ def run_adaptive(config, on_progress=None, cancel_token=None, sample_sink=None):
         immutable(z[:, -1]),
         reason,
         tuple(events),
+        solver_diagnostics={"segments": segments, "rhs_evaluations": nfev, "accepted_steps": accepted_steps, "max_step": s.dt, "atol_position": s.position_atol or s.atol, "atol_velocity": s.velocity_atol or s.atol, "atol_work": s.work_atol or s.atol},
     )

@@ -57,8 +57,8 @@ aetherphysics sweep spring.json --parameter forces.s1.k --values 1,4,9 --out swe
 
 The installed catalogue includes spring, coupled and damped oscillators,
 driven motion, pendulum, free fall, projectile with and without drag, binary
-and elliptic orbits, three-body motion, collision, billiards, incline and
-stack. Each is editable as a typed scene rather than a hard-coded animation.
+and elliptic orbits, three-body motion, collision, billiards, incline, sliding friction, two-link pendulum,
+Newton's cradle and stack. Each is editable as a typed scene rather than a hard-coded animation.
 Use the gallery in the desktop or `examples copy` in the CLI.
 
 ## Recovery and grid experiments
@@ -92,6 +92,10 @@ No paid APIs, cloud runtime, Blender or mandatory GPU. No application license
 has been assigned by the implementer. The repository is a development
 candidate until the mandatory release evidence is complete. Do not equate
 offscreen Qt CI with hands-on desktop acceptance.
+
+## Dependency provenance
+
+See [dependency evidence](docs/dependencies.md) and [the committed project schema](schemas/project-v1.json).
 
 ## Verification
 

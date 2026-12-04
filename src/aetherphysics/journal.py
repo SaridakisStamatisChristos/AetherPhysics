@@ -9,6 +9,7 @@ import shutil
 import zipfile
 from dataclasses import replace
 from pathlib import Path
+import tempfile
 from uuid import uuid4
 
 import numpy as np
@@ -19,12 +20,16 @@ from .storage import FIELDS, MAX_BYTES, RIGID_FIELDS, file_hash, seal
 
 
 def atomic_bytes(path, data):
-    tmp = path.with_name(path.name + ".tmp")
-    with tmp.open("wb") as stream:
-        stream.write(data)
-        stream.flush()
-        os.fsync(stream.fileno())
-    os.replace(tmp, path)
+    fd, name = tempfile.mkstemp(prefix=".write-", dir=path.parent)
+    tmp = Path(name)
+    try:
+        with os.fdopen(fd, "wb") as stream:
+            stream.write(data)
+            stream.flush()
+            os.fsync(stream.fileno())
+        os.replace(tmp, path)
+    finally:
+        tmp.unlink(missing_ok=True)
 
 
 class Journal:

@@ -10,7 +10,7 @@ from pathlib import Path
 
 from .contracts import Project, SimulationError, canonical
 from .sdk import analyze, simulate
-from .storage import seal, state_digest
+from .storage import state_digest
 
 ALLOWED = {
     "bodies": {"mass", "inertia", "angle", "angular_velocity"},
@@ -81,7 +81,7 @@ def sweep(scene, parameter, values, output_dir=None, cancel_token=None):
         row = {"index": i, "value": value}
         try:
             p = parameterized(scene, parameter, value)
-            run = simulate(p, cancel_token=cancel_token)
+            run = simulate(p, output_dir=root, cancel_token=cancel_token)
             row.update(
                 status=run.status,
                 digest=state_digest(run),
@@ -89,7 +89,7 @@ def sweep(scene, parameter, values, output_dir=None, cancel_token=None):
                 metrics=analyze(run, ["energy", "period"]),
             )
             if root is not None:
-                paths.append({"index": i, "path": seal(run, root).name})
+                paths.append({"index": i, "path": run.run_id})
             if run.status == "CANCELLED":
                 status = "CANCELLED"
         except (SimulationError, ValueError) as e:
