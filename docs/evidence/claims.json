@@ -2,30 +2,35 @@
   {
     "claim": "v1.0 readiness",
     "status": "UNVERIFIED",
-    "decision": "NO-GO: original predicates still partly evidenced"
+    "decision": "NO-GO: residual predicates and final exact-head CI"
   },
   {
     "claim": "Windows/Ubuntu release portability",
-    "status": "PARTIAL",
-    "evidence": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47315215250",
-    "limitations": "All six lanes passed on 4726e93; later Windows hostname audit false positive fixed in 613c07d; exact final head not certified."
+    "status": "VERIFIED",
+    "evidence": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47319964126",
+    "scope": "Six successful lanes on 5b5249340ebb728c6019cc3d900352f78c58afdf; later candidate pending"
   },
   {
     "claim": "Runnable scientific development candidate",
     "status": "VERIFIED",
-    "evidence": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47315785492",
-    "scope": "133 tests passed on a21939c; not complete handoff compliance"
+    "evidence": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47320525263",
+    "scope": "170 passed on 7b714da0afb16fe1d41dba1f4d808d4e428bcd6a"
   },
   {
     "claim": "Independent mutation checks",
     "status": "VERIFIED",
-    "evidence": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47314706060",
-    "scope": "Three mutations rejected at 98ee2af"
+    "evidence": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47319178865",
+    "scope": "Three rejected on ea91d2b; later exact-head assurance pending"
   },
   {
     "claim": "Reference-host performance",
     "status": "PARTIAL",
-    "evidence": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47314706060",
-    "limitations": "Hosted runner, not specified physical host; rigid median 5.101 s vs 5 s; later workloads pending."
+    "evidence": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47319178865",
+    "limitations": "Hosted runner not specified physical host. Rigid 5.212 s vs 5 s; baseline 759c651 passed 4.416 s. Preserve both measurements."
+  },
+  {
+    "claim": "Commercial/enterprise/comparative SOTA",
+    "status": "UNVERIFIED",
+    "limitations": "Application license not assigned; comparative external benchmark absent; enterprise services outside desktop scope."
   }
 ]
