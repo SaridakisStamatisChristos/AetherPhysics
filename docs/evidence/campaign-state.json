@@ -1,7 +1,7 @@
 {
   "branch": "feature/aetherphysics-v1",
   "base": "f2c41592e43f7e159bee9450597a0c5d7956753e",
-  "evaluated_candidate": "0d00a8f2797983e9e51a3d2cf88a4ee94f9eb59e",
+  "evaluated_candidate": "40b2a64fee47cc138f24bb472bce99662f0f8d59",
   "latest_code_candidate": "5ba6335bcc4e1ccf2697e9f60f06ef6dc6747215",
   "phase": "Residual A–F implementation complete where executable; native and visual assurance closure",
   "completed": [
@@ -26,6 +26,7 @@
     "D4",
     "D5",
     "F1",
+    "F2",
     "F3",
     "F4"
   ],
@@ -35,7 +36,6 @@
     "E3",
     "E4",
     "E5",
-    "F2",
     "F5"
   ],
   "remaining": [
@@ -44,10 +44,9 @@
     "E3",
     "E4",
     "E5",
-    "F2",
     "F5"
   ],
   "release_decision": "NO-GO for certified v1.0; remaining physical desktop, reference-host and exact-head evidence",
-  "next_action": "Verify exact-head CI including native Qt plugin startup; inspect full-size visual artifacts; collect physical reference-host and actual desktop evidence using docs/native-desktop-acceptance.md. Do not merge without authorization.",
+  "next_action": "Rerun corrected native XCB dependency lane and final exact-head CI; review current full-size desktop artifacts; collect physical reference-host and desktop acceptance evidence. Do not merge without authorization.",
   "deferred": "G–L"
 }

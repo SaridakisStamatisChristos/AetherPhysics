@@ -753,9 +753,14 @@
         "run": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47326600399",
         "tested_sha": "0788bff48383337e4aa19caa453d52d4eafc5fa7",
         "scope": "Six completed successful Windows/Ubuntu release lanes including the new persisted export and installed command tests before GUI smoke and sample override."
+      },
+      {
+        "run": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47327451868",
+        "tested_sha": "5ba6335bcc4e1ccf2697e9f60f06ef6dc6747215",
+        "scope": "Windows native Qt hosted startup success; Ubuntu native XCB plugin failed to initialize even with cursor library installed. Additional XCB/XKB runtime dependencies and ldd diagnostic added; no native Linux pass claimed yet."
       }
     ],
-    "limitations": "Linked-removal cancel/confirm/undo, resize and installed GUI startup exercised. Human-operated Windows/Ubuntu desktop still unobserved; latest native platform-plugin CI pending."
+    "limitations": "Physical desktop procedure remains unobserved on both OS; Linux native dependency repair awaiting CI."
   },
   {
     "id": "E2",
@@ -900,9 +905,14 @@
         "run": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47326600399",
         "tested_sha": "0788bff48383337e4aa19caa453d52d4eafc5fa7",
         "scope": "Six completed successful Windows/Ubuntu release lanes including the new persisted export and installed command tests before GUI smoke and sample override."
+      },
+      {
+        "run": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47327161819",
+        "tested_sha": "0d00a8f2797983e9e51a3d2cf88a4ee94f9eb59e",
+        "scope": "Real 100,000-sample Studio linked plot/seek/render workload: 122.230 ms descriptive p95 (10 trials) vs 250 ms target, hosted runner."
       }
     ],
-    "limitations": "Full statistics and impulse preservation verified; explicit 100k saved-sample override preserves default and 2 GiB cap. Actual linked Studio benchmark and physical reference host pending."
+    "limitations": "Actual Studio hosted workload passes target; physical reference host unverified. Final sealed-record benchmark pending."
   },
   {
     "id": "E5",
@@ -994,9 +1004,9 @@
   },
   {
     "id": "F2",
-    "status": "PARTIAL",
+    "status": "VERIFIED",
     "predicate": "XML parser accepts SVG, no external URLs/scripts; vector primitives rather than full embedded screenshot for scene and standard line plots; PNG dimensions correct; compare world-to-pixel landmarks within 2 px; gallery of at least six exported scientific plates reviewed for no label overlaps and readable scales.",
-    "candidate_sha": "7b714da0afb16fe1d41dba1f4d808d4e428bcd6a",
+    "candidate_sha": "875a25a1a5f117cd627b26a204fc50f0088d2d18",
     "evidence": [
       {
         "run": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47309971694",
@@ -1042,9 +1052,14 @@
         "run": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47321175093",
         "tested_sha": "89f4375faa81e02a362fee2046d70d350f169152",
         "scope": "Reviewed all ten desktop and six plate images via actual CI contact sheets; full-resolution review remains separate."
+      },
+      {
+        "run": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47326843191",
+        "tested_sha": "875a25a1a5f117cd627b26a204fc50f0088d2d18",
+        "scope": "Model visual review of all six individual original-resolution 1280x720 plate previews; original PNG digests emitted in CI. Readable scales/units/status, no obstructing label overlap; equal-aspect whitespace intentional. SVG and pixel checks already passed."
       }
     ],
-    "limitations": "SVG/PNG independent checks and six actual plate contact-sheet review passed. Full-resolution review pending; new pipeline emits original-size review previews with original PNG SHA."
+    "limitations": "Visual review by assistant, not independent human certification; JPEG previews preserve dimensions; original PNG hashes recorded. Coupled collinear spring geometry overlaps by design; scientific notation on energy axes is readable but compact."
   },
   {
     "id": "F3",
@@ -1199,8 +1214,18 @@
         "run": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47321175093",
         "tested_sha": "89f4375faa81e02a362fee2046d70d350f169152",
         "scope": "Reviewed all ten desktop and six plate images via actual CI contact sheets; full-resolution review remains separate."
+      },
+      {
+        "run": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47328191002",
+        "tested_sha": "40b2a64fee47cc138f24bb472bce99662f0f8d59",
+        "scope": "Exact-head source quality passed."
+      },
+      {
+        "run": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47328190914",
+        "tested_sha": "40b2a64fee47cc138f24bb472bce99662f0f8d59",
+        "scope": "Exact-head scoped test workflow passed."
       }
     ],
-    "limitations": "Six-lane earlier matrix green; 176 scoped tests green; exact-head source formatting diagnostic passed after formatting. Final exact-head matrix, full-size review and physical native reference evidence pending. No thresholds relaxed."
+    "limitations": "Native Linux startup failed on current candidate. Runtime dependency remediation awaits fresh matrix; physical desktop/reference-host evidence and remaining E-gates unverified."
   }
 ]

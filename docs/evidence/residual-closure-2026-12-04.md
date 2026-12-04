@@ -27,3 +27,21 @@ glyphs and dashed force arrows distinguish vector classes without hue alone.
 No human-operated native desktop, specified physical machine, owner license,
 external sibling integration, or comparative SOTA claim is inferred. Native
 collector is executable but has not been run on the specified physical host.
+
+### Observed follow-up
+
+- 176 scoped tests and source quality passed on `40b2a64f` (runs 47328190914, 47328191002).
+- Run 47327161819 measured actual 100k Studio plot/seek/render p95 122.230 ms vs 250 ms (hosted, ten trials); rigid 4.484 s median, MP4 50.922 s median. Physical reference host unverified.
+- F2: reviewed six separate full-size 1280x720 previews from successful run 47326843191. All scales, units and status readable, no obstructing text overlap. Equal-aspect whitespace is intentional; the collinear coupled spring geometry overlaps by construction. Original PNG hashes follow.
+
+| Plate | Original PNG SHA-256 |
+|---|---|
+| Binary | `53491daf488ea8b12af566d29052c0350e76715cc25f8f8cb49e84dea82c3be3` |
+| Collision | `c3446a3363b7aee9917cffbb4ca3cdff91a456234aab868457305692d3e4956e` |
+| Coupled | `a15da3121cd1aa7fe24e723a57ec1a8ac0904944edc487397587d1364705961a` |
+| Incline | `294bf0c9692a079513315bb545646492889b8e1989bac5b690ba6ddd795624d2` |
+| Projectile | `6aadd1754c4f74ae0a6c1316955670464183a434dcd3a085d256ad51fcb99e40` |
+| Spring | `47a3d81eff0a60390df0269b101330fec590491465fb8401c2e1e640e30f7cc9` |
+
+- Native Windows Qt hosted smoke succeeded; native Ubuntu Qt/XCB startup failed in runs 47327451868 and 47328190904. Qt's generic cursor message occurred despite cursor installed. Added full XKB/XCB runtime dependencies and explicit dynamic-linker diagnostic rather than weaken or remove the check. New matrix required. No physical native desktop claim.
+- Gate inventory: 24/30 verified; E1–E5 and F5 partial.

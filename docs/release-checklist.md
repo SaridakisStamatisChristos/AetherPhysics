@@ -30,3 +30,6 @@ Use [native desktop acceptance](native-desktop-acceptance.md) to collect native
 measurements and reviewer observations. Hosted CI and Xvfb are not a physical
 reference machine. Benchmark misses must be reported, not silently waived.
 G–L are excluded. Application license remains owner-selected.
+
+
+Follow-up: F2 verified by full-resolution model review of six scientific plates (run 47326843191). E4 hosted actual 100k Studio benchmark passed (122.230 ms p95, run 47327161819); reference host remains unverified. Native Linux Qt dependency check failed on previous candidate; remediation and rerun required. Current inventory: 24/30 verified, E1–E5 and F5 partial. See `docs/evidence/gates.json` for authoritative state.
