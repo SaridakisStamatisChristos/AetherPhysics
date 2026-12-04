@@ -291,7 +291,9 @@ class Canvas(W.QWidget):
             if kind in ("circle", "point", "polygon"):
                 pen(palette["text"])
                 center = pt(item["center"])
-                labels.append((0, C.QPointF(center.x() + 10, center.y() - 9), item["id"], palette["text"]))
+                labels.append(
+                    (0, C.QPointF(center.x() + 10, center.y() - 9), item["id"], palette["text"])
+                )
         if self.config is not None and np.sum(self.config.mass) > 0:
             com = np.sum(self.q * self.config.mass[:, None], axis=0) / np.sum(self.config.mass)
             center = pt(com)
@@ -312,7 +314,13 @@ class Canvas(W.QWidget):
                 arrow(origin, normal * 24 / self.scale, "#edb76b", "n")
                 jt = payload["tangent_impulse_on_a"]
                 if abs(jt) > 1e-12:
-                    arrow(origin, tangent * np.sign(jt) * 18 / self.scale, "#df8be9", "t", C.Qt.PenStyle.DotLine)
+                    arrow(
+                        origin,
+                        tangent * np.sign(jt) * 18 / self.scale,
+                        "#df8be9",
+                        "t",
+                        C.Qt.PenStyle.DotLine,
+                    )
         vmax = float(np.max(np.linalg.norm(self.v, axis=1)))
         vscale = 65 / (max(1.0, vmax) * self.scale)
         for q, v in zip(self.q, self.v):
