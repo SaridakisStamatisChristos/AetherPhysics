@@ -1,7 +1,7 @@
 # Acceptance checkpoint
 
-Development candidate. 23/30 original acceptance predicates evidenced on tested
-revisions; seven remain partial. No hard thresholds changed. Do not merge or
+Development candidate. 24/30 original acceptance predicates evidenced on tested
+revisions; six remain partial. No hard thresholds changed. Do not merge or
 tag without authorization.
 
 ## Observed evidence
@@ -13,7 +13,7 @@ tag without authorization.
 - [Ten desktop and six plate contact-sheet previews](https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47321175093) reviewed on 89f4375f.
 
 See [gate ledger](evidence/gates.json) for unchanged predicates and raw evidence.
-A1–D5, F1, F3 and F4 have observed closure evidence; final integrated candidate
+A1–D5, F1–F4 have observed closure evidence; final integrated candidate
 CI remains necessary.
 
 ## Remaining acceptance
@@ -21,9 +21,8 @@ CI remains necessary.
 - E1: actual Windows/Ubuntu human-operated desktop, exact-head native Qt startup.
 - E2: physical reference-host cancellation timing.
 - E3: latest full-resolution screenshot review and glyph regression.
-- E4: actual 100k linked Studio benchmark and physical reference-host p95.
+- E4: physical reference-host p95 (hosted actual 100k benchmark passed).
 - E5: human accessibility and intentional-action review.
-- F2: full-resolution scientific plate review.
 - F5: exact-head CI, final evidence consolidation and authorization.
 
 Use [native desktop acceptance](native-desktop-acceptance.md) to collect native

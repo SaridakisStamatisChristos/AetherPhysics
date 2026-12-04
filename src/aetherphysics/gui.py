@@ -196,6 +196,7 @@ class Canvas(W.QWidget):
         palette = PALETTES[self.project.display.theme]
         p.fillRect(self.rect(), G.QColor(palette["background"]))
         cam = self.camera()
+        labels = []
 
         def pt(v):
             return C.QPointF(*cam.project(*v))
@@ -228,7 +229,7 @@ class Canvas(W.QWidget):
             for side in (-1, 1):
                 p.drawLine(C.QPointF(*tip), C.QPointF(*(tip - 9 * direction + side * 4 * normal)))
             if label and length >= 16:
-                p.drawText(C.QPointF(*(tip + 8 * normal + 3 * direction)), label)
+                labels.append((2, C.QPointF(*(tip + 8 * normal + 3 * direction)), label, color))
 
         lo = cam.inverse(0, self.height())
         hi = cam.inverse(self.width(), 0)
@@ -290,14 +291,14 @@ class Canvas(W.QWidget):
             if kind in ("circle", "point", "polygon"):
                 pen(palette["text"])
                 center = pt(item["center"])
-                p.drawText(C.QPointF(center.x() + 10, center.y() - 9), item["id"])
+                labels.append((0, C.QPointF(center.x() + 10, center.y() - 9), item["id"], palette["text"]))
         if self.config is not None and np.sum(self.config.mass) > 0:
             com = np.sum(self.q * self.config.mass[:, None], axis=0) / np.sum(self.config.mass)
             center = pt(com)
             pen(palette["text"], 1.5)
             p.drawLine(C.QPointF(center.x() - 7, center.y()), C.QPointF(center.x() + 7, center.y()))
             p.drawLine(C.QPointF(center.x(), center.y() - 7), C.QPointF(center.x(), center.y() + 7))
-            p.drawText(C.QPointF(center.x() + 9, center.y() + 15), "COM")
+            labels.append((1, C.QPointF(center.x() + 9, center.y() + 15), "COM", palette["text"]))
         for contact in self.contacts:
             payload = contact["payload"]
             normal = np.asarray(payload["normal_a_to_b"])
@@ -311,7 +312,7 @@ class Canvas(W.QWidget):
                 arrow(origin, normal * 24 / self.scale, "#edb76b", "n")
                 jt = payload["tangent_impulse_on_a"]
                 if abs(jt) > 1e-12:
-                    arrow(origin, tangent * np.sign(jt) * 18 / self.scale, "#df8be9", "t")
+                    arrow(origin, tangent * np.sign(jt) * 18 / self.scale, "#df8be9", "t", C.Qt.PenStyle.DotLine)
         vmax = float(np.max(np.linalg.norm(self.v, axis=1)))
         vscale = 65 / (max(1.0, vmax) * self.scale)
         for q, v in zip(self.q, self.v):
@@ -329,7 +330,24 @@ class Canvas(W.QWidget):
                 force_label = f"  |  Force: {fscale * self.scale:.1f} px/{'N' if self.project.units == 'SI' else 'normalized unit'}"
             except (ValueError, RuntimeError, ArithmeticError, SimulationError):
                 force_label = "  |  Force unavailable"
+        # Place body IDs first, then COM and vector labels. Preserve arrow geometry;
+        # avoid overlapping text and keep dense secondary glyphs in the legend.
+        occupied = []
+        metrics = G.QFontMetricsF(p.font())
+        area = C.QRectF(3, 24, max(0, self.width() - 6), max(0, self.height() - 56))
+        for _, anchor, label, color in sorted(labels, key=lambda item: item[0]):
+            for dx, dy in ((0, 0), (12, -15), (12, 15), (-32, -15), (-32, 15), (28, 0), (-48, 0)):
+                baseline = anchor + C.QPointF(dx, dy)
+                rect = metrics.boundingRect(label).translated(baseline).adjusted(-2, -2, 2, 2)
+                if area.contains(rect) and not any(rect.intersects(other) for other in occupied):
+                    occupied.append(rect)
+                    p.fillRect(rect, G.QColor(palette["background"]))
+                    pen(color)
+                    p.drawText(baseline, label)
+                    break
         pen(palette["text"])
+        if self.contacts:
+            p.drawText(12, self.height() - 30, "Contacts: n normal (solid) | t tangent (dotted)")
         p.drawText(
             12,
             self.height() - 12,

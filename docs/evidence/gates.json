@@ -856,9 +856,14 @@
         "run": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47321175093",
         "tested_sha": "89f4375faa81e02a362fee2046d70d350f169152",
         "scope": "Reviewed all ten desktop and six plate images via actual CI contact sheets; full-resolution review remains separate."
+      },
+      {
+        "run": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47327452026",
+        "tested_sha": "5ba6335bcc4e1ccf2697e9f60f06ef6dc6747215",
+        "scope": "Full-size assistant visual review of all ten 1280x900 desktop images. Axes and transport visible; stack contact glyph crowding and coincident free-fall vector labels observed."
       }
     ],
-    "limitations": "Independent rendered Hooke-law arrow direction passed; non-color glyphs and accessible labels added. Ten contact-sheet views reviewed; latest full-size visual review and new glyph revision regression pending."
+    "limitations": "Full-size review performed; identified dense label crowding. Prioritized bounded text placement and non-color contact line styles implemented; fresh rendering review required."
   },
   {
     "id": "E4",
@@ -910,9 +915,14 @@
         "run": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47327161819",
         "tested_sha": "0d00a8f2797983e9e51a3d2cf88a4ee94f9eb59e",
         "scope": "Real 100,000-sample Studio linked plot/seek/render workload: 122.230 ms descriptive p95 (10 trials) vs 250 ms target, hosted runner."
+      },
+      {
+        "run": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47327452026",
+        "tested_sha": "5ba6335bcc4e1ccf2697e9f60f06ef6dc6747215",
+        "scope": "Sealed and reloaded actual Studio 100k linked plot/seek/render p95 122.867 ms vs 250 ms; 100-frame desktop p95 18.094 ms vs 50 ms; all hosted benchmark targets passed."
       }
     ],
-    "limitations": "Actual Studio hosted workload passes target; physical reference host unverified. Final sealed-record benchmark pending."
+    "limitations": "Actual sealed-record hosted benchmark passes; physical reference host unverified."
   },
   {
     "id": "E5",

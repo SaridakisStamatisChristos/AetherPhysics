@@ -45,3 +45,5 @@ collector is executable but has not been run on the specified physical host.
 
 - Native Windows Qt hosted smoke succeeded; native Ubuntu Qt/XCB startup failed in runs 47327451868 and 47328190904. Qt's generic cursor message occurred despite cursor installed. Added full XKB/XCB runtime dependencies and explicit dynamic-linker diagnostic rather than weaken or remove the check. New matrix required. No physical native desktop claim.
 - Gate inventory: 24/30 verified; E1–E5 and F5 partial.
+
+- Run 47327452026: all hosted benchmarks passed; sealed/reloaded 100k actual Studio p95 122.867 ms, replay frame p95 18.094 ms, rigid median 4.431 s, MP4 median 51.198 s. Reviewed all ten individual desktop images; stack contact annotations and coincident free-fall vector labels were crowded. Implemented priority-based bounded label placement, background under text, and dotted tangent contact arrows with a legend; new render review required. E3 remains partial.
