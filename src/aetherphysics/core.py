@@ -154,11 +154,15 @@ def run_point(config, on_progress=None, cancel_token=None):
 
     def save(t,y,diag):
         _, u, _, _ = diag
+        energy=float(0.5*np.sum(m[:,None]*y[1]**2)+u)
+        momentum=np.sum(m[:,None]*y[1],axis=0)
+        if not np.isfinite(energy) or not np.isfinite(momentum).all() or not np.isfinite([cumulative_work,cumulative_loss]).all():
+            raise SimulationError("NUMERIC_FAILURE","nonfinite diagnostics")
         times.append(t)
         positions.append(y[0].copy())
         velocities.append(y[1].copy())
-        energies.append(float(0.5*np.sum(m[:,None]*y[1]**2)+u))
-        momenta.append(np.sum(m[:,None]*y[1],axis=0))
+        energies.append(energy)
+        momenta.append(momentum)
         work.append(cumulative_work)
         loss.append(cumulative_loss)
 
@@ -188,6 +192,8 @@ def run_point(config, on_progress=None, cancel_token=None):
             if times[-1] != t:
                 save(t,y,prev)
         except (FloatingPointError,SimulationError) as e:
+            if not times:
+                raise SimulationError(getattr(e,"code","NUMERIC_FAILURE"),str(e)) from e
             status, reason = "FAILED",f"{getattr(e,'code','NUMERIC_FAILURE')}: {e}"
     if not times:
         raise SimulationError("NUMERIC_FAILURE",reason or "initial state invalid")

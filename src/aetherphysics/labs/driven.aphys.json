@@ -34,7 +34,7 @@
       ],
       "k": 4,
       "rest_length": 0,
-      "damping": 0.5
+      "damping": 0
     },
     {
       "id": "drive",
@@ -45,6 +45,12 @@
         0
       ],
       "omega": 2
+    },
+    {
+      "id": "linear_damper",
+      "type": "linear_drag",
+      "body": "m",
+      "c": 0.5
     }
   ],
   "solver": {
