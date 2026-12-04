@@ -221,6 +221,7 @@ class Solver(Model):
     dt: Annotated[Real, Field(ge=1e-12, le=1e6)]
     steps: Annotated[int, Field(ge=1, le=10_000_000)]
     sample_stride: Annotated[int, Field(ge=1, le=10_000_000)] = 1
+    saved_sample_limit: Annotated[int, Field(ge=10_000, le=100_000)] | None = None
     seed: Annotated[int, Field(ge=0, le=2**64 - 1)] = 0
     atol: Positive = 1e-10
     rtol: Positive = 1e-10

@@ -207,31 +207,42 @@ def main():
 
     for name, fn, target in workloads:
         measure(name, fn, target, 3, 10)
-    import pyqtgraph as pg
     from PySide6.QtWidgets import QApplication
 
     from aetherphysics.core import compile_project
     from aetherphysics.gui import Canvas, Studio
 
     app = QApplication.instance() or QApplication([])
-    graph = pg.PlotWidget()
-    graph.resize(1000, 400)
-    graph.show()
-    trace = graph.plot()
-    x = np.arange(100000, dtype=float) * 0.001
-    y = np.sin(x)
-    y[23456] = 10.0
+    # Use the actual Studio plot and linked timeline, not a standalone graph proxy.
+    scene = example("spring").model_dump()
+    scene["solver"].update(steps=99_999, sample_stride=1, saved_sample_limit=100_000)
+    long_run = simulate(Project.model_validate(scene))
+    assert long_run.status == "COMPLETED" and len(long_run.time) == 100_000
+    studio = Studio()
+    studio.resize(1280, 900)
+    studio.show()
+    studio.display_run(long_run)
+    app.processEvents()
+    plot_index = 0
 
     def linked_plot():
-        xx, yy = minmax_envelope(x, y)
-        trace.setData(xx, yy)
+        nonlocal plot_index
+        plot_index = (plot_index + 7123) % len(long_run.time)
+        studio.draw_plot()
+        studio.slider.setValue(plot_index)
         app.processEvents()
-        graph.grab()
-        assert yy.max() == 10.0
-        return {"samples": len(x), "visible": len(yy), "backend": f"Qt {app.platformName()} raster"}
+        studio.plot.grab()
+        studio.canvas.grab()
+        assert studio.canvas.t == long_run.time[plot_index]
+        assert studio.cursor.value() == long_run.time[plot_index]
+        return {
+            "samples": len(long_run.time),
+            "linked_index": plot_index,
+            "backend": f"Qt {app.platformName()} raster",
+        }
 
     measure("linked_plot_100k", linked_plot, 0.25, 3, 10)
-    graph.close()
+    studio.close()
     scene = rigid_workload()
     cfg = compile_project(scene)
     canvas = Canvas()

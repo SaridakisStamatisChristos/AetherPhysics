@@ -232,3 +232,21 @@ def test_qt_force_arrow_against_hooke_law():
     finally:
         canvas.close()
         app.processEvents()
+
+
+def test_explicit_saved_sample_override_preserves_default_and_budget():
+    scene = example("spring")
+    raw = scene.model_dump()
+    assert "saved_sample_limit" not in json.loads(canonical(scene))["solver"]
+    raw["solver"].update(steps=99_999, sample_stride=1)
+    from aetherphysics.contracts import SimulationError
+
+    with pytest.raises(SimulationError, match="sample stride"):
+        compile_project(raw)
+    raw["solver"]["saved_sample_limit"] = 100_000
+    cfg = compile_project(raw)
+    assert cfg.max_samples == 100_000
+    assert json.loads(cfg.project_bytes)["solver"]["saved_sample_limit"] == 100_000
+    raw["solver"]["steps"] = 100_000
+    with pytest.raises(SimulationError, match="sample stride"):
+        compile_project(raw)

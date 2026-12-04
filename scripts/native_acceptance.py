@@ -66,7 +66,7 @@ def main():
         for _ in range(10):
             w.replace_project(Project.model_validate(p))
             w.start()
-            pump(app, lambda: w.control is not None and w.thread is not None)
+            pump(app, lambda: w.control is not None and w.control.tick >= 1000)
             start = time.perf_counter()
             w.cancel()
             pump(app, lambda: w.thread is None)
