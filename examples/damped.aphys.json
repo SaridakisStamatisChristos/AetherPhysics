@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "project_id": "damped",
+  "title": "Damped oscillator",
+  "world": {
+    "gravity": [
+      0,
+      0
+    ]
+  },
+  "bodies": [
+    {
+      "id": "m",
+      "kind": "point",
+      "mass": 1,
+      "position": [
+        1,
+        0
+      ],
+      "velocity": [
+        0,
+        0
+      ]
+    }
+  ],
+  "forces": [
+    {
+      "id": "s",
+      "type": "spring_anchor",
+      "body": "m",
+      "anchor": [
+        0,
+        0
+      ],
+      "k": 4,
+      "rest_length": 0,
+      "damping": 0.5
+    }
+  ],
+  "solver": {
+    "method": "DOP853",
+    "dt": 0.02,
+    "steps": 1500,
+    "sample_stride": 2
+  }
+}

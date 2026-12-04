@@ -5,29 +5,41 @@ from .storage import seal, load_run, state_digest
 
 
 def simulate(scene, output_dir=None, on_progress=None, cancel_token=None):
-    run = run_point(compile_project(scene),on_progress,cancel_token)
+    cfg = compile_project(scene)
+    project = Project.model_validate_json(cfg.project_bytes)
+    if project.solver.method in ("RK45", "DOP853"):
+        from .adaptive import run_adaptive
+        run = run_adaptive(cfg,on_progress,cancel_token)
+    else:
+        run = run_point(cfg,on_progress,cancel_token)
     if output_dir is not None:
         seal(run,output_dir)
     return run
 
 
 def analyze(run, metrics=None):
+    from .analysis import period
+    project = Project.model_validate_json(run.config.project_bytes)
+    unit = "J" if project.units == "SI" else "1"
     selected = metrics or ["energy","momentum","work"]
     result = {}
     for key in selected:
         if key == "energy":
-            result[key] = {"units":"J","support":"supported",
+            result[key] = {"units":unit,"support":"supported",
                            "initial":float(run.energy[0]),"final":float(run.energy[-1]),
                            "minimum":float(run.energy.min()),"maximum":float(run.energy.max())}
         elif key == "momentum":
-            result[key] = {"units":"kg m/s","support":"supported",
+            result[key] = {"units":"kg m/s" if project.units=="SI" else "1","support":"supported",
                            "initial":run.momentum[0].tolist(),"final":run.momentum[-1].tolist()}
         elif key == "work":
-            result[key] = {"units":"J","support":"estimated",
-                           "quadrature":"trapezoid at fixed solver ticks",
+            result[key] = {"units":unit,"support":"estimated",
+                           "quadrature":"adaptive augmented ODE" if project.solver.method in ("RK45","DOP853") else "trapezoid at fixed solver ticks",
                            "external":float(run.external_work[-1]),
                            "dissipation":float(run.dissipation[-1]),
                            "residual":float(run.energy[-1]-run.energy[0]-run.external_work[-1]+run.dissipation[-1])}
+        elif key == "period":
+            value = period(run.time,run.position[:,0,0])
+            result[key] = {"support":"estimated" if value is not None else "unsupported","value":value,"units":"s" if project.units=="SI" else "1","scope":run.config.body_ids[0]+".position.x","algorithm":"midrange upward crossing, median period"}
         else:
             result[key] = {"support":"unsupported"}
     return result

@@ -16,7 +16,7 @@ def doctor():
             "optional":{x:importlib.util.find_spec(x) is not None
                         for x in ["PySide6","pyqtgraph","pymunk","matplotlib"]},
             "ffmpeg":shutil.which("ffmpeg"),"ffprobe":shutil.which("ffprobe"),
-            "supported_runtime":["point fixed step"]}
+            "supported_runtime":["point fixed step","point adaptive RK45/DOP853"]}
 
 
 def main(argv=None):

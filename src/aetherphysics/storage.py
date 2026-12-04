@@ -33,6 +33,9 @@ def state_digest(run):
     h = hashlib.sha256(run.config.project_bytes)
     for key in FIELDS:
         h.update(getattr(run,key).tobytes())
+    h.update(canonical({"status":run.status,"reason":run.reason}))
+    for event in run.events:
+        h.update(event+b"\n")
     return h.hexdigest()
 
 
@@ -47,7 +50,7 @@ def seal(run, output_dir):
     try:
         (stage/"project.json").write_bytes(run.config.project_bytes)
         np.savez(stage/"trajectory.npz",**{k:getattr(run,k) for k in FIELDS})
-        (stage/"events.jsonl").write_text("",encoding="utf-8")
+        (stage/"events.jsonl").write_bytes(b"".join(x+b"\n" for x in run.events))
         (stage/"diagnostics.json").write_bytes(canonical({"reason":run.reason}))
         (stage/"metrics.json").write_bytes(canonical({"energy_initial":float(run.energy[0]),
                                                        "energy_final":float(run.energy[-1])}))
@@ -123,7 +126,8 @@ def load_run(path):
                 raise ValueError("invalid trajectory")
         if arrays["time"][0]!=0 or np.any(np.diff(arrays["time"])<=0):
             raise ValueError("invalid time grid")
-        run = RunRecord(cfg,m["status"],**arrays,reason=m["reason"])
+        events=tuple(canonical(strict_loads(line)) for line in safe("events.jsonl").read_bytes().splitlines())
+        run = RunRecord(cfg,m["status"],**arrays,reason=m["reason"],events=events)
         if state_digest(run)!=m["state_digest"]:
             raise ValueError("semantic state digest mismatch")
         return run

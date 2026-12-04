@@ -36,10 +36,8 @@ def compile_project(scene):
         raise SimulationError("RESOURCE_LIMIT","increase sample stride; max 10000 samples / 2 GiB")
     if project.backend != "point":
         raise SimulationError("UNSUPPORTED_MODEL","rigid2d runtime not yet available")
-    if project.world.floor is not None:
-        raise SimulationError("UNSUPPORTED_MODEL","floor event solver not yet available")
-    if project.solver.method in ("RK45","DOP853"):
-        raise SimulationError("UNSUPPORTED_MODEL","adaptive solver not yet available")
+    if project.world.floor is not None and project.solver.method not in ("RK45","DOP853"):
+        raise SimulationError("UNSUPPORTED_MODEL","floor crossing requires RK45 or DOP853")
     bodies = sorted(project.bodies,key=lambda x:x.id)
     ids = tuple(x.id for x in bodies)
     return RunConfig(canonical(project),ids,MappingProxyType({x:i for i,x in enumerate(ids)}),
@@ -71,6 +69,7 @@ class RunRecord:
     external_work: np.ndarray
     dissipation: np.ndarray
     reason: str | None = None
+    events: tuple[bytes, ...] = ()
 
 
 def run_point(config, on_progress=None, cancel_token=None):
