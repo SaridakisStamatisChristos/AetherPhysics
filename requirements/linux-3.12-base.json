@@ -1,0 +1,185 @@
+[
+  {
+    "name": "annotated-types",
+    "version": "0.8.0",
+    "filename": "annotated_types-0.8.0-py3-none-any.whl",
+    "sha256": "f072f4d804ea359e4eaf198b1af7a8b0943881a87f31bb764f8bf219bb9419e0",
+    "license": "MIT",
+    "license_files": [
+      "annotated_types-0.8.0.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/annotated-types/0.8.0/"
+  },
+  {
+    "name": "numpy",
+    "version": "2.5.5",
+    "filename": "numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+    "sha256": "704d819265e5d1064d932968e9ee85fff2103ccc78c05b878c06943ba27b8507",
+    "license": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0",
+    "license_files": [
+      "numpy/_core/include/numpy/random/LICENSE.txt",
+      "numpy/ma/LICENSE",
+      "numpy/random/LICENSE.md",
+      "numpy-2.5.5.dist-info/licenses/",
+      "numpy-2.5.5.dist-info/licenses/LICENSE.txt",
+      "numpy-2.5.5.dist-info/licenses/numpy/",
+      "numpy-2.5.5.dist-info/licenses/numpy/_core/",
+      "numpy-2.5.5.dist-info/licenses/numpy/_core/include/",
+      "numpy-2.5.5.dist-info/licenses/numpy/_core/include/numpy/",
+      "numpy-2.5.5.dist-info/licenses/numpy/_core/include/numpy/libdivide/",
+      "numpy-2.5.5.dist-info/licenses/numpy/_core/include/numpy/libdivide/LICENSE.txt",
+      "numpy-2.5.5.dist-info/licenses/numpy/_core/src/",
+      "numpy-2.5.5.dist-info/licenses/numpy/_core/src/common/",
+      "numpy-2.5.5.dist-info/licenses/numpy/_core/src/common/pythoncapi-compat/",
+      "numpy-2.5.5.dist-info/licenses/numpy/_core/src/common/pythoncapi-compat/COPYING",
+      "numpy-2.5.5.dist-info/licenses/numpy/_core/src/highway/",
+      "numpy-2.5.5.dist-info/licenses/numpy/_core/src/highway/LICENSE",
+      "numpy-2.5.5.dist-info/licenses/numpy/_core/src/multiarray/",
+      "numpy-2.5.5.dist-info/licenses/numpy/_core/src/multiarray/dragon4_LICENSE.txt",
+      "numpy-2.5.5.dist-info/licenses/numpy/_core/src/npysort/",
+      "numpy-2.5.5.dist-info/licenses/numpy/_core/src/npysort/x86-simd-sort/",
+      "numpy-2.5.5.dist-info/licenses/numpy/_core/src/npysort/x86-simd-sort/LICENSE.md",
+      "numpy-2.5.5.dist-info/licenses/numpy/_core/src/umath/",
+      "numpy-2.5.5.dist-info/licenses/numpy/_core/src/umath/svml/",
+      "numpy-2.5.5.dist-info/licenses/numpy/_core/src/umath/svml/LICENSE",
+      "numpy-2.5.5.dist-info/licenses/numpy/fft/",
+      "numpy-2.5.5.dist-info/licenses/numpy/fft/pocketfft/",
+      "numpy-2.5.5.dist-info/licenses/numpy/fft/pocketfft/LICENSE.md",
+      "numpy-2.5.5.dist-info/licenses/numpy/linalg/",
+      "numpy-2.5.5.dist-info/licenses/numpy/linalg/lapack_lite/",
+      "numpy-2.5.5.dist-info/licenses/numpy/linalg/lapack_lite/LICENSE.txt",
+      "numpy-2.5.5.dist-info/licenses/numpy/ma/",
+      "numpy-2.5.5.dist-info/licenses/numpy/ma/LICENSE",
+      "numpy-2.5.5.dist-info/licenses/numpy/random/",
+      "numpy-2.5.5.dist-info/licenses/numpy/random/LICENSE.md",
+      "numpy-2.5.5.dist-info/licenses/numpy/random/src/",
+      "numpy-2.5.5.dist-info/licenses/numpy/random/src/distributions/",
+      "numpy-2.5.5.dist-info/licenses/numpy/random/src/distributions/LICENSE.md",
+      "numpy-2.5.5.dist-info/licenses/numpy/random/src/mt19937/",
+      "numpy-2.5.5.dist-info/licenses/numpy/random/src/mt19937/LICENSE.md",
+      "numpy-2.5.5.dist-info/licenses/numpy/random/src/pcg64/",
+      "numpy-2.5.5.dist-info/licenses/numpy/random/src/pcg64/LICENSE.md",
+      "numpy-2.5.5.dist-info/licenses/numpy/random/src/philox/",
+      "numpy-2.5.5.dist-info/licenses/numpy/random/src/philox/LICENSE.md",
+      "numpy-2.5.5.dist-info/licenses/numpy/random/src/sfc64/",
+      "numpy-2.5.5.dist-info/licenses/numpy/random/src/sfc64/LICENSE.md",
+      "numpy-2.5.5.dist-info/licenses/numpy/random/src/splitmix64/",
+      "numpy-2.5.5.dist-info/licenses/numpy/random/src/splitmix64/LICENSE.md"
+    ],
+    "source": "https://pypi.org/project/numpy/2.5.5/"
+  },
+  {
+    "name": "packaging",
+    "version": "26.4",
+    "filename": "packaging-26.4-py3-none-any.whl",
+    "sha256": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2",
+    "license": "Apache-2.0 OR BSD-2-Clause",
+    "license_files": [
+      "packaging/licenses/__init__.py",
+      "packaging/licenses/_spdx.py",
+      "packaging-26.4.dist-info/licenses/LICENSE",
+      "packaging-26.4.dist-info/licenses/LICENSE.APACHE",
+      "packaging-26.4.dist-info/licenses/LICENSE.BSD"
+    ],
+    "source": "https://pypi.org/project/packaging/26.4/"
+  },
+  {
+    "name": "pydantic",
+    "version": "2.14.4",
+    "filename": "pydantic-2.14.4-py3-none-any.whl",
+    "sha256": "653a2ad9f6d8858529c77c72717d0ea991d6c6837fe683246b2f4b2bbfc3fadc",
+    "license": "MIT",
+    "license_files": [
+      "pydantic-2.14.4.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/pydantic/2.14.4/"
+  },
+  {
+    "name": "pydantic_core",
+    "version": "2.50.5",
+    "filename": "pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+    "sha256": "470bbc2495367f60d3ca849a8039e4c164701d10637e7743f4427d92651bdb6d",
+    "license": "MIT",
+    "license_files": [
+      "pydantic_core-2.50.5.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/pydantic_core/2.50.5/"
+  },
+  {
+    "name": "scipy",
+    "version": "1.18.1",
+    "filename": "scipy-1.18.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+    "sha256": "f55fa87b6c612ecd6b058f167c53231b1d14e412efe361d3d6e38b3631c73218",
+    "license": "Copyright (c) 2001-2002 Enthought, Inc. 2003, SciPy Developers.         All rights reserved.                  Redistribution and use in source and binary forms, with or without         modification, are permitted provided that the following conditions         are met:                  1. Redistributions of source code must retain the above copyright            notice, this list of conditions and the following disclaimer.                  2. Redistributions in binary form must reproduce the above            copyright notice, this list of conditions and the following            disclaimer in the documentation and/or other materials provided            with the distribution.                  3. Neither the name of the copyright holder nor the names of its            contributors may be used to endorse or promote products derived            from this software without specific prior written permission.                  THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS         \"AS IS\" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT         LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR         A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT         OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,         SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT         LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,         DATA, OR PROFITS; OR BUSINESS INTERRUP [metadata excerpt; full text in wheel]",
+    "license_files": [
+      "scipy/_lib/_uarray/LICENSE",
+      "scipy/fft/_duccfft/LICENSE.md",
+      "scipy/integrate/LICENSE_DOP",
+      "scipy/spatial/qhull_src/COPYING_QHULL.txt",
+      "scipy-1.18.1.dist-info/LICENSE.txt"
+    ],
+    "source": "https://pypi.org/project/scipy/1.18.1/"
+  },
+  {
+    "name": "setuptools",
+    "version": "84.2.1",
+    "filename": "setuptools-84.2.1-py3-none-any.whl",
+    "sha256": "ca140b45d5325a9478f880e351484f62fef15f336462e449ca0c03c873d589c2",
+    "license": "MIT",
+    "license_files": [
+      "setuptools/_vendor/importlib_metadata-8.7.1.dist-info/licenses/LICENSE",
+      "setuptools/_vendor/jaraco_context-6.1.0.dist-info/licenses/LICENSE",
+      "setuptools/_vendor/jaraco_functools-4.4.0.dist-info/licenses/LICENSE",
+      "setuptools/_vendor/more_itertools-10.8.0.dist-info/licenses/LICENSE",
+      "setuptools/_vendor/packaging/licenses/__init__.py",
+      "setuptools/_vendor/packaging/licenses/_spdx.py",
+      "setuptools/_vendor/packaging-26.3.dist-info/licenses/LICENSE",
+      "setuptools/_vendor/packaging-26.3.dist-info/licenses/LICENSE.APACHE",
+      "setuptools/_vendor/packaging-26.3.dist-info/licenses/LICENSE.BSD",
+      "setuptools/_vendor/platformdirs-4.4.0.dist-info/licenses/LICENSE",
+      "setuptools/_vendor/tomli-2.4.0.dist-info/licenses/LICENSE",
+      "setuptools/_vendor/wheel-0.46.3.dist-info/licenses/LICENSE.txt",
+      "setuptools/_vendor/zipp-3.23.0.dist-info/licenses/LICENSE",
+      "setuptools/config/NOTICE",
+      "setuptools/config/_validate_pyproject/NOTICE",
+      "setuptools-84.2.1.dist-info/licenses/LICENSE",
+      "setuptools/_vendor/autocommand-2.2.2.dist-info/LICENSE",
+      "setuptools/_vendor/backports.tarfile-1.2.0.dist-info/LICENSE",
+      "setuptools/_vendor/jaraco.text-4.0.0.dist-info/LICENSE"
+    ],
+    "source": "https://pypi.org/project/setuptools/84.2.1/"
+  },
+  {
+    "name": "typing-inspection",
+    "version": "0.4.5",
+    "filename": "typing_inspection-0.4.5-py3-none-any.whl",
+    "sha256": "bc210535442b39e1bf2805e0c7a17dfd6a4ace760c84c7f7d16245d23a6b1c39",
+    "license": "MIT",
+    "license_files": [
+      "typing_inspection-0.4.5.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/typing-inspection/0.4.5/"
+  },
+  {
+    "name": "typing_extensions",
+    "version": "4.16.0",
+    "filename": "typing_extensions-4.16.0-py3-none-any.whl",
+    "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+    "license": "PSF-2.0",
+    "license_files": [
+      "typing_extensions-4.16.0.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/typing_extensions/4.16.0/"
+  },
+  {
+    "name": "wheel",
+    "version": "0.48.0",
+    "filename": "wheel-0.48.0-py3-none-any.whl",
+    "sha256": "3217dcc807155e45db462d7ef2431f5ddda0d7273b700d05a67b271ceb1287ab",
+    "license": "MIT",
+    "license_files": [
+      "wheel-0.48.0.dist-info/licenses/LICENSE.txt"
+    ],
+    "source": "https://pypi.org/project/wheel/0.48.0/"
+  }
+]

@@ -1,0 +1,495 @@
+[
+  {
+    "name": "annotated-types",
+    "version": "0.8.0",
+    "filename": "annotated_types-0.8.0-py3-none-any.whl",
+    "sha256": "f072f4d804ea359e4eaf198b1af7a8b0943881a87f31bb764f8bf219bb9419e0",
+    "license": "MIT",
+    "license_files": [
+      "annotated_types-0.8.0.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/annotated-types/0.8.0/"
+  },
+  {
+    "name": "build",
+    "version": "1.6.1",
+    "filename": "build-1.6.1-py3-none-any.whl",
+    "sha256": "ecd351a4be9d35a9eaaba244a7687143c9c7d4aea6ac964e7e7ddab20cbcf4e7",
+    "license": "MIT",
+    "license_files": [
+      "build-1.6.1.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/build/1.6.1/"
+  },
+  {
+    "name": "cffi",
+    "version": "2.1.1",
+    "filename": "cffi-2.1.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+    "sha256": "34e261f78cb6ceaaa36f42f2613f4380d94d9c759a9c73c769ee6e0247364632",
+    "license": "MIT-0",
+    "license_files": [
+      "cffi-2.1.1.dist-info/licenses/",
+      "cffi-2.1.1.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/cffi/2.1.1/"
+  },
+  {
+    "name": "colorama",
+    "version": "0.4.6",
+    "filename": "colorama-0.4.6-py2.py3-none-any.whl",
+    "sha256": "4f1d9991f5acc0ca119f9d443620b77f9d6b33703e51011c16baf57afb285fc6",
+    "license": "NOASSERTION",
+    "license_files": [
+      "colorama-0.4.6.dist-info/licenses/LICENSE.txt"
+    ],
+    "source": "https://pypi.org/project/colorama/0.4.6/"
+  },
+  {
+    "name": "contourpy",
+    "version": "1.3.3",
+    "filename": "contourpy-1.3.3-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+    "sha256": "51e79c1f7470158e838808d4a996fa9bac72c498e93d8ebe5119bc1e6becb0db",
+    "license": "BSD 3-Clause License                  Copyright (c) 2021-2025, ContourPy Developers.         All rights reserved.                  Redistribution and use in source and binary forms, with or without         modification, are permitted provided that the following conditions are met:                  1. Redistributions of source code must retain the above copyright notice, this            list of conditions and the following disclaimer.                  2. Redistributions in binary form must reproduce the above copyright notice,            this list of conditions and the following disclaimer in the documentation            and/or other materials provided with the distribution.                  3. Neither the name of the copyright holder nor the names of its            contributors may be used to endorse or promote products derived from            this software without specific prior written permission.                  THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS \"AS IS\"         AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE         IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE         DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE         FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL         DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR         SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) [metadata excerpt; full text in wheel]",
+    "license_files": [
+      "contourpy-1.3.3.dist-info/LICENSE"
+    ],
+    "source": "https://pypi.org/project/contourpy/1.3.3/"
+  },
+  {
+    "name": "cycler",
+    "version": "0.12.1",
+    "filename": "cycler-0.12.1-py3-none-any.whl",
+    "sha256": "85cef7cff222d8644161529808465972e51340599459b8ac3ccbac5a854e0d30",
+    "license": "Copyright (c) 2015, matplotlib project        All rights reserved.                Redistribution and use in source and binary forms, with or without        modification, are permitted provided that the following conditions are met:                * Redistributions of source code must retain the above copyright notice, this          list of conditions and the following disclaimer.                * Redistributions in binary form must reproduce the above copyright notice,          this list of conditions and the following disclaimer in the documentation          and/or other materials provided with the distribution.                * Neither the name of the matplotlib project nor the names of its          contributors may be used to endorse or promote products derived from          this software without specific prior written permission.                THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS \"AS IS\"        AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE        IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE        DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE        FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL        DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR        SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER        CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, [metadata excerpt; full text in wheel]",
+    "license_files": [
+      "cycler-0.12.1.dist-info/LICENSE"
+    ],
+    "source": "https://pypi.org/project/cycler/0.12.1/"
+  },
+  {
+    "name": "fonttools",
+    "version": "4.69.1",
+    "filename": "fonttools-4.69.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+    "sha256": "d1f2c6857c79609d3680efb63f8de06d4604752a8a57f6d684e8651b13d424f5",
+    "license": "MIT",
+    "license_files": [
+      "fonttools-4.69.1.dist-info/licenses/",
+      "fonttools-4.69.1.dist-info/licenses/LICENSE",
+      "fonttools-4.69.1.dist-info/licenses/LICENSE.external"
+    ],
+    "source": "https://pypi.org/project/fonttools/4.69.1/"
+  },
+  {
+    "name": "iniconfig",
+    "version": "2.3.1",
+    "filename": "iniconfig-2.3.1-py3-none-any.whl",
+    "sha256": "9121e2c1fdb355232495be3194c8dfe87ccc2d5dee45947b78e68f499790d7a7",
+    "license": "MIT",
+    "license_files": [
+      "iniconfig-2.3.1.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/iniconfig/2.3.1/"
+  },
+  {
+    "name": "kiwisolver",
+    "version": "1.5.1",
+    "filename": "kiwisolver-1.5.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+    "sha256": "95a02752aa032eef4aed01cda6d9b687c669bd0396bf4519eef8bba22a286720",
+    "license": "=========================         The Kiwi licensing terms        =========================        Kiwi is licensed under the terms of the Modified BSD License (also known as        New or Revised BSD), as follows:                Copyright (c) 2013-2026, Nucleic Development Team                All rights reserved.                Redistribution and use in source and binary forms, with or without        modification, are permitted provided that the following conditions are met:                Redistributions of source code must retain the above copyright notice, this        list of conditions and the following disclaimer.                Redistributions in binary form must reproduce the above copyright notice, this        list of conditions and the following disclaimer in the documentation and/or        other materials provided with the distribution.                Neither the name of the Nucleic Development Team nor the names of its        contributors may be used to endorse or promote products derived from this        software without specific prior written permission.                THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS \"AS IS\" AND        ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED        WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE        DISCLAIMED.  IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE LIABLE        FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSE [metadata excerpt; full text in wheel]",
+    "license_files": [
+      "kiwisolver-1.5.1.dist-info/licenses/",
+      "kiwisolver-1.5.1.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/kiwisolver/1.5.1/"
+  },
+  {
+    "name": "librt",
+    "version": "0.17.0",
+    "filename": "librt-0.17.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+    "sha256": "598c5455f07fc182a926b88e63776c49dc4cf47465c998cbc6ba1f010b875b51",
+    "license": "MIT",
+    "license_files": [
+      "librt-0.17.0.dist-info/licenses/",
+      "librt-0.17.0.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/librt/0.17.0/"
+  },
+  {
+    "name": "matplotlib",
+    "version": "3.11.2",
+    "filename": "matplotlib-3.11.2-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+    "sha256": "07d9b9fa60cd4c393692f50d0bb03123242ddf61c99bb0e95e75feb354e7c1a8",
+    "license": "License agreement for matplotlib versions 1.3.0 and later         =========================================================                  1. This LICENSE AGREEMENT is between the Matplotlib Development Team         (\"MDT\"), and the Individual or Organization (\"Licensee\") accessing and         otherwise using matplotlib software in source or binary form and its         associated documentation.                  2. Subject to the terms and conditions of this License Agreement, MDT         hereby grants Licensee a nonexclusive, royalty-free, world-wide license         to reproduce, analyze, test, perform and/or display publicly, prepare         derivative works, distribute, and otherwise use matplotlib         alone or in any derivative version, provided, however, that MDT's         License Agreement and MDT's notice of copyright, i.e., \"Copyright (c)         2012- Matplotlib Development Team; All Rights Reserved\" are retained in         matplotlib  alone or in any derivative version prepared by         Licensee.                  3. In the event Licensee prepares a derivative work that is based on or         incorporates matplotlib or any part thereof, and wants to         make the derivative work available to others as provided herein, then         Licensee hereby agrees to include in any such work a brief summary of         the changes made to matplotlib .                  4. MDT is making matplotlib available to Licensee on an \"AS         IS\" basis.  MDT MAKES NO REPRESENT [metadata excerpt; full text in wheel]",
+    "license_files": [
+      "matplotlib/mpl-data/fonts/ttf/LICENSE_DEJAVU",
+      "matplotlib/mpl-data/fonts/ttf/LICENSE_STIX",
+      "matplotlib-3.11.2.dist-info/LICENSE"
+    ],
+    "source": "https://pypi.org/project/matplotlib/3.11.2/"
+  },
+  {
+    "name": "mypy",
+    "version": "1.20.2",
+    "filename": "mypy-1.20.2-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+    "sha256": "0deb80d062b2479f2c87ae568f89845afc71d11bc41b04179e58165fd9f31e98",
+    "license": "MIT",
+    "license_files": [
+      "mypy/typeshed/LICENSE",
+      "mypy-1.20.2.dist-info/licenses/",
+      "mypy-1.20.2.dist-info/licenses/LICENSE",
+      "mypy-1.20.2.dist-info/licenses/mypy/",
+      "mypy-1.20.2.dist-info/licenses/mypy/typeshed/",
+      "mypy-1.20.2.dist-info/licenses/mypy/typeshed/LICENSE"
+    ],
+    "source": "https://pypi.org/project/mypy/1.20.2/"
+  },
+  {
+    "name": "mypy_extensions",
+    "version": "1.2.0",
+    "filename": "mypy_extensions-1.2.0-py3-none-any.whl",
+    "sha256": "993e7a20aa5671eb41a7132cf555af30062da99729601601b9a8382b11cae768",
+    "license": "MIT",
+    "license_files": [
+      "mypy_extensions-1.2.0.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/mypy_extensions/1.2.0/"
+  },
+  {
+    "name": "numpy",
+    "version": "2.4.6",
+    "filename": "numpy-2.4.6-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+    "sha256": "89cd468399cfd2504718f0ba50e410dca55a170b61a02ad92bb18c8a65186e93",
+    "license": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0",
+    "license_files": [
+      "numpy/_core/include/numpy/random/LICENSE.txt",
+      "numpy/ma/LICENSE",
+      "numpy/random/LICENSE.md",
+      "numpy-2.4.6.dist-info/licenses/",
+      "numpy-2.4.6.dist-info/licenses/LICENSE.txt",
+      "numpy-2.4.6.dist-info/licenses/numpy/",
+      "numpy-2.4.6.dist-info/licenses/numpy/_core/",
+      "numpy-2.4.6.dist-info/licenses/numpy/_core/include/",
+      "numpy-2.4.6.dist-info/licenses/numpy/_core/include/numpy/",
+      "numpy-2.4.6.dist-info/licenses/numpy/_core/include/numpy/libdivide/",
+      "numpy-2.4.6.dist-info/licenses/numpy/_core/include/numpy/libdivide/LICENSE.txt",
+      "numpy-2.4.6.dist-info/licenses/numpy/_core/src/",
+      "numpy-2.4.6.dist-info/licenses/numpy/_core/src/common/",
+      "numpy-2.4.6.dist-info/licenses/numpy/_core/src/common/pythoncapi-compat/",
+      "numpy-2.4.6.dist-info/licenses/numpy/_core/src/common/pythoncapi-compat/COPYING",
+      "numpy-2.4.6.dist-info/licenses/numpy/_core/src/highway/",
+      "numpy-2.4.6.dist-info/licenses/numpy/_core/src/highway/LICENSE",
+      "numpy-2.4.6.dist-info/licenses/numpy/_core/src/multiarray/",
+      "numpy-2.4.6.dist-info/licenses/numpy/_core/src/multiarray/dragon4_LICENSE.txt",
+      "numpy-2.4.6.dist-info/licenses/numpy/_core/src/npysort/",
+      "numpy-2.4.6.dist-info/licenses/numpy/_core/src/npysort/x86-simd-sort/",
+      "numpy-2.4.6.dist-info/licenses/numpy/_core/src/npysort/x86-simd-sort/LICENSE.md",
+      "numpy-2.4.6.dist-info/licenses/numpy/_core/src/umath/",
+      "numpy-2.4.6.dist-info/licenses/numpy/_core/src/umath/svml/",
+      "numpy-2.4.6.dist-info/licenses/numpy/_core/src/umath/svml/LICENSE",
+      "numpy-2.4.6.dist-info/licenses/numpy/fft/",
+      "numpy-2.4.6.dist-info/licenses/numpy/fft/pocketfft/",
+      "numpy-2.4.6.dist-info/licenses/numpy/fft/pocketfft/LICENSE.md",
+      "numpy-2.4.6.dist-info/licenses/numpy/linalg/",
+      "numpy-2.4.6.dist-info/licenses/numpy/linalg/lapack_lite/",
+      "numpy-2.4.6.dist-info/licenses/numpy/linalg/lapack_lite/LICENSE.txt",
+      "numpy-2.4.6.dist-info/licenses/numpy/ma/",
+      "numpy-2.4.6.dist-info/licenses/numpy/ma/LICENSE",
+      "numpy-2.4.6.dist-info/licenses/numpy/random/",
+      "numpy-2.4.6.dist-info/licenses/numpy/random/LICENSE.md",
+      "numpy-2.4.6.dist-info/licenses/numpy/random/src/",
+      "numpy-2.4.6.dist-info/licenses/numpy/random/src/distributions/",
+      "numpy-2.4.6.dist-info/licenses/numpy/random/src/distributions/LICENSE.md",
+      "numpy-2.4.6.dist-info/licenses/numpy/random/src/mt19937/",
+      "numpy-2.4.6.dist-info/licenses/numpy/random/src/mt19937/LICENSE.md",
+      "numpy-2.4.6.dist-info/licenses/numpy/random/src/pcg64/",
+      "numpy-2.4.6.dist-info/licenses/numpy/random/src/pcg64/LICENSE.md",
+      "numpy-2.4.6.dist-info/licenses/numpy/random/src/philox/",
+      "numpy-2.4.6.dist-info/licenses/numpy/random/src/philox/LICENSE.md",
+      "numpy-2.4.6.dist-info/licenses/numpy/random/src/sfc64/",
+      "numpy-2.4.6.dist-info/licenses/numpy/random/src/sfc64/LICENSE.md",
+      "numpy-2.4.6.dist-info/licenses/numpy/random/src/splitmix64/",
+      "numpy-2.4.6.dist-info/licenses/numpy/random/src/splitmix64/LICENSE.md"
+    ],
+    "source": "https://pypi.org/project/numpy/2.4.6/"
+  },
+  {
+    "name": "packaging",
+    "version": "26.4",
+    "filename": "packaging-26.4-py3-none-any.whl",
+    "sha256": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2",
+    "license": "Apache-2.0 OR BSD-2-Clause",
+    "license_files": [
+      "packaging/licenses/__init__.py",
+      "packaging/licenses/_spdx.py",
+      "packaging-26.4.dist-info/licenses/LICENSE",
+      "packaging-26.4.dist-info/licenses/LICENSE.APACHE",
+      "packaging-26.4.dist-info/licenses/LICENSE.BSD"
+    ],
+    "source": "https://pypi.org/project/packaging/26.4/"
+  },
+  {
+    "name": "pathspec",
+    "version": "1.1.1",
+    "filename": "pathspec-1.1.1-py3-none-any.whl",
+    "sha256": "a00ce642f577bf7f473932318056212bc4f8bfdf53128c78bbd5af0b9b20b189",
+    "license": "NOASSERTION",
+    "license_files": [
+      "pathspec-1.1.1.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/pathspec/1.1.1/"
+  },
+  {
+    "name": "pillow",
+    "version": "13.0.0",
+    "filename": "pillow-13.0.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+    "sha256": "a625df9a2a5597fa5e5266e01aefc82604bb85d291e3547981e863560d75da6c",
+    "license": "MIT-CMU",
+    "license_files": [
+      "pillow-13.0.0.dist-info/licenses/",
+      "pillow-13.0.0.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/pillow/13.0.0/"
+  },
+  {
+    "name": "pluggy",
+    "version": "1.7.0",
+    "filename": "pluggy-1.7.0-py3-none-any.whl",
+    "sha256": "7dd7b0d8832ba3cb632c306926ded123429211b83641b35dc5c41ad2d34f9bec",
+    "license": "MIT",
+    "license_files": [
+      "pluggy-1.7.0.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/pluggy/1.7.0/"
+  },
+  {
+    "name": "pycparser",
+    "version": "3.12",
+    "filename": "pycparser-3.12-py3-none-any.whl",
+    "sha256": "a076f3f489b39b43ed13563a1dafe42447445bec2e294154ec5c57fcdda4c85e",
+    "license": "BSD-3-Clause",
+    "license_files": [
+      "pycparser-3.12.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/pycparser/3.12/"
+  },
+  {
+    "name": "pydantic",
+    "version": "2.14.4",
+    "filename": "pydantic-2.14.4-py3-none-any.whl",
+    "sha256": "653a2ad9f6d8858529c77c72717d0ea991d6c6837fe683246b2f4b2bbfc3fadc",
+    "license": "MIT",
+    "license_files": [
+      "pydantic-2.14.4.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/pydantic/2.14.4/"
+  },
+  {
+    "name": "pydantic_core",
+    "version": "2.50.5",
+    "filename": "pydantic_core-2.50.5-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+    "sha256": "488319076ec92908b91fc6265ce761f1d78748f69f85518564fd16bf333e1b70",
+    "license": "MIT",
+    "license_files": [
+      "pydantic_core-2.50.5.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/pydantic_core/2.50.5/"
+  },
+  {
+    "name": "Pygments",
+    "version": "2.21.0",
+    "filename": "pygments-2.21.0-py3-none-any.whl",
+    "sha256": "2363c69b61c4a97c838da3b130dcd6468f4848992b21a82f2a63ec34377137d9",
+    "license": "BSD-2-Clause",
+    "license_files": [
+      "pygments-2.21.0.dist-info/licenses/AUTHORS",
+      "pygments-2.21.0.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/Pygments/2.21.0/"
+  },
+  {
+    "name": "pymunk",
+    "version": "7.4.0",
+    "filename": "pymunk-7.4.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+    "sha256": "71de72e171ab30a1792db146670928c9b3758f1dfe83ea27344b704828c850e1",
+    "license": "MIT",
+    "license_files": [
+      "pymunk-7.4.0.dist-info/licenses/",
+      "pymunk-7.4.0.dist-info/licenses/LICENSE.txt"
+    ],
+    "source": "https://pypi.org/project/pymunk/7.4.0/"
+  },
+  {
+    "name": "pyparsing",
+    "version": "3.3.3",
+    "filename": "pyparsing-3.3.3-py3-none-any.whl",
+    "sha256": "ece8c00a69cf01b45d0b1dedabb469c90d8caf996d4fda40f147627a122849a4",
+    "license": "MIT",
+    "license_files": [
+      "pyparsing-3.3.3.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/pyparsing/3.3.3/"
+  },
+  {
+    "name": "pyproject_hooks",
+    "version": "1.3.3",
+    "filename": "pyproject_hooks-1.3.3-py3-none-any.whl",
+    "sha256": "5fc53fdac9f7bd63fbcdc868fb5f90b4784d78a53a3d3388cd738b807441a20b",
+    "license": "MIT",
+    "license_files": [
+      "pyproject_hooks-1.3.3.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/pyproject_hooks/1.3.3/"
+  },
+  {
+    "name": "pyqtgraph",
+    "version": "0.14.0",
+    "filename": "pyqtgraph-0.14.0-py3-none-any.whl",
+    "sha256": "7abb7c3e17362add64f8711b474dffac5e7b0e9245abdf992e9a44119b7aa4f5",
+    "license": "MIT",
+    "license_files": [
+      "pyqtgraph-0.14.0.dist-info/licenses/LICENSE.txt"
+    ],
+    "source": "https://pypi.org/project/pyqtgraph/0.14.0/"
+  },
+  {
+    "name": "PySide6_Essentials",
+    "version": "6.12.1",
+    "filename": "pyside6_essentials-6.12.1-cp310-abi3-manylinux_2_34_x86_64.whl",
+    "sha256": "a00502f8690532b30eb5a40fc2b9268cb43448c668030812f29b542c09f5cec2",
+    "license": "LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only",
+    "license_files": [],
+    "source": "https://pypi.org/project/PySide6_Essentials/6.12.1/"
+  },
+  {
+    "name": "pytest",
+    "version": "9.2.0",
+    "filename": "pytest-9.2.0-py3-none-any.whl",
+    "sha256": "07acdcf88ec174f907dc01af70bf52d49b014bbab03faeeade31c96b18c2e588",
+    "license": "MIT",
+    "license_files": [
+      "pytest-9.2.0.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/pytest/9.2.0/"
+  },
+  {
+    "name": "python-dateutil",
+    "version": "4.0.0",
+    "filename": "python_dateutil-4.0.0-py3-none-any.whl",
+    "sha256": "a5e246f79eb80475e691bf93862cead98decd8a498cf53ba0516fcdc0f50dc1c",
+    "license": "BSD-3-Clause",
+    "license_files": [
+      "python_dateutil-4.0.0.dist-info/licenses/AUTHORS.md",
+      "python_dateutil-4.0.0.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/python-dateutil/4.0.0/"
+  },
+  {
+    "name": "ruff",
+    "version": "0.17.6",
+    "filename": "ruff-0.17.6-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+    "sha256": "aa3b08254a732acba246891089a152c47c5733dc36b8ecb76ce8602f8326e5e4",
+    "license": "MIT",
+    "license_files": [
+      "ruff-0.17.6.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/ruff/0.17.6/"
+  },
+  {
+    "name": "scipy",
+    "version": "1.17.1",
+    "filename": "scipy-1.17.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+    "sha256": "43af8d1f3bea642559019edfe64e9b11192a8978efbd1539d7bc2aaa23d92de4",
+    "license": "Copyright (c) 2001-2002 Enthought, Inc. 2003, SciPy Developers.         All rights reserved.                  Redistribution and use in source and binary forms, with or without         modification, are permitted provided that the following conditions         are met:                  1. Redistributions of source code must retain the above copyright            notice, this list of conditions and the following disclaimer.                  2. Redistributions in binary form must reproduce the above            copyright notice, this list of conditions and the following            disclaimer in the documentation and/or other materials provided            with the distribution.                  3. Neither the name of the copyright holder nor the names of its            contributors may be used to endorse or promote products derived            from this software without specific prior written permission.                  THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS         \"AS IS\" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT         LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR         A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT         OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,         SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT         LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,         DATA, OR PROFITS; OR BUSINESS INTERRUP [metadata excerpt; full text in wheel]",
+    "license_files": [
+      "scipy/_lib/_uarray/LICENSE",
+      "scipy/fft/_pocketfft/LICENSE.md",
+      "scipy/integrate/LICENSE_DOP",
+      "scipy/spatial/qhull_src/COPYING_QHULL.txt",
+      "scipy-1.17.1.dist-info/LICENSE.txt"
+    ],
+    "source": "https://pypi.org/project/scipy/1.17.1/"
+  },
+  {
+    "name": "setuptools",
+    "version": "84.2.1",
+    "filename": "setuptools-84.2.1-py3-none-any.whl",
+    "sha256": "ca140b45d5325a9478f880e351484f62fef15f336462e449ca0c03c873d589c2",
+    "license": "MIT",
+    "license_files": [
+      "setuptools/_vendor/importlib_metadata-8.7.1.dist-info/licenses/LICENSE",
+      "setuptools/_vendor/jaraco_context-6.1.0.dist-info/licenses/LICENSE",
+      "setuptools/_vendor/jaraco_functools-4.4.0.dist-info/licenses/LICENSE",
+      "setuptools/_vendor/more_itertools-10.8.0.dist-info/licenses/LICENSE",
+      "setuptools/_vendor/packaging/licenses/__init__.py",
+      "setuptools/_vendor/packaging/licenses/_spdx.py",
+      "setuptools/_vendor/packaging-26.3.dist-info/licenses/LICENSE",
+      "setuptools/_vendor/packaging-26.3.dist-info/licenses/LICENSE.APACHE",
+      "setuptools/_vendor/packaging-26.3.dist-info/licenses/LICENSE.BSD",
+      "setuptools/_vendor/platformdirs-4.4.0.dist-info/licenses/LICENSE",
+      "setuptools/_vendor/tomli-2.4.0.dist-info/licenses/LICENSE",
+      "setuptools/_vendor/wheel-0.46.3.dist-info/licenses/LICENSE.txt",
+      "setuptools/_vendor/zipp-3.23.0.dist-info/licenses/LICENSE",
+      "setuptools/config/NOTICE",
+      "setuptools/config/_validate_pyproject/NOTICE",
+      "setuptools-84.2.1.dist-info/licenses/LICENSE",
+      "setuptools/_vendor/autocommand-2.2.2.dist-info/LICENSE",
+      "setuptools/_vendor/backports.tarfile-1.2.0.dist-info/LICENSE",
+      "setuptools/_vendor/jaraco.text-4.0.0.dist-info/LICENSE"
+    ],
+    "source": "https://pypi.org/project/setuptools/84.2.1/"
+  },
+  {
+    "name": "shiboken6",
+    "version": "6.12.1",
+    "filename": "shiboken6-6.12.1-cp310-abi3-manylinux_2_34_x86_64.whl",
+    "sha256": "d03e14ac31e1c14929ac3962120000165a14d87ffef518c6b06457786c1b6f03",
+    "license": "LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only",
+    "license_files": [],
+    "source": "https://pypi.org/project/shiboken6/6.12.1/"
+  },
+  {
+    "name": "typing-inspection",
+    "version": "0.4.5",
+    "filename": "typing_inspection-0.4.5-py3-none-any.whl",
+    "sha256": "bc210535442b39e1bf2805e0c7a17dfd6a4ace760c84c7f7d16245d23a6b1c39",
+    "license": "MIT",
+    "license_files": [
+      "typing_inspection-0.4.5.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/typing-inspection/0.4.5/"
+  },
+  {
+    "name": "typing_extensions",
+    "version": "4.16.0",
+    "filename": "typing_extensions-4.16.0-py3-none-any.whl",
+    "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+    "license": "PSF-2.0",
+    "license_files": [
+      "typing_extensions-4.16.0.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/typing_extensions/4.16.0/"
+  },
+  {
+    "name": "tzdata",
+    "version": "2026.6",
+    "filename": "tzdata-2026.6-py2.py3-none-any.whl",
+    "sha256": "0a10eec6e13ef16b627fabed9a5f2ba61a62b1c67f327305f4e7e412a70b4aec",
+    "license": "Apache-2.0",
+    "license_files": [
+      "tzdata-2026.6.dist-info/licenses/LICENSE",
+      "tzdata-2026.6.dist-info/licenses/licenses/LICENSE_APACHE"
+    ],
+    "source": "https://pypi.org/project/tzdata/2026.6/"
+  },
+  {
+    "name": "wheel",
+    "version": "0.48.0",
+    "filename": "wheel-0.48.0-py3-none-any.whl",
+    "sha256": "3217dcc807155e45db462d7ef2431f5ddda0d7273b700d05a67b271ceb1287ab",
+    "license": "MIT",
+    "license_files": [
+      "wheel-0.48.0.dist-info/licenses/LICENSE.txt"
+    ],
+    "source": "https://pypi.org/project/wheel/0.48.0/"
+  }
+]

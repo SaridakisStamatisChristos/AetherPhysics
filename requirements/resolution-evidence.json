@@ -1,0 +1,67 @@
+{
+  "workflow": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47308735316",
+  "commit": "17f851b4efa580adf49281c3e3848b8dfe3fbc19",
+  "inventories": [
+    {
+      "tag": "windows-3.12-base",
+      "count": 10,
+      "job": 144958307986,
+      "unasserted": []
+    },
+    {
+      "tag": "windows-3.12-full",
+      "count": 37,
+      "job": 144958307986,
+      "unasserted": [
+        "colorama",
+        "pathspec"
+      ]
+    },
+    {
+      "tag": "linux-3.11-base",
+      "count": 10,
+      "job": 144958308398,
+      "unasserted": []
+    },
+    {
+      "tag": "linux-3.11-full",
+      "count": 37,
+      "job": 144958308398,
+      "unasserted": [
+        "colorama",
+        "pathspec"
+      ]
+    },
+    {
+      "tag": "windows-3.11-base",
+      "count": 10,
+      "job": 144958308423,
+      "unasserted": []
+    },
+    {
+      "tag": "windows-3.11-full",
+      "count": 37,
+      "job": 144958308423,
+      "unasserted": [
+        "colorama",
+        "pathspec"
+      ]
+    },
+    {
+      "tag": "linux-3.12-base",
+      "count": 10,
+      "job": 144958308517,
+      "unasserted": []
+    },
+    {
+      "tag": "linux-3.12-full",
+      "count": 37,
+      "job": 144958308517,
+      "unasserted": [
+        "colorama",
+        "pathspec"
+      ]
+    }
+  ],
+  "notes": "Wheel metadata and hashes observed in resolver jobs; license text not separately audited. Application license remains owner decision."
+}
