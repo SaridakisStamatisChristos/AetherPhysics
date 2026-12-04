@@ -7,6 +7,7 @@ import math
 import os
 import tempfile
 from pathlib import Path
+from itertools import islice
 
 from .contracts import Project, SimulationError, canonical
 from .sdk import analyze, simulate
@@ -58,7 +59,7 @@ def parameterized(scene, path, value):
 
 
 def sweep(scene, parameter, values, output_dir=None, cancel_token=None):
-    values = list(values)
+    values = list(islice(values,257))
     if not 1 <= len(values) <= 256:
         raise SimulationError("RESOURCE_LIMIT", "sweep must have 1–256 members")
     if any(
@@ -119,7 +120,12 @@ def sweep_grid(scene, grid, output_dir=None, cancel_token=None, seed_policy="fix
     values = []
     count = 1
     for axis in axes:
-        axis_values = list(grid[axis])
+        if not isinstance(axis,str):
+            raise SimulationError("INVALID_SCHEMA", "grid axes must be parameter paths")
+        try:
+            axis_values = list(islice(grid[axis], 257))
+        except TypeError as exc:
+            raise SimulationError("INVALID_SCHEMA", "axis values must be iterable") from exc
         count *= len(axis_values)
         if not 1 <= count <= 256:
             raise SimulationError("RESOURCE_LIMIT", "Cartesian grid exceeds 256 members")

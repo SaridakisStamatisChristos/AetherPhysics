@@ -16,7 +16,7 @@ import numpy as np
 
 from .contracts import Project, SimulationError, canonical, strict_loads
 from .core import RunRecord, compile_project, immutable
-from .storage import FIELDS, MAX_BYTES, RIGID_FIELDS, file_hash, seal
+from .storage import FIELDS, MAX_BYTES, RIGID_FIELDS, file_hash, seal, validate_record
 
 
 def atomic_bytes(path, data):
@@ -59,6 +59,7 @@ class Journal:
         self.event_cursor = 0
         self.event_bytes = 0
         self.event_hash = hashlib.sha256()
+        self.failed = False
         self.checkpoint()
 
     def checkpoint(self):
@@ -93,18 +94,28 @@ class Journal:
             self.flush()
 
     def flush(self):
-        if not self.pending:
+        if self.failed:
+            raise SimulationError("IO_ERROR", "journal writer failed; recover committed prefix")
+        try:
+            self._flush()
+        except (OSError, SimulationError, ValueError) as exc:
+            self.failed = True
+            raise SimulationError("IO_ERROR", "journal checkpoint failed; recover committed prefix") from exc
+
+    def _flush(self):
+        if not self.pending and not self.events:
             return
         name = f"chunk-{len(self.chunks):06d}.npz"
         dest = self.path / name
         tmp = dest.with_suffix(".tmp")
         if shutil.disk_usage(self.root).free < 16 * 1024**2:
             raise SimulationError("RESOURCE_LIMIT", "journal disk reserve exhausted")
-        with tmp.open("wb") as stream:
-            np.savez(stream, **{k: np.stack([r[k] for r in self.pending]) for k in self.fields})
-            stream.flush()
-            os.fsync(stream.fileno())
-        os.replace(tmp, dest)
+        if self.pending:
+            with tmp.open("wb") as stream:
+                np.savez(stream, **{k: np.stack([r[k] for r in self.pending]) for k in self.fields})
+                stream.flush()
+                os.fsync(stream.fileno())
+            os.replace(tmp, dest)
         with (self.path / "events.jsonl").open("ab") as stream:
             for event in self.events:
                 stream.write(event + b"\n")
@@ -114,11 +125,15 @@ class Journal:
             self.event_bytes = stream.tell()
         self.event_cursor += len(self.events)
         self.events = ()
-        self.chunks.append({"name": name, "size": dest.stat().st_size, "sha256": file_hash(dest)})
+        if self.pending:
+            self.chunks.append({"name": name, "size": dest.stat().st_size, "sha256": file_hash(dest)})
         self.checkpoint()
         self.pending.clear()
 
     def finish(self, run):
+        if self.failed:
+            raise SimulationError("IO_ERROR", "journal writer failed; recover committed prefix")
+        self.events = tuple(run.events[self.event_cursor :])
         self.flush()
         result = replace(run, run_id=self.id)
         seal(result, self.root)
@@ -227,7 +242,8 @@ def recover_journal(path, output_dir):
             events=events,
             run_id=meta["run_id"],
         )
+        validate_record(run)
         seal(run, output_dir)
         return run
-    except (OSError, ValueError, TypeError, KeyError, zipfile.BadZipFile) as exc:
+    except (OSError, ValueError, TypeError, KeyError, AttributeError, IndexError, EOFError, RecursionError, zipfile.BadZipFile) as exc:
         raise SimulationError("IO_ERROR", str(exc)) from exc

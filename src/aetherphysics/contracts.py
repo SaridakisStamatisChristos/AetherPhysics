@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 from pathlib import Path
 from typing import Annotated, Literal
 
@@ -324,7 +325,13 @@ def strict_loads(raw: bytes | str):
     def reject(s):
         raise ValueError(f"nonfinite JSON value: {s}")
 
-    return json.loads(raw, object_pairs_hook=pairs, parse_constant=reject)
+    def finite_float(s):
+        value = float(s)
+        if not math.isfinite(value):
+            reject(s)
+        return value
+
+    return json.loads(raw, object_pairs_hook=pairs, parse_constant=reject, parse_float=finite_float)
 
 
 def validate(value) -> ValidationReport:

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import math
 import os
 import platform
 import shutil
@@ -43,7 +44,78 @@ def state_digest(run):
     return h.hexdigest()
 
 
+def validate_record(run):
+    """Check semantic invariants independently of declared file hashes."""
+    p = Project.model_validate_json(run.config.project_bytes)
+    t = run.time
+    if run.status not in ("COMPLETED", "FAILED", "CANCELLED"):
+        raise ValueError("invalid run status")
+    if t.ndim != 1 or not 1 <= len(t) <= run.config.max_samples or not np.isfinite(t).all() or t[0] != 0 or np.any(np.diff(t) <= 0):
+        raise ValueError("invalid sample time")
+    end = p.solver.dt * p.solver.steps
+    tol = max(1e-12, abs(end) * 1e-12)
+    if t[-1] > end + tol:
+        raise ValueError("run exceeds configured horizon")
+    if run.status == "COMPLETED" and run.reason != "floor_crossing" and abs(t[-1] - end) > tol:
+        raise ValueError("completed run does not reach configured horizon")
+    if run.status != "COMPLETED" and not isinstance(run.reason, str):
+        raise ValueError("partial run requires reason")
+    n = len(run.config.body_ids)
+    count = len(t)
+    for k in run_fields(run):
+        a = getattr(run,k)
+        shape = (count,n,2) if k in ("position","velocity") else (count,2) if k=="momentum" else (count,n) if k in ("angle","omega") else (count,len(p.constraints)) if k=="constraint_error" else (count,)
+        if a is None or a.shape != shape or a.dtype != np.dtype("<f8") or not np.isfinite(a).all():
+            raise ValueError("invalid record array: "+k)
+    if not np.array_equal(run.position[0],run.config.initial[0]) or not np.array_equal(run.velocity[0],run.config.initial[1]):
+        raise ValueError("initial state mismatch")
+    if (p.backend == "rigid2d") != (run.angle is not None):
+        raise ValueError("record backend mismatch")
+    if run.angle is not None:
+        specs = sorted(p.bodies,key=lambda x:x.id)
+        if not np.array_equal(run.angle[0],[b.angle for b in specs]) or not np.array_equal(run.omega[0],[b.angular_velocity for b in specs]):
+            raise ValueError("initial angular state mismatch")
+    previous = -1.
+    floor_seen = False
+    for i, raw in enumerate(run.events):
+        event = strict_loads(raw)
+        if not isinstance(event,dict) or set(event) != {"event_id","step","time_s","kind","body_ids","payload"}:
+            raise ValueError("invalid event record")
+        tick, et, ids = event["step"],event["time_s"],event["body_ids"]
+        if type(event["event_id"]) is not int or event["event_id"] != i or type(tick) is not int or not 0 <= tick <= p.solver.steps or type(et) not in (int,float) or not previous <= et <= t[-1]+tol or not 0 <= et:
+            raise ValueError("invalid event order/time")
+        if not isinstance(ids,list) or not ids or any(not isinstance(x,str) or x not in run.config.index for x in ids) or not isinstance(event["payload"],dict):
+            raise ValueError("invalid event identity/payload")
+        if event["kind"] == "floor_crossing":
+            if p.backend != "point" or p.world.floor is None or len(ids)!=1 or abs(et-t[-1])>tol:
+                raise ValueError("invalid floor event")
+            floor_seen = True
+        elif event["kind"] == "contact_impulse":
+            if p.backend != "rigid2d" or len(ids)!=2 or ids[0]==ids[1] or abs(et-tick*p.solver.dt)>tol:
+                raise ValueError("invalid contact event")
+            payload=event["payload"]
+            for key in ("normal_a_to_b","impulse_on_a"):
+                v=payload.get(key)
+                if not isinstance(v,list) or len(v)!=2 or any(type(x) not in (int,float) or not math.isfinite(x) for x in v):
+                    raise ValueError("invalid contact vector")
+            for key in ("normal_impulse_magnitude","tangent_impulse_on_a","effective_restitution","effective_friction","penetration_m"):
+                v=payload.get(key)
+                if type(v) not in (int,float) or not math.isfinite(v):
+                    raise ValueError("invalid contact scalar")
+            if type(payload.get("first_contact")) is not bool or not isinstance(payload.get("points"),list):
+                raise ValueError("invalid contact details")
+        else:
+            raise ValueError("unknown event kind")
+        previous=et
+    if run.reason=="floor_crossing" and not floor_seen:
+        raise ValueError("missing terminal floor event")
+
+
 def seal(run, output_dir):
+    try:
+        validate_record(run)
+    except (ValueError,TypeError,KeyError,AttributeError) as exc:
+        raise SimulationError("INVALID_SCHEMA",str(exc)) from exc
     root = Path(output_dir)
     root.mkdir(parents=True, exist_ok=True)
     fields = run_fields(run)
@@ -105,7 +177,14 @@ def seal(run, output_dir):
             "unsupported_fields": ["dissipation"] if run.angle is not None else [],
             "arrays": {k: {"shape": list(getattr(run, k).shape), "dtype": "<f8"} for k in fields},
         }
+        if run.provenance is not None:
+            origin = strict_loads(run.provenance)
+            manifest["source_revision"] = origin["source_revision"]
+            manifest["environment"] = origin["environment"]
         (stage / "manifest.json").write_bytes(canonical(manifest))
+        for file in stage.iterdir():
+            with file.open("rb+") as stream:
+                os.fsync(stream.fileno())
         dest = root / uid
         os.rename(stage, dest)
         return dest
@@ -147,6 +226,8 @@ def load_run(path):
                 or file_hash(f) != info["sha256"]
             ):
                 raise ValueError(f"artifact verification failed: {name}")
+        if safe("project.json").stat().st_size > 64 * 1024**2 or any(safe(name).stat().st_size > 4 * 1024**2 for name in ("diagnostics.json","metrics.json")):
+            raise ValueError("run metadata exceeds budget")
         project = Project.model_validate(strict_loads(safe("project.json").read_bytes()))
         cfg = compile_project(project)
         fields = FIELDS + RIGID_FIELDS if project.backend == "rigid2d" else FIELDS
@@ -173,8 +254,6 @@ def load_run(path):
                         or list(shape) != m["arrays"][key]["shape"]
                     ):
                         raise ValueError("invalid array header")
-                    import math
-
                     if (
                         math.prod(shape) * 8 > MAX_BYTES
                         or math.prod(shape) * 8 != z.getinfo(key + ".npy").file_size - f.tell()
@@ -222,9 +301,13 @@ def load_run(path):
             events=events,
             run_id=uid,
             solver_diagnostics=diagnostics.get("solver", {}),
+            provenance=canonical({"source_revision":m.get("source_revision"),"environment":m["environment"]}),
         )
+        validate_record(run)
+        if (m["start_s"] != float(run.time[0]) or m["end_s"] != float(run.time[-1]) or m["configuration_hash"] != m["scene_hash"] or m["unit_system"] != project.units or m["solver"] != project.solver.model_dump(mode="json") or m["unsupported_fields"] != (["dissipation"] if run.angle is not None else [])):
+            raise ValueError("manifest semantic metadata mismatch")
         if state_digest(run) != m["state_digest"]:
             raise ValueError("semantic state digest mismatch")
         return run
-    except (OSError, ValueError, TypeError, KeyError, AttributeError, zipfile.BadZipFile) as e:
+    except (OSError, ValueError, TypeError, KeyError, AttributeError, IndexError, EOFError, RecursionError, zipfile.BadZipFile) as e:
         raise SimulationError("IO_ERROR", str(e)) from e

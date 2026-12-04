@@ -50,7 +50,8 @@ def run_adaptive(config, on_progress=None, cancel_token=None, sample_sink=None):
         q, v = z[:-2].reshape(2, n, 2)
         _, u, _, _ = diag(t, z)
         energy = float(0.5 * np.sum(m[:, None] * v**2) + u)
-        if not np.isfinite(energy):
+        momentum = np.sum(m[:, None] * v, axis=0)
+        if not np.isfinite(energy) or not np.isfinite(momentum).all():
             raise SimulationError("NUMERIC_FAILURE", "nonfinite adaptive energy")
         if sample_sink is not None:
             sample_sink(
@@ -59,7 +60,7 @@ def run_adaptive(config, on_progress=None, cancel_token=None, sample_sink=None):
                     "position": q,
                     "velocity": v,
                     "energy": energy,
-                    "momentum": np.sum(m[:, None] * v, axis=0),
+                    "momentum": momentum,
                     "external_work": z[-2],
                     "dissipation": z[-1],
                 },
@@ -139,10 +140,10 @@ def run_adaptive(config, on_progress=None, cancel_token=None, sample_sink=None):
                 y = result.y[:, -1].copy()
                 t = actual
                 if result.status == 1:
-                    save(t, y)
                     for i, roots in enumerate(result.t_events):
                         if len(roots):
                             event_record(t, y, i)
+                    save(t, y)
                     reason = "floor_crossing"
                     break
                 if on_progress:

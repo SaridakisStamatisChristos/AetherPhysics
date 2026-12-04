@@ -145,6 +145,7 @@ class RunRecord:
     constraint_error: np.ndarray | None = None
     run_id: str = field(default_factory=lambda: uuid4().hex)
     solver_diagnostics: Mapping[str, float | int] = field(default_factory=dict)
+    provenance: bytes | None = None
 
     def __post_init__(self):
         object.__setattr__(
@@ -177,7 +178,8 @@ def run_point(config, on_progress=None, cancel_token=None, sample_sink=None):
         energy = float(0.5 * np.sum(m[:, None] * y[1] ** 2) + u)
         momentum = np.sum(m[:, None] * y[1], axis=0)
         if (
-            not np.isfinite(energy)
+            not np.isfinite(y).all()
+            or not np.isfinite(energy)
             or not np.isfinite(momentum).all()
             or not np.isfinite([cumulative_work, cumulative_loss]).all()
         ):

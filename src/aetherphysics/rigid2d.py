@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import math
 
 import numpy as np
@@ -268,22 +269,12 @@ def run_rigid(config, on_progress=None, cancel_token=None, sample_sink=None):
         q, v, a, w = st
         if not all(np.isfinite(x).all() for x in st):
             raise SimulationError("NUMERIC_FAILURE", "nonfinite rigid state")
-        times.append(t)
-        Q.append(q)
-        V.append(v)
-        A.append(a)
-        W.append(w)
-        E.append(
-            float(
-                0.5 * np.sum(m[:, None] * v * v)
-                + 0.5 * np.sum(inertia * w * w)
-                - np.sum(m[:, None] * q * np.asarray(project.world.gravity))
-            )
+        energy = float(
+            0.5 * np.sum(m[:, None] * v * v)
+            + 0.5 * np.sum(inertia * w * w)
+            - np.sum(m[:, None] * q * np.asarray(project.world.gravity))
         )
-        P.append(np.sum(m[:, None] * v, axis=0))
-        work.append(cumulative_work)
-        losses.append(0.0)  # masked unavailable in rigid metadata
-        depths.append(penetration)
+        momentum = np.sum(m[:, None] * v, axis=0)
         vals = []
         for j, b, c, _ in joints:
             d = (b.local_to_world(tuple(j.anchor)) - c.local_to_world(tuple(j.other_anchor))).length
@@ -294,6 +285,18 @@ def run_rigid(config, on_progress=None, cancel_token=None, sample_sink=None):
                 if j.type == "slide"
                 else d
             )
+        if not (np.isfinite([energy, cumulative_work, penetration]).all() and np.isfinite(momentum).all() and np.isfinite(vals).all()):
+            raise SimulationError("NUMERIC_FAILURE", "nonfinite rigid diagnostics")
+        times.append(t)
+        Q.append(q)
+        V.append(v)
+        A.append(a)
+        W.append(w)
+        E.append(energy)
+        P.append(momentum)
+        work.append(cumulative_work)
+        losses.append(0.0)  # masked unavailable in rigid metadata
+        depths.append(penetration)
         errors.append(vals)
         if sample_sink is not None:
             sample_sink(
@@ -349,7 +352,13 @@ def run_rigid(config, on_progress=None, cancel_token=None, sample_sink=None):
     except (SimulationError, FloatingPointError) as e:
         status, reason = "FAILED", f"{getattr(e, 'code', 'NUMERIC_FAILURE')}: {e}"
     if times[-1] != last_tick * s.dt:
-        save(last_tick * s.dt, st)
+        try:
+            save(last_tick * s.dt, st)
+        except (SimulationError, FloatingPointError) as e:
+            status, reason = "FAILED", f"{getattr(e, 'code', 'NUMERIC_FAILURE')}: {e}"
+    if status == "FAILED":
+        while events and json.loads(events[-1])["time_s"] > times[-1]:
+            events.pop()
     return RunRecord(
         config,
         status,

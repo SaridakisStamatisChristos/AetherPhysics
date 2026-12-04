@@ -66,7 +66,7 @@ def analyze(run, metrics=None):
                 "support": "estimated",
                 "step_contact_count": len(run.events),
                 "maximum_sample_interval_penetration": float(run.penetration.max()),
-                "units": "m",
+                "units": "m" if project.units == "SI" else "1",
                 "warning": "discrete iterative contact, not exact impact",
             }
         elif key == "equilibrium" and project.backend == "rigid2d":

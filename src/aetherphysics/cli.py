@@ -83,7 +83,7 @@ def main(argv=None):
             p.add_argument("path")
         if cmd == "gui":
             p.add_argument("path", nargs="?")
-        if cmd in ("run", "export", "bundle", "sweep", "recover"):
+        if cmd in ("run", "export", "bundle", "sweep", "sweep-grid", "recover"):
             p.add_argument("--out", required=True)
         if cmd == "import":
             p.add_argument("--out")
@@ -197,6 +197,9 @@ def main(argv=None):
             result = export(load_run(a.path), a.format, a.out, a.view, a.overwrite, **options)
         print(json.dumps(result, allow_nan=False, indent=None if getattr(a, "json", False) else 2))
         return 0
+    except KeyboardInterrupt:
+        print(json.dumps({"code": "CANCELLED", "message": "interrupted; recover any committed journal"}), file=sys.stderr)
+        return 130
     except SimulationError as e:
         print(json.dumps({"code": e.code, "message": str(e)}), file=sys.stderr)
         return {
@@ -207,6 +210,7 @@ def main(argv=None):
             "NUMERIC_FAILURE": 4,
             "SINGULARITY": 4,
             "IO_ERROR": 5,
+            "CANCELLED": 130,
         }.get(e.code, 4)
     except ValueError as e:
         print(json.dumps({"code": "INVALID_SCHEMA", "message": str(e)}), file=sys.stderr)
