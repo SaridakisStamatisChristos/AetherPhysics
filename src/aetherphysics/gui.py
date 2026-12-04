@@ -323,12 +323,12 @@ class Canvas(W.QWidget):
                 fscale = 65 / (max(1.0, fmax) * self.scale)
                 for q, v in zip(self.q, f):
                     arrow(q, v * fscale, palette["force"])
-                force_label = f"  |  Force: {fscale * self.scale:.1f} px/unit"
+                force_label = f"  |  Force: {fscale * self.scale:.1f} px/{'N' if self.project.units == 'SI' else 'normalized unit'}"
             except (ValueError, RuntimeError, ArithmeticError, SimulationError):
                 force_label = "  |  Force unavailable"
         pen(palette["text"])
         p.drawText(
-            12, self.height() - 12, f"Velocity: {vscale * self.scale:.1f} px/unit" + force_label
+            12, self.height() - 12, f"Velocity: {vscale * self.scale:.1f} px/{'(m/s)' if self.project.units == 'SI' else 'normalized unit'}" + force_label
         )
 
 
@@ -580,6 +580,8 @@ class Studio(W.QMainWindow):
         self.actions["Compare"].setEnabled(not running and len(self.history) > 1)
         self.actions["Export"].setEnabled(not running and self.run is not None)
         self.actions["Reset"].setEnabled(not running)
+        self.actions["Undo"].setEnabled(not running and bool(self.undo_stack))
+        self.actions["Redo"].setEnabled(not running and bool(self.redo_stack))
         self.history_box.setEnabled(not running)
 
     def refresh(self):
@@ -680,6 +682,8 @@ class Studio(W.QMainWindow):
                 "k": "k (N/m)",
                 "c": "drag coefficient",
             }.get(key, key)
+            if self.project.units == "dimensionless":
+                label = label.split(" (")[0] + (" (normalized)" if " (" in label else "")
             edit = W.QLineEdit(json.dumps(value))
             edit.setAccessibleName(label)
             edit.setObjectName("field_" + key)

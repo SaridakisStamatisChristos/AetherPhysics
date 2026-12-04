@@ -102,3 +102,7 @@ See [dependency evidence](docs/dependencies.md) and [the committed project schem
 Run the test suite from the installed environment using `python -m pytest -q`.
 The Actions workflows record actual checks; consult the campaign checkpoint for
 unverified gates, performance measurements and remaining work.
+
+## Scientific acceptance and audit
+
+The [independent lab predicates](docs/lab-oracles.md) explain all 18 example checks. [SOTA audit and remediation ledger](docs/evidence/sota-audit-2026-12-04.md) records the defects found after the first green matrix. The SDK exposes `compare_phase` for smooth sinusoidal point trajectories and rejects unsupported contact or poorly resolved fits. Provenance attached to a run describes the original producer, not the machine that later imports or exports it. Native desktop acceptance is separate from automated Qt rendering.

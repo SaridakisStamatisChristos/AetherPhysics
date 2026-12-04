@@ -324,7 +324,12 @@ def import_bundle(path, output_dir=None):
                 for i in infos:
                     if i.is_dir() or stat.S_ISLNK(i.external_attr >> 16):
                         raise ValueError("unsafe bundle member")
-                    cap = MAX_BYTES if i.filename == "trajectory.npz" else 128 * 1024**2
+                    cap = (
+                        MAX_BYTES if i.filename == "trajectory.npz"
+                        else 128 * 1024**2 if i.filename == "events.jsonl"
+                        else 64 * 1024**2 if i.filename == "project.json"
+                        else 4 * 1024**2
+                    )
                     if i.file_size > cap:
                         raise ValueError("bundle member exceeds limit")
                     if shutil.disk_usage(root).free < i.file_size + 16 * 1024**2:
