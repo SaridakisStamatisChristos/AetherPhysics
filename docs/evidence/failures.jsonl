@@ -1,0 +1,8 @@
+{"date":"2026-12-04","stage":"Repository bootstrap","detail":"Empty repository required README-only base commit; no merge performed","run":null}
+{"date":"2026-12-04","stage":"Qt offscreen","detail":"Missing libEGL; resolved with Ubuntu prerequisites","run":"https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47307472333"}
+{"date":"2026-12-04","stage":"Wheel resolution","detail":"Non-ASCII license header caused failure; repaired parser and reran","run":"https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47308735316"}
+{"date":"2026-12-04","stage":"Scientific regression","detail":"Driven oscillator singularity; separate linear drag and atomic finite sample validation","run":"https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47309063887"}
+{"date":"2026-12-04","stage":"Formatting","detail":"Remaining Ruff diagnostics resolved iteratively","run":"https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47309357304"}
+{"date":"2026-12-04","stage":"Type checking","detail":"NumPy Python 3.12 stub with mypy 3.11; checker aligned to Python 3.12, outcome pending","run":"https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47309627409"}
+{"date":"2026-12-04","stage":"Windows release","detail":"Runner lacked FFmpeg; added runner-only Chocolatey prerequisite","run":"https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47309971757"}
+{"date":"2026-12-04","stage":"Source quality","detail":"One storage.py line failed formatting after revision metadata change; wrapped in checkpoint","run":"https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47310172957"}

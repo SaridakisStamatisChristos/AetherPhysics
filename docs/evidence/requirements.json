@@ -7,8 +7,8 @@
       "A3"
     ],
     "source": "handoff §0.2",
-    "status": "UNVERIFIED",
-    "rationale": null
+    "status": "PARTIAL",
+    "rationale": "Implementation exists; complete acceptance predicates and final exact-head evidence remain open. See gates.json."
   },
   {
     "id": "R02",
@@ -21,8 +21,8 @@
       "B5"
     ],
     "source": "handoff §0.2",
-    "status": "UNVERIFIED",
-    "rationale": null
+    "status": "PARTIAL",
+    "rationale": "Implementation exists; complete acceptance predicates and final exact-head evidence remain open. See gates.json."
   },
   {
     "id": "R03",
@@ -34,8 +34,8 @@
       "C5"
     ],
     "source": "handoff §0.2",
-    "status": "UNVERIFIED",
-    "rationale": null
+    "status": "PARTIAL",
+    "rationale": "Implementation exists; complete acceptance predicates and final exact-head evidence remain open. See gates.json."
   },
   {
     "id": "R04",
@@ -47,8 +47,8 @@
       "D5"
     ],
     "source": "handoff §0.2",
-    "status": "UNVERIFIED",
-    "rationale": null
+    "status": "PARTIAL",
+    "rationale": "Implementation exists; complete acceptance predicates and final exact-head evidence remain open. See gates.json."
   },
   {
     "id": "R05",
@@ -60,8 +60,8 @@
       "E5"
     ],
     "source": "handoff §0.2",
-    "status": "UNVERIFIED",
-    "rationale": null
+    "status": "PARTIAL",
+    "rationale": "Implementation exists; complete acceptance predicates and final exact-head evidence remain open. See gates.json."
   },
   {
     "id": "R06",
@@ -71,8 +71,8 @@
       "F3"
     ],
     "source": "handoff §0.2",
-    "status": "UNVERIFIED",
-    "rationale": null
+    "status": "PARTIAL",
+    "rationale": "Implementation exists; complete acceptance predicates and final exact-head evidence remain open. See gates.json."
   },
   {
     "id": "R07",
@@ -82,8 +82,8 @@
       "F5"
     ],
     "source": "handoff §0.2",
-    "status": "UNVERIFIED",
-    "rationale": null
+    "status": "PARTIAL",
+    "rationale": "Implementation exists; complete acceptance predicates and final exact-head evidence remain open. See gates.json."
   },
   {
     "id": "R08",
@@ -120,8 +120,8 @@
       "F5"
     ],
     "source": "handoff §0.2",
-    "status": "UNVERIFIED",
-    "rationale": null
+    "status": "PARTIAL",
+    "rationale": "Implementation exists; complete acceptance predicates and final exact-head evidence remain open. See gates.json."
   },
   {
     "id": "R09",
@@ -158,8 +158,8 @@
       "F5"
     ],
     "source": "handoff §0.2",
-    "status": "UNVERIFIED",
-    "rationale": null
+    "status": "PARTIAL",
+    "rationale": "Implementation exists; complete acceptance predicates and final exact-head evidence remain open. See gates.json."
   },
   {
     "id": "R10",
@@ -167,8 +167,8 @@
       "F4"
     ],
     "source": "handoff §0.2",
-    "status": "UNVERIFIED",
-    "rationale": null
+    "status": "PARTIAL",
+    "rationale": "Implementation exists; complete acceptance predicates and final exact-head evidence remain open. See gates.json."
   },
   {
     "id": "R11",
@@ -192,7 +192,7 @@
       "F5"
     ],
     "source": "handoff §0.2",
-    "status": "UNVERIFIED",
-    "rationale": null
+    "status": "PARTIAL",
+    "rationale": "Implementation exists; complete acceptance predicates and final exact-head evidence remain open. See gates.json."
   }
 ]

@@ -1,10 +1,19 @@
 [
   {
     "claim": "v1.0 readiness",
-    "status": "UNVERIFIED"
+    "status": "UNVERIFIED",
+    "decision": "NO-GO: 30 original hard gates remain partially evidenced"
   },
   {
     "claim": "Windows/Ubuntu release portability",
-    "status": "UNVERIFIED"
+    "status": "PARTIAL",
+    "evidence": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47310172920",
+    "limitations": "Ubuntu 24.04 3.11/3.12 passed; all supported lanes and final exact-head results required"
+  },
+  {
+    "claim": "Runnable scientific development candidate",
+    "status": "VERIFIED",
+    "evidence": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47309971694",
+    "scope": "90 tests passed in 12.62s on Ubuntu 24.04 Python 3.12; not complete handoff compliance"
   }
 ]

@@ -1,242 +1,576 @@
 [
   {
     "id": "A1",
-    "status": "UNVERIFIED",
+    "status": "PARTIAL",
     "predicate": "clean venv install on Windows and Ubuntu, package import from unrelated directory with no Qt installed, `doctor --json` parses, unavailable optional dependency diagnosed, lock inventory contains every installed distribution and license. No application license inferred.",
-    "candidate_sha": null,
-    "evidence": [],
-    "limitations": "Initial repository; no gate evaluated"
+    "candidate_sha": "30d8c839f9f1e1d76bae53390db6a91956cfef3e",
+    "evidence": [
+      {
+        "run": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47309971694",
+        "tested_sha": "0d789aad897e9cb88758fd96c0c3750ba9b66ff5",
+        "scope": "90-test Ubuntu 24.04/Python 3.12 regression, not complete predicate proof"
+      },
+      {
+        "run": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47310172920",
+        "tested_sha": "30d8c839f9f1e1d76bae53390db6a91956cfef3e",
+        "scope": "Exact-head release matrix; Ubuntu 24.04 Python 3.11 and 3.12 passed at checkpoint; other lanes pending"
+      },
+      {
+        "run": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47308735316",
+        "scope": "Observed wheel resolution on four OS/Python combinations; generated eight hashed base/full locks"
+      }
+    ],
+    "limitations": "License audit, bootstrap inventory and remaining platform lanes."
   },
   {
     "id": "A2",
-    "status": "UNVERIFIED",
+    "status": "PARTIAL",
     "predicate": "round-trip spring and rigid scenes with stable semantic hash, at least 30 distinct invalid fixtures including duplicate keys/IDs, NaN, negative mass, orphan reference, nonconvex polygon, unsupported version and dimensional mismatch; no partially compiled scene. Equivalent reordered JSON objects hash identically, changed physical value changes hash.",
-    "candidate_sha": null,
-    "evidence": [],
-    "limitations": "Initial repository; no gate evaluated"
+    "candidate_sha": "30d8c839f9f1e1d76bae53390db6a91956cfef3e",
+    "evidence": [
+      {
+        "run": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47309971694",
+        "tested_sha": "0d789aad897e9cb88758fd96c0c3750ba9b66ff5",
+        "scope": "90-test Ubuntu 24.04/Python 3.12 regression, not complete predicate proof"
+      },
+      {
+        "run": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47310172920",
+        "tested_sha": "30d8c839f9f1e1d76bae53390db6a91956cfef3e",
+        "scope": "Exact-head release matrix; Ubuntu 24.04 Python 3.11 and 3.12 passed at checkpoint; other lanes pending"
+      }
+    ],
+    "limitations": "Schema/migration artifact and complete predicate review."
   },
   {
     "id": "A3",
-    "status": "UNVERIFIED",
+    "status": "PARTIAL",
     "predicate": "round-trip body ID mapping for 50 shuffled scenes with identical compiled ordering; mutation of source or snapshot cannot alter active state; unsupported mixed backend fails before stepping; allocation estimate rejects >2 GiB and NaN never reaches backend.",
-    "candidate_sha": null,
-    "evidence": [],
-    "limitations": "Initial repository; no gate evaluated"
+    "candidate_sha": "30d8c839f9f1e1d76bae53390db6a91956cfef3e",
+    "evidence": [
+      {
+        "run": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47309971694",
+        "tested_sha": "0d789aad897e9cb88758fd96c0c3750ba9b66ff5",
+        "scope": "90-test Ubuntu 24.04/Python 3.12 regression, not complete predicate proof"
+      },
+      {
+        "run": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47310172920",
+        "tested_sha": "30d8c839f9f1e1d76bae53390db6a91956cfef3e",
+        "scope": "Exact-head release matrix; Ubuntu 24.04 Python 3.11 and 3.12 passed at checkpoint; other lanes pending"
+      }
+    ],
+    "limitations": "Independent >2 GiB allocation and all ownership/backend rejection cases."
   },
   {
     "id": "A4",
-    "status": "UNVERIFIED",
+    "status": "PARTIAL",
     "predicate": "constant velocity and acceleration fixtures reproduce exact analytic position/velocity within 1e-10 scaled error for methods exact for that case; Euler shows expected first-order error rather than falsely exact trajectory. On oscillator smooth benchmark h=0.1,0.05,0.025 observed orders ≥0.8, ≥1.8, ≥3.6 for Euler/semi-implicit, Verlet, RK4 respectively in applicable asymptotic range. Reject velocity-dependent Verlet, nonintegral duration and nonfinite step.",
-    "candidate_sha": null,
-    "evidence": [],
-    "limitations": "Initial repository; no gate evaluated"
+    "candidate_sha": "30d8c839f9f1e1d76bae53390db6a91956cfef3e",
+    "evidence": [
+      {
+        "run": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47309971694",
+        "tested_sha": "0d789aad897e9cb88758fd96c0c3750ba9b66ff5",
+        "scope": "90-test Ubuntu 24.04/Python 3.12 regression, not complete predicate proof"
+      },
+      {
+        "run": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47310172920",
+        "tested_sha": "30d8c839f9f1e1d76bae53390db6a91956cfef3e",
+        "scope": "Exact-head release matrix; Ubuntu 24.04 Python 3.11 and 3.12 passed at checkpoint; other lanes pending"
+      }
+    ],
+    "limitations": "Complete nonfinite/nonintegral duration and scaled analytic assertions."
   },
   {
     "id": "A5",
-    "status": "UNVERIFIED",
+    "status": "PARTIAL",
     "predicate": "documented installed CLI produces sealed record; SDK and CLI produce identical semantic state digest on same environment; killed/cancelled run not marked completed; corrupt chunk fails verification; final sample included when stride not divisor. No GUI import in headless process.",
-    "candidate_sha": null,
-    "evidence": [],
-    "limitations": "Initial repository; no gate evaluated"
+    "candidate_sha": "30d8c839f9f1e1d76bae53390db6a91956cfef3e",
+    "evidence": [
+      {
+        "run": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47309971694",
+        "tested_sha": "0d789aad897e9cb88758fd96c0c3750ba9b66ff5",
+        "scope": "90-test Ubuntu 24.04/Python 3.12 regression, not complete predicate proof"
+      },
+      {
+        "run": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47310172920",
+        "tested_sha": "30d8c839f9f1e1d76bae53390db6a91956cfef3e",
+        "scope": "Exact-head release matrix; Ubuntu 24.04 Python 3.11 and 3.12 passed at checkpoint; other lanes pending"
+      }
+    ],
+    "limitations": "Streaming chunk storage, killed-process recovery and corrupt-chunk fixtures."
   },
   {
     "id": "B1",
-    "status": "UNVERIFIED",
+    "status": "PARTIAL",
     "predicate": "no-drag example v=10 m/s at 45°, g=9.80665 gives range v²/g to relative 1e-5 using accurate integration/event localization; linear-drag terminal velocity converges to mg/c within 1% at 5 time constants; velocity sign and zero-gravity limits checked. Ground crossing at initial time handled explicitly.",
-    "candidate_sha": null,
-    "evidence": [],
-    "limitations": "Initial repository; no gate evaluated"
+    "candidate_sha": "30d8c839f9f1e1d76bae53390db6a91956cfef3e",
+    "evidence": [
+      {
+        "run": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47309971694",
+        "tested_sha": "0d789aad897e9cb88758fd96c0c3750ba9b66ff5",
+        "scope": "90-test Ubuntu 24.04/Python 3.12 regression, not complete predicate proof"
+      },
+      {
+        "run": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47310172920",
+        "tested_sha": "30d8c839f9f1e1d76bae53390db6a91956cfef3e",
+        "scope": "Exact-head release matrix; Ubuntu 24.04 Python 3.11 and 3.12 passed at checkpoint; other lanes pending"
+      }
+    ],
+    "limitations": "Initial ground crossing and full zero-gravity/sign edge coverage."
   },
   {
     "id": "B2",
-    "status": "UNVERIFIED",
+    "status": "PARTIAL",
     "predicate": "m=1, k=4, c=0, x0=1 period π to within 0.1% over ten cycles with adequate step; analytic under/critical/overdamped solutions agree to 1e-5 scaled error via adaptive backend after B4; equal-opposite force pair residual ≤1e-12 relative; drag/spring damping cannot inject work except roundoff tolerance.",
-    "candidate_sha": null,
-    "evidence": [],
-    "limitations": "Initial repository; no gate evaluated"
+    "candidate_sha": "30d8c839f9f1e1d76bae53390db6a91956cfef3e",
+    "evidence": [
+      {
+        "run": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47309971694",
+        "tested_sha": "0d789aad897e9cb88758fd96c0c3750ba9b66ff5",
+        "scope": "90-test Ubuntu 24.04/Python 3.12 regression, not complete predicate proof"
+      },
+      {
+        "run": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47310172920",
+        "tested_sha": "30d8c839f9f1e1d76bae53390db6a91956cfef3e",
+        "scope": "Exact-head release matrix; Ubuntu 24.04 Python 3.11 and 3.12 passed at checkpoint; other lanes pending"
+      }
+    ],
+    "limitations": "All ten-cycle and damping-work/equal-opposite numerical assertions."
   },
   {
     "id": "B3",
-    "status": "UNVERIFIED",
+    "status": "PARTIAL",
     "predicate": "equal m,k fixed ends gives squared frequencies k/m and 3k/m; eigen residual normalized ≤1e-10 and mass orthogonality ≤1e-10; antisymmetric initial condition excites corresponding mode within 1e-3 leakage; zero/negative eigenvalues handled explicitly; no invented normal modes for nonlinear springs.",
-    "candidate_sha": null,
-    "evidence": [],
-    "limitations": "Initial repository; no gate evaluated"
+    "candidate_sha": "30d8c839f9f1e1d76bae53390db6a91956cfef3e",
+    "evidence": [
+      {
+        "run": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47309971694",
+        "tested_sha": "0d789aad897e9cb88758fd96c0c3750ba9b66ff5",
+        "scope": "90-test Ubuntu 24.04/Python 3.12 regression, not complete predicate proof"
+      },
+      {
+        "run": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47310172920",
+        "tested_sha": "30d8c839f9f1e1d76bae53390db6a91956cfef3e",
+        "scope": "Exact-head release matrix; Ubuntu 24.04 Python 3.11 and 3.12 passed at checkpoint; other lanes pending"
+      }
+    ],
+    "limitations": "Antisymmetric leakage and zero/negative eigenvalue coverage."
   },
   {
     "id": "B4",
-    "status": "UNVERIFIED",
+    "status": "PARTIAL",
     "predicate": "DOP853 harmonic and projectile trajectories agree with analytic references within 1e-8 scaled under configured tolerances; event time error ≤1e-7 s on known crossing; deliberately small max-step event fixture demonstrates resolution dependence; unsuccessful solve and cancellation return typed status; no extrapolated sample beyond terminal event.",
-    "candidate_sha": null,
-    "evidence": [],
-    "limitations": "Initial repository; no gate evaluated"
+    "candidate_sha": "30d8c839f9f1e1d76bae53390db6a91956cfef3e",
+    "evidence": [
+      {
+        "run": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47309971694",
+        "tested_sha": "0d789aad897e9cb88758fd96c0c3750ba9b66ff5",
+        "scope": "90-test Ubuntu 24.04/Python 3.12 regression, not complete predicate proof"
+      },
+      {
+        "run": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47310172920",
+        "tested_sha": "30d8c839f9f1e1d76bae53390db6a91956cfef3e",
+        "scope": "Exact-head release matrix; Ubuntu 24.04 Python 3.11 and 3.12 passed at checkpoint; other lanes pending"
+      }
+    ],
+    "limitations": "Independent max-step sensitivity, failed-solve and cancellation edge cases."
   },
   {
     "id": "B5",
-    "status": "UNVERIFIED",
+    "status": "PARTIAL",
     "predicate": "conservative Verlet oscillator relative energy envelope ≤2e-3 for dt=0.02 and 100 periods; linear-drag work balance residual ≤1e-3 normalized with declared quadrature; no fake balance for unsupported force; each six lab presets validates/runs headless and has explanatory metadata plus independent expected metric.",
-    "candidate_sha": null,
-    "evidence": [],
-    "limitations": "Initial repository; no gate evaluated"
+    "candidate_sha": "30d8c839f9f1e1d76bae53390db6a91956cfef3e",
+    "evidence": [
+      {
+        "run": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47309971694",
+        "tested_sha": "0d789aad897e9cb88758fd96c0c3750ba9b66ff5",
+        "scope": "90-test Ubuntu 24.04/Python 3.12 regression, not complete predicate proof"
+      },
+      {
+        "run": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47310172920",
+        "tested_sha": "30d8c839f9f1e1d76bae53390db6a91956cfef3e",
+        "scope": "Exact-head release matrix; Ubuntu 24.04 Python 3.11 and 3.12 passed at checkpoint; other lanes pending"
+      }
+    ],
+    "limitations": "Complete independent per-lab metrics and unsupported-work cases."
   },
   {
     "id": "C1",
-    "status": "UNVERIFIED",
+    "status": "PARTIAL",
     "predicate": "free rotating body angle agrees with θ0+ωt within 1e-8 scaled in contact-free scene; circle moment matches 0.5mr²; box moment matches m(w²+h²)/12; zero geometry and invalid poly rejected. Same-engine repeat on pinned single-thread environment yields same state digest in fixtures.",
-    "candidate_sha": null,
-    "evidence": [],
-    "limitations": "Initial repository; no gate evaluated"
+    "candidate_sha": "30d8c839f9f1e1d76bae53390db6a91956cfef3e",
+    "evidence": [
+      {
+        "run": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47309971694",
+        "tested_sha": "0d789aad897e9cb88758fd96c0c3750ba9b66ff5",
+        "scope": "90-test Ubuntu 24.04/Python 3.12 regression, not complete predicate proof"
+      },
+      {
+        "run": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47310172920",
+        "tested_sha": "30d8c839f9f1e1d76bae53390db6a91956cfef3e",
+        "scope": "Exact-head release matrix; Ubuntu 24.04 Python 3.11 and 3.12 passed at checkpoint; other lanes pending"
+      }
+    ],
+    "limitations": "Independent inertia and remaining geometry rejection tests."
   },
   {
     "id": "C2",
-    "status": "UNVERIFIED",
+    "status": "PARTIAL",
     "predicate": "head-on two circles m=1 and 2, e effective 1/0.5/0 meet predicted post-impact normal velocities within 2% of incident speed with dt ≤1/1000 and collision slop settings recorded; isolated momentum error ≤1e-6 normalized, energy loss within 3% incident kinetic scale. Separating pair no impulse; high-speed thin-wall test warns/rejects rather than silently passes through.",
-    "candidate_sha": null,
-    "evidence": [],
-    "limitations": "Initial repository; no gate evaluated"
+    "candidate_sha": "30d8c839f9f1e1d76bae53390db6a91956cfef3e",
+    "evidence": [
+      {
+        "run": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47309971694",
+        "tested_sha": "0d789aad897e9cb88758fd96c0c3750ba9b66ff5",
+        "scope": "90-test Ubuntu 24.04/Python 3.12 regression, not complete predicate proof"
+      },
+      {
+        "run": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47310172920",
+        "tested_sha": "30d8c839f9f1e1d76bae53390db6a91956cfef3e",
+        "scope": "Exact-head release matrix; Ubuntu 24.04 Python 3.11 and 3.12 passed at checkpoint; other lanes pending"
+      }
+    ],
+    "limitations": "Separating and thin-wall edge fixtures."
   },
   {
     "id": "C3",
-    "status": "UNVERIFIED",
+    "status": "PARTIAL",
     "predicate": "frictionless oblique impact preserves tangential relative speed within 1e-3 scaled; sliding block deceleration agrees with μg within 5% after transient; solid disk rolling down incline at nonslip condition approaches a=(2/3)g sin α within 5% over a stated interval. External torque angular acceleration agrees with τ/I within 1e-6 scaled in isolation. Effective material factors explicitly tested.",
-    "candidate_sha": null,
-    "evidence": [],
-    "limitations": "Initial repository; no gate evaluated"
+    "candidate_sha": "30d8c839f9f1e1d76bae53390db6a91956cfef3e",
+    "evidence": [
+      {
+        "run": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47309971694",
+        "tested_sha": "0d789aad897e9cb88758fd96c0c3750ba9b66ff5",
+        "scope": "90-test Ubuntu 24.04/Python 3.12 regression, not complete predicate proof"
+      },
+      {
+        "run": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47310172920",
+        "tested_sha": "30d8c839f9f1e1d76bae53390db6a91956cfef3e",
+        "scope": "Exact-head release matrix; Ubuntu 24.04 Python 3.11 and 3.12 passed at checkpoint; other lanes pending"
+      }
+    ],
+    "limitations": "Quantitative oblique impact, sliding, rolling and effective-material tests."
   },
   {
     "id": "C4",
-    "status": "UNVERIFIED",
+    "status": "PARTIAL",
     "predicate": "pivot pendulum small-angle period within 1% of 2π√(I_p/(mgd)) with θ0≤0.05 rad, measured over five periods; pin distance residual ≤1% of reference length after initialization; slide limit violation ≤1% span in named slow fixture; impossible or contradictory geometry yields warning/error rather than solver assertion.",
-    "candidate_sha": null,
-    "evidence": [],
-    "limitations": "Initial repository; no gate evaluated"
+    "candidate_sha": "30d8c839f9f1e1d76bae53390db6a91956cfef3e",
+    "evidence": [
+      {
+        "run": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47309971694",
+        "tested_sha": "0d789aad897e9cb88758fd96c0c3750ba9b66ff5",
+        "scope": "90-test Ubuntu 24.04/Python 3.12 regression, not complete predicate proof"
+      },
+      {
+        "run": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47310172920",
+        "tested_sha": "30d8c839f9f1e1d76bae53390db6a91956cfef3e",
+        "scope": "Exact-head release matrix; Ubuntu 24.04 Python 3.11 and 3.12 passed at checkpoint; other lanes pending"
+      }
+    ],
+    "limitations": "Five-period pendulum, slide-limit and contradictory geometry assertions."
   },
   {
     "id": "C5",
-    "status": "UNVERIFIED",
+    "status": "PARTIAL",
     "predicate": "resting five-box stack under gravity for 10 s stays within 2% body width penetration and ≤0.05 m/s final max speed on named geometry and solver settings; refinement h→h/2 does not worsen isolated impact error beyond declared noise floor; 100-body seeded scene finishes without NaN; disclose cases exceeding contact fidelity limits rather than clipping or hiding.",
-    "candidate_sha": null,
-    "evidence": [],
-    "limitations": "Initial repository; no gate evaluated"
+    "candidate_sha": "30d8c839f9f1e1d76bae53390db6a91956cfef3e",
+    "evidence": [
+      {
+        "run": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47309971694",
+        "tested_sha": "0d789aad897e9cb88758fd96c0c3750ba9b66ff5",
+        "scope": "90-test Ubuntu 24.04/Python 3.12 regression, not complete predicate proof"
+      },
+      {
+        "run": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47310172920",
+        "tested_sha": "30d8c839f9f1e1d76bae53390db6a91956cfef3e",
+        "scope": "Exact-head release matrix; Ubuntu 24.04 Python 3.11 and 3.12 passed at checkpoint; other lanes pending"
+      }
+    ],
+    "limitations": "10 s stack tolerances, refinement, 100-body fixture and fidelity boundary evidence."
   },
   {
     "id": "D1",
-    "status": "UNVERIFIED",
+    "status": "PARTIAL",
     "predicate": "independent scalar pair loop matches tiled forces/potential for 100 random systems within 1e-11 relative or scaled absolute tolerance; translation/rotation/permutation tests; two-body equal-opposite residual ≤1e-12 normalized; ε=0 coincidence errors and softened coincidence finite; peak memory measured to avoid full N² array.",
-    "candidate_sha": null,
-    "evidence": [],
-    "limitations": "Initial repository; no gate evaluated"
+    "candidate_sha": "30d8c839f9f1e1d76bae53390db6a91956cfef3e",
+    "evidence": [
+      {
+        "run": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47309971694",
+        "tested_sha": "0d789aad897e9cb88758fd96c0c3750ba9b66ff5",
+        "scope": "90-test Ubuntu 24.04/Python 3.12 regression, not complete predicate proof"
+      },
+      {
+        "run": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47310172920",
+        "tested_sha": "30d8c839f9f1e1d76bae53390db6a91956cfef3e",
+        "scope": "Exact-head release matrix; Ubuntu 24.04 Python 3.11 and 3.12 passed at checkpoint; other lanes pending"
+      }
+    ],
+    "limitations": "Rotation/permutation and measured peak memory evidence."
   },
   {
     "id": "D2",
-    "status": "UNVERIFIED",
+    "status": "PARTIAL",
     "predicate": "normalized circular binary total μ=1, separation 1, ten periods with h≤0.005 yields radial deviation ≤1e-3 and relative energy envelope ≤1e-4; barycenter displacement ≤1e-8 characteristic length; elliptic e=0.4 period error ≤0.2%. Three-body chaos presented with finite-time convergence, not exact long-term trajectory guarantee.",
-    "candidate_sha": null,
-    "evidence": [],
-    "limitations": "Initial repository; no gate evaluated"
+    "candidate_sha": "30d8c839f9f1e1d76bae53390db6a91956cfef3e",
+    "evidence": [
+      {
+        "run": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47309971694",
+        "tested_sha": "0d789aad897e9cb88758fd96c0c3750ba9b66ff5",
+        "scope": "90-test Ubuntu 24.04/Python 3.12 regression, not complete predicate proof"
+      },
+      {
+        "run": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47310172920",
+        "tested_sha": "30d8c839f9f1e1d76bae53390db6a91956cfef3e",
+        "scope": "Exact-head release matrix; Ubuntu 24.04 Python 3.11 and 3.12 passed at checkpoint; other lanes pending"
+      }
+    ],
+    "limitations": "Independent elliptic period measurement and finite-time convergence comparison."
   },
   {
     "id": "D3",
-    "status": "UNVERIFIED",
+    "status": "PARTIAL",
     "predicate": "compare known sinusoid with shifted phase and known RMS/period within 0.5% for ≥10 cycles at adequate sample rate; refuse disjoint time or mismatched dimensions; missing field yields explicit unsupported state. Event samples not linearly smeared into contact metrics.",
-    "candidate_sha": null,
-    "evidence": [],
-    "limitations": "Initial repository; no gate evaluated"
+    "candidate_sha": "30d8c839f9f1e1d76bae53390db6a91956cfef3e",
+    "evidence": [
+      {
+        "run": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47309971694",
+        "tested_sha": "0d789aad897e9cb88758fd96c0c3750ba9b66ff5",
+        "scope": "90-test Ubuntu 24.04/Python 3.12 regression, not complete predicate proof"
+      },
+      {
+        "run": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47310172920",
+        "tested_sha": "30d8c839f9f1e1d76bae53390db6a91956cfef3e",
+        "scope": "Exact-head release matrix; Ubuntu 24.04 Python 3.11 and 3.12 passed at checkpoint; other lanes pending"
+      }
+    ],
+    "limitations": "Known shifted-sine fixture and full mismatch/event-safe metric coverage."
   },
   {
     "id": "D4",
-    "status": "UNVERIFIED",
+    "status": "PARTIAL",
     "predicate": "spring k=1,4,9, m=1 produces periods 2π,π,2π/3 within 0.2%; same inputs/order generate equivalent result hashes; invalid member reports failure without overwriting successful runs; cancellation stops scheduling, partial summary valid; cap tested on oversized Cartesian product.",
-    "candidate_sha": null,
-    "evidence": [],
-    "limitations": "Initial repository; no gate evaluated"
+    "candidate_sha": "30d8c839f9f1e1d76bae53390db6a91956cfef3e",
+    "evidence": [
+      {
+        "run": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47309971694",
+        "tested_sha": "0d789aad897e9cb88758fd96c0c3750ba9b66ff5",
+        "scope": "90-test Ubuntu 24.04/Python 3.12 regression, not complete predicate proof"
+      },
+      {
+        "run": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47310172920",
+        "tested_sha": "30d8c839f9f1e1d76bae53390db6a91956cfef3e",
+        "scope": "Exact-head release matrix; Ubuntu 24.04 Python 3.11 and 3.12 passed at checkpoint; other lanes pending"
+      }
+    ],
+    "limitations": "Cartesian product cap, cancellation and all three quantitative period fixtures."
   },
   {
     "id": "D5",
-    "status": "UNVERIFIED",
+    "status": "PARTIAL",
     "predicate": "≥12 runnable labs, each with a specific observable and acceptance predicate; independent oracle tests do not import production force/integrator implementations; golden fixtures have derivation/source and regeneration procedure; deliberate force sign, doubled gravity and missing impulse mutations each fail relevant tests.",
-    "candidate_sha": null,
-    "evidence": [],
-    "limitations": "Initial repository; no gate evaluated"
+    "candidate_sha": "30d8c839f9f1e1d76bae53390db6a91956cfef3e",
+    "evidence": [
+      {
+        "run": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47309971694",
+        "tested_sha": "0d789aad897e9cb88758fd96c0c3750ba9b66ff5",
+        "scope": "90-test Ubuntu 24.04/Python 3.12 regression, not complete predicate proof"
+      },
+      {
+        "run": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47310172920",
+        "tested_sha": "30d8c839f9f1e1d76bae53390db6a91956cfef3e",
+        "scope": "Exact-head release matrix; Ubuntu 24.04 Python 3.11 and 3.12 passed at checkpoint; other lanes pending"
+      }
+    ],
+    "limitations": "Independent lab-specific acceptance predicates, golden regeneration and mutation tests."
   },
   {
     "id": "E1",
-    "status": "UNVERIFIED",
+    "status": "PARTIAL",
     "predicate": "automated Qt test creates a body and spring, edits k, undo/redo, saves and reloads equivalent project; invalid reference removal prompts or atomically removes linked entities; resize 1024×768 and 1920×1080 without obscuring transport; headless Qt offscreen smoke plus actual desktop procedure on both OS.",
-    "candidate_sha": null,
-    "evidence": [],
-    "limitations": "Initial repository; no gate evaluated"
+    "candidate_sha": "30d8c839f9f1e1d76bae53390db6a91956cfef3e",
+    "evidence": [
+      {
+        "run": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47309971694",
+        "tested_sha": "0d789aad897e9cb88758fd96c0c3750ba9b66ff5",
+        "scope": "90-test Ubuntu 24.04/Python 3.12 regression, not complete predicate proof"
+      },
+      {
+        "run": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47310172920",
+        "tested_sha": "30d8c839f9f1e1d76bae53390db6a91956cfef3e",
+        "scope": "Exact-head release matrix; Ubuntu 24.04 Python 3.11 and 3.12 passed at checkpoint; other lanes pending"
+      }
+    ],
+    "limitations": "Interactive desktop runs on both OS, comprehensive resize/accessibility and linked deletion tests."
   },
   {
     "id": "E2",
-    "status": "UNVERIFIED",
+    "status": "PARTIAL",
     "predicate": "fixed-step single step advances exactly one dt, pause advances no tick, speed multiplier cannot alter run digest; cancel 10⁶-step fixture returns within 1 s for bounded simple workload on reference machine; close during run leaves valid partial status and no orphan worker. Adaptive controls correctly disabled/limited.",
-    "candidate_sha": null,
-    "evidence": [],
-    "limitations": "Initial repository; no gate evaluated"
+    "candidate_sha": "30d8c839f9f1e1d76bae53390db6a91956cfef3e",
+    "evidence": [
+      {
+        "run": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47309971694",
+        "tested_sha": "0d789aad897e9cb88758fd96c0c3750ba9b66ff5",
+        "scope": "90-test Ubuntu 24.04/Python 3.12 regression, not complete predicate proof"
+      },
+      {
+        "run": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47310172920",
+        "tested_sha": "30d8c839f9f1e1d76bae53390db6a91956cfef3e",
+        "scope": "Exact-head release matrix; Ubuntu 24.04 Python 3.11 and 3.12 passed at checkpoint; other lanes pending"
+      }
+    ],
+    "limitations": "Measured million-step cancellation, close lifecycle and speed-independent digest evidence."
   },
   {
     "id": "E3",
-    "status": "UNVERIFIED",
+    "status": "PARTIAL",
     "predicate": "projection/inverse error <1e-9 world units in nominal viewport, y orientation correct, force arrow direction agrees with independent fixture, body positions match sample to pixel tolerance; 10 reference screenshots reviewed for clipping, scale, legibility, color-independent cues. Pan/zoom not changing solver hash.",
-    "candidate_sha": null,
-    "evidence": [],
-    "limitations": "Initial repository; no gate evaluated"
+    "candidate_sha": "30d8c839f9f1e1d76bae53390db6a91956cfef3e",
+    "evidence": [
+      {
+        "run": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47309971694",
+        "tested_sha": "0d789aad897e9cb88758fd96c0c3750ba9b66ff5",
+        "scope": "90-test Ubuntu 24.04/Python 3.12 regression, not complete predicate proof"
+      },
+      {
+        "run": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47310172920",
+        "tested_sha": "30d8c839f9f1e1d76bae53390db6a91956cfef3e",
+        "scope": "Exact-head release matrix; Ubuntu 24.04 Python 3.11 and 3.12 passed at checkpoint; other lanes pending"
+      }
+    ],
+    "limitations": "Independent landmark/force arrow/pan invariance assertions and human review of ten images."
   },
   {
     "id": "E4",
-    "status": "UNVERIFIED",
+    "status": "PARTIAL",
     "predicate": "click selected time links canvas and plots within one saved sample; full-data statistics unchanged by decimation; synthetic narrow impulse remains visible after min/max decimation; missing quantity and mismatched units shown honestly; 100k point plotted without UI freeze >250 ms on reference target (measure, report misses).",
-    "candidate_sha": null,
-    "evidence": [],
-    "limitations": "Initial repository; no gate evaluated"
+    "candidate_sha": "30d8c839f9f1e1d76bae53390db6a91956cfef3e",
+    "evidence": [
+      {
+        "run": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47309971694",
+        "tested_sha": "0d789aad897e9cb88758fd96c0c3750ba9b66ff5",
+        "scope": "90-test Ubuntu 24.04/Python 3.12 regression, not complete predicate proof"
+      },
+      {
+        "run": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47310172920",
+        "tested_sha": "30d8c839f9f1e1d76bae53390db6a91956cfef3e",
+        "scope": "Exact-head release matrix; Ubuntu 24.04 Python 3.11 and 3.12 passed at checkpoint; other lanes pending"
+      }
+    ],
+    "limitations": "Full-data statistics parity, mismatched units and measured 100k-point responsiveness."
   },
   {
     "id": "E5",
-    "status": "UNVERIFIED",
+    "status": "PARTIAL",
     "predicate": "user can open spring, change mass, run, read period and export plot in ≤8 intentional UI actions after launch; all ≥12 labs load via gallery; automated interaction covers 3 representative labs; actual review checks text contrast ≥4.5:1 for normal text, axes labels and non-color state cues, no inert advanced controls.",
-    "candidate_sha": null,
-    "evidence": [],
-    "limitations": "Initial repository; no gate evaluated"
+    "candidate_sha": "30d8c839f9f1e1d76bae53390db6a91956cfef3e",
+    "evidence": [
+      {
+        "run": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47309971694",
+        "tested_sha": "0d789aad897e9cb88758fd96c0c3750ba9b66ff5",
+        "scope": "90-test Ubuntu 24.04/Python 3.12 regression, not complete predicate proof"
+      },
+      {
+        "run": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47310172920",
+        "tested_sha": "30d8c839f9f1e1d76bae53390db6a91956cfef3e",
+        "scope": "Exact-head release matrix; Ubuntu 24.04 Python 3.11 and 3.12 passed at checkpoint; other lanes pending"
+      }
+    ],
+    "limitations": "Eight-action workflow, three complete interaction fixtures and contrast/manual review."
   },
   {
     "id": "F1",
-    "status": "UNVERIFIED",
+    "status": "PARTIAL",
     "predicate": "round-trip a 1001-sample scene, numeric equality within float serialization tolerance, body IDs and masks intact; invalid digest, traversal archive and object array rejected; verify CSV row count and units independently; partial run explicitly labeled in all export formats supporting metadata.",
-    "candidate_sha": null,
-    "evidence": [],
-    "limitations": "Initial repository; no gate evaluated"
+    "candidate_sha": "30d8c839f9f1e1d76bae53390db6a91956cfef3e",
+    "evidence": [
+      {
+        "run": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47309971694",
+        "tested_sha": "0d789aad897e9cb88758fd96c0c3750ba9b66ff5",
+        "scope": "90-test Ubuntu 24.04/Python 3.12 regression, not complete predicate proof"
+      },
+      {
+        "run": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47310172920",
+        "tested_sha": "30d8c839f9f1e1d76bae53390db6a91956cfef3e",
+        "scope": "Exact-head release matrix; Ubuntu 24.04 Python 3.11 and 3.12 passed at checkpoint; other lanes pending"
+      }
+    ],
+    "limitations": "1001-sample masked round trip and comprehensive digest/object-array adversarial tests."
   },
   {
     "id": "F2",
-    "status": "UNVERIFIED",
+    "status": "PARTIAL",
     "predicate": "XML parser accepts SVG, no external URLs/scripts; vector primitives rather than full embedded screenshot for scene and standard line plots; PNG dimensions correct; compare world-to-pixel landmarks within 2 px; gallery of at least six exported scientific plates reviewed for no label overlaps and readable scales.",
-    "candidate_sha": null,
-    "evidence": [],
-    "limitations": "Initial repository; no gate evaluated"
+    "candidate_sha": "30d8c839f9f1e1d76bae53390db6a91956cfef3e",
+    "evidence": [
+      {
+        "run": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47309971694",
+        "tested_sha": "0d789aad897e9cb88758fd96c0c3750ba9b66ff5",
+        "scope": "90-test Ubuntu 24.04/Python 3.12 regression, not complete predicate proof"
+      },
+      {
+        "run": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47310172920",
+        "tested_sha": "30d8c839f9f1e1d76bae53390db6a91956cfef3e",
+        "scope": "Exact-head release matrix; Ubuntu 24.04 Python 3.11 and 3.12 passed at checkpoint; other lanes pending"
+      }
+    ],
+    "limitations": "Independent 2 px landmarks and human review of six exported plates."
   },
   {
     "id": "F3",
-    "status": "UNVERIFIED",
+    "status": "PARTIAL",
     "predicate": "10 s at 30 fps yields 300 frames, 1920×1080, duration 10±1/fps s by independent ffprobe; decode first and last frame, verify corresponding time and position; portrait 1080×1920 without crop; absent encoder typed error; cancel removes incomplete MP4 or labels partial, leaves run intact. Verify on CPU both OS.",
-    "candidate_sha": null,
-    "evidence": [],
-    "limitations": "Initial repository; no gate evaluated"
+    "candidate_sha": "30d8c839f9f1e1d76bae53390db6a91956cfef3e",
+    "evidence": [
+      {
+        "run": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47309971694",
+        "tested_sha": "0d789aad897e9cb88758fd96c0c3750ba9b66ff5",
+        "scope": "90-test Ubuntu 24.04/Python 3.12 regression, not complete predicate proof"
+      },
+      {
+        "run": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47310172920",
+        "tested_sha": "30d8c839f9f1e1d76bae53390db6a91956cfef3e",
+        "scope": "Exact-head release matrix; Ubuntu 24.04 Python 3.11 and 3.12 passed at checkpoint; other lanes pending"
+      }
+    ],
+    "limitations": "Remaining OS lanes, independent first/last position checks and no-crop visual review."
   },
   {
     "id": "F4",
-    "status": "UNVERIFIED",
+    "status": "PARTIAL",
     "predicate": "all documented commands run in clean install against fixtures; external-like fixture validator reads bundle, rejects wrong unit/version, verifies hashes; same scientific config yields equivalent result from SDK/CLI/GUI; absent siblings do not impair standalone use. Do not claim real sibling integration until counterpart tests executed.",
-    "candidate_sha": null,
-    "evidence": [],
-    "limitations": "Initial repository; no gate evaluated"
+    "candidate_sha": "30d8c839f9f1e1d76bae53390db6a91956cfef3e",
+    "evidence": [
+      {
+        "run": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47309971694",
+        "tested_sha": "0d789aad897e9cb88758fd96c0c3750ba9b66ff5",
+        "scope": "90-test Ubuntu 24.04/Python 3.12 regression, not complete predicate proof"
+      },
+      {
+        "run": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47310172920",
+        "tested_sha": "30d8c839f9f1e1d76bae53390db6a91956cfef3e",
+        "scope": "Exact-head release matrix; Ubuntu 24.04 Python 3.11 and 3.12 passed at checkpoint; other lanes pending"
+      }
+    ],
+    "limitations": "Complete GUI/SDK/CLI parity and unit/version/hash negative fixtures; no sibling integration claim."
   },
   {
     "id": "F5",
-    "status": "UNVERIFIED",
+    "status": "PARTIAL",
     "predicate": "final exact-head Windows/Ubuntu matrix passes applicable tests including video, no-network smoke, packaging and scientific suites; at least one actual desktop run per supported OS or mark desktop platform claim unverified; every A1–F5 gate linked to raw output and candidate SHA; no open hard failures; publish only authorized draft PR/release action. Report target performance misses and honest scope rather than broaden claims.",
-    "candidate_sha": null,
-    "evidence": [],
-    "limitations": "Initial repository; no gate evaluated"
+    "candidate_sha": "30d8c839f9f1e1d76bae53390db6a91956cfef3e",
+    "evidence": [
+      {
+        "run": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47309971694",
+        "tested_sha": "0d789aad897e9cb88758fd96c0c3750ba9b66ff5",
+        "scope": "90-test Ubuntu 24.04/Python 3.12 regression, not complete predicate proof"
+      },
+      {
+        "run": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47310172920",
+        "tested_sha": "30d8c839f9f1e1d76bae53390db6a91956cfef3e",
+        "scope": "Exact-head release matrix; Ubuntu 24.04 Python 3.11 and 3.12 passed at checkpoint; other lanes pending"
+      }
+    ],
+    "limitations": "Full exact-head green matrix, static typing, desktop/visual review and remaining gate predicates."
   }
 ]
