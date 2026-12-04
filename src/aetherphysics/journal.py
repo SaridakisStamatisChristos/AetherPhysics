@@ -2,8 +2,10 @@
 from __future__ import annotations
 
 import hashlib
+import math
 import os
 import shutil
+import zipfile
 from dataclasses import replace
 from pathlib import Path
 from uuid import uuid4
@@ -50,6 +52,7 @@ class Journal:
         self.events = ()
         self.event_cursor = 0
         self.event_bytes = 0
+        self.event_hash = hashlib.sha256()
         self.checkpoint()
 
     def checkpoint(self):
@@ -63,6 +66,7 @@ class Journal:
                     "scene_hash": hashlib.sha256(self.config.project_bytes).hexdigest(),
                     "chunks": self.chunks,
                     "event_bytes": self.event_bytes,
+                    "event_hash": self.event_hash.hexdigest(),
                 }
             ),
         )
@@ -98,6 +102,7 @@ class Journal:
         with (self.path / "events.jsonl").open("ab") as stream:
             for event in self.events:
                 stream.write(event + b"\n")
+                self.event_hash.update(event + b"\n")
             stream.flush()
             os.fsync(stream.fileno())
             self.event_bytes = stream.tell()
@@ -129,7 +134,10 @@ def recover_journal(path, output_dir):
                 raise ValueError("missing or unsafe journal file")
             return item
 
-        raw = safe("project.json").read_bytes()
+        project_path = safe("project.json")
+        if project_path.stat().st_size > 64 * 1024**2:
+            raise ValueError("journal project too large")
+        raw = project_path.read_bytes()
         checkpoint_path = safe("checkpoint.json")
         if checkpoint_path.stat().st_size > 4 * 1024**2 or len(raw) > 64 * 1024**2:
             raise ValueError("journal metadata too large")
@@ -151,7 +159,6 @@ def recover_journal(path, output_dir):
             total += file.stat().st_size
             if total > MAX_BYTES or file.stat().st_size != item["size"] or file_hash(file) != item["sha256"]:
                 raise ValueError("journal chunk hash/size mismatch")
-            import zipfile
             with zipfile.ZipFile(file) as archive:
                 if sorted(archive.namelist()) != sorted(k + ".npy" for k in fields):
                     raise ValueError("invalid chunk members")
@@ -162,7 +169,6 @@ def recover_journal(path, output_dir):
                         if np.lib.format.read_magic(stream) != (1, 0):
                             raise ValueError("invalid chunk header")
                         shape, order, dtype = np.lib.format.read_array_header_1_0(stream)
-                        import math
                         if order or dtype != np.dtype("<f8") or math.prod(shape) * 8 != archive.getinfo(k + ".npy").file_size - stream.tell():
                             raise ValueError("invalid chunk array")
             with np.load(file, allow_pickle=False) as data:
@@ -186,11 +192,11 @@ def recover_journal(path, output_dir):
             raise ValueError("invalid journal event length")
         with safe("events.jsonl").open("rb") as stream:
             raw_events = stream.read(size)
-        if len(raw_events) != size:
+        if len(raw_events) != size or hashlib.sha256(raw_events).hexdigest() != meta["event_hash"]:
             raise ValueError("truncated event journal")
         events = tuple(canonical(strict_loads(line)) for line in raw_events.splitlines())
         run = RunRecord(cfg, "FAILED", **values, reason="interrupted process; recovered checkpoint", events=events, run_id=meta["run_id"])
         seal(run, output_dir)
         return run
-    except (OSError, ValueError, TypeError, KeyError) as exc:
+    except (OSError, ValueError, TypeError, KeyError, zipfile.BadZipFile) as exc:
         raise SimulationError("IO_ERROR", str(exc)) from exc

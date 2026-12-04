@@ -114,6 +114,8 @@ def draw_scene(ax, run, project, t, theme, limits=None):
     ax.set_aspect("equal", adjustable="box")
     ax.axhline(0, color=p["axis"], lw=0.7)
     ax.axvline(0, color=p["axis"], lw=0.7)
+    if not project.display.show_grid:
+        ax.grid(False)
     if project.display.show_trails:
         for j in range(len(q)):
             trail = run.position[: i + 1, j]
@@ -268,7 +270,7 @@ def render_image(
     t = float(run.time[-1]) if time_s is None else float(time_s)
     if not math.isfinite(t) or not run.time[0] <= t <= run.time[-1]:
         raise SimulationError("INVALID_SCHEMA", "image time outside run")
-    fig, _canvas, axes = figure(width, height, theme, view)
+    fig, canvas, axes = figure(width, height, theme, view)
     draw(fig, axes, run, project, t, theme, view, None)
     import matplotlib as mpl
 
@@ -280,8 +282,16 @@ def render_image(
             transparent=transparent,
             metadata={"Date": None} if fmt == "svg" else {"Software": "AetherPhysics"},
         )
+    canvas.draw()
+    landmarks = []
+    if view in ("scene", "plate"):
+        _, q, _, _ = replay_state(run, t)
+        for body_id, xy in zip(run.config.body_ids, q, strict=True):
+            x, y = axes[0].transData.transform(xy)
+            landmarks.append({"body_id":body_id,"world":xy.tolist(),"pixel":[float(x), float(height-y)]})
     fig.clear()
     return {
+        "landmarks": landmarks,
         "view": view,
         "theme": theme,
         "width": width,

@@ -61,6 +61,10 @@ and elliptic orbits, three-body motion, collision, billiards, incline and
 stack. Each is editable as a typed scene rather than a hard-coded animation.
 Use the gallery in the desktop or `examples copy` in the CLI.
 
+## Recovery and grid experiments
+
+Output-directory simulations write recoverable checkpoints as they run. After an interrupted process has stopped, use `aetherphysics recover RUN_JOURNAL --out recovered`. The recovered result is explicitly FAILED. Use `aetherphysics sweep-grid spring.json --grid '{"forces.s1.k":[1,4,9],"bodies.m1.mass":[1,2]}' --out sweeps` for bounded Cartesian experiments. See [guided tutorial](docs/tutorial.md).
+
 ## Python SDK
 
 ```python

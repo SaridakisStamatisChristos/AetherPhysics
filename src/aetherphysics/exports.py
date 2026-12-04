@@ -9,6 +9,7 @@ import stat
 import tempfile
 import zipfile
 from contextlib import contextmanager
+from importlib.metadata import version
 from pathlib import Path
 
 import numpy as np
@@ -43,6 +44,59 @@ def output_file(path, overwrite=False):
         tmp.unlink(missing_ok=True)
 
 
+@contextmanager
+def paired_output(path, companion, overwrite):
+    """Stage both files; roll back a normal commit error; companion verifies final bytes.
+
+    A power failure between two renames cannot be made atomic by the filesystem.
+    Readers must require a matching companion digest; a bundle is the single-file alternative.
+    """
+    path = Path(path)
+    companion = Path(companion)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    lock = path.with_name("." + path.name + ".export-lock")
+    try:
+        fd = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
+        os.close(fd)
+    except OSError as exc:
+        raise SimulationError("IO_ERROR", "export destination busy") from exc
+    try:
+        with tempfile.TemporaryDirectory(prefix=".export-", dir=path.parent) as work:
+            work = Path(work)
+            data = work / ("data" + path.suffix)
+            meta = work / "metadata.json"
+            yield data, meta
+            targets = [(data, path), (meta, companion)]
+            backups = []
+            committed = []
+            for _, target in targets:
+                if target.is_symlink() or (target.exists() and not target.is_file()):
+                    raise SimulationError("IO_ERROR", "unsafe export destination")
+                if target.exists():
+                    if not overwrite:
+                        raise SimulationError("IO_ERROR", "output exists")
+                    backup = work / ("backup-" + str(len(backups)))
+                    os.link(target, backup)
+                    backups.append((target, backup))
+            try:
+                for source, target in targets:
+                    if overwrite:
+                        os.replace(source, target)
+                    else:
+                        os.link(source, target)
+                    committed.append(target)
+            except OSError as exc:
+                for target in committed:
+                    target.unlink(missing_ok=True)
+                for target, backup in backups:
+                    os.replace(backup, target)
+                raise SimulationError("IO_ERROR", "paired export commit failed") from exc
+    except OSError as exc:
+        raise SimulationError("IO_ERROR", str(exc)) from exc
+    finally:
+        lock.unlink(missing_ok=True)
+
+
 def metadata(run, fmt):
     project = Project.model_validate_json(run.config.project_bytes)
     return {
@@ -75,7 +129,7 @@ def export(run, format, path, view="scene", overwrite=False, **options):
         raise SimulationError("IO_ERROR", f"metadata output exists: {companion}")
     if path.resolve() == companion.resolve():
         raise SimulationError("IO_ERROR", "output and companion collide")
-    with output_file(path, overwrite) as tmp:
+    with paired_output(path, companion, overwrite) as (tmp, side):
         if fmt == "csv":
             unit = meta["unit_system"]
             names = (
@@ -140,9 +194,7 @@ def export(run, format, path, view="scene", overwrite=False, **options):
 
             meta.update(render_video(run, tmp, **options))
         meta["sha256"] = file_hash(tmp)
-        # Write companion before committing main file; readers verify hash.
-        with output_file(companion, overwrite) as side:
-            side.write_bytes(canonical(meta))
+        side.write_bytes(canonical(meta))
     return meta
 
 
@@ -169,7 +221,7 @@ def envelope(run, manifest):
         "format": "aether.exchange",
         "version": 1,
         "producer": "AetherPhysics",
-        "producer_version": "0.1.0.dev0",
+        "producer_version": version("aetherphysics"),
         "source_revision": manifest.get("source_revision"),
         "kind": "mechanical_trajectory",
         "run_id": run.run_id,
@@ -231,14 +283,14 @@ def bundle(run, path, overwrite=False):
 
 
 def validate_exchange(exchange, run, manifest):
-    if exchange.get("format") != "aether.exchange" or exchange.get("version") != 1:
+    if not isinstance(exchange, dict) or exchange.get("format") != "aether.exchange" or type(exchange.get("version")) is not int or exchange.get("version") != 1:
         raise SimulationError("INVALID_SCHEMA", "unsupported exchange format/version")
     if exchange.get("run_id") != run.run_id:
         raise SimulationError("INVALID_SCHEMA", "exchange run identity mismatch")
     expected = envelope(run, manifest)
-    if set(exchange.get("required_capabilities", [])) - {"planar_trajectory_v1"}:
+    if exchange.get("required_capabilities") != ["planar_trajectory_v1"]:
         raise SimulationError("UNSUPPORTED_MODEL", "unsupported required exchange capability")
-    for field in ("kind", "time_basis", "frame", "quantities"):
+    for field in ("kind", "time_basis", "frame", "quantities", "provenance"):
         if exchange.get(field) != expected[field]:
             raise SimulationError("INVALID_SCHEMA", f"exchange {field} mismatch")
 
@@ -270,6 +322,8 @@ def import_bundle(path, output_dir=None):
                     cap = MAX_BYTES if i.filename == "trajectory.npz" else 128 * 1024**2
                     if i.file_size > cap:
                         raise ValueError("bundle member exceeds limit")
+                    if shutil.disk_usage(root).free < i.file_size + 16 * 1024**2:
+                        raise SimulationError("RESOURCE_LIMIT", "insufficient import disk reserve")
                     with z.open(i) as src, (root / i.filename).open("wb") as dst:
                         shutil.copyfileobj(src, dst, 1024**2)
             exchange = strict_loads((root / "exchange.json").read_bytes())
