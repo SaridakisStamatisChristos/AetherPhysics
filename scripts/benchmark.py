@@ -1,0 +1,148 @@
+"""Repeatable CPU workloads from handoff §9.2; targets are not guarantees."""
+import argparse
+import csv
+import json
+import os
+import platform
+import statistics
+import tempfile
+import time
+from pathlib import Path
+from importlib.metadata import version
+
+import numpy as np
+
+from aetherphysics import Project, simulate, export
+from aetherphysics.lab_catalogue import example
+from aetherphysics.scene_render import minmax_envelope
+
+
+def point_workload():
+    p = example("spring").model_dump()
+    p["bodies"] = []
+    p["forces"] = []
+    for i in range(100):
+        body = f"b{i:03d}"
+        p["bodies"].append({"id":body,"kind":"point","mass":1.,"position":[1.,0.],"velocity":[0.,0.]})
+        p["forces"].append({"id":f"s{i:03d}","type":"spring_anchor","body":body,"anchor":[0.,0.],"k":4.,"rest_length":0.})
+    p["solver"].update(method="rk4",dt=.001,steps=10000,sample_stride=100)
+    return Project.model_validate(p)
+
+
+def gravity_workload():
+    rng = np.random.default_rng(42)
+    p = example("binary").model_dump()
+    p["bodies"] = [{"id":f"b{i:03d}","kind":"point","mass":.01,
+        "position":rng.uniform(-20.,20.,2).tolist(),"velocity":rng.uniform(-.01,.01,2).tolist()} for i in range(128)]
+    p["forces"][0].update(softening=.2,min_separation=0.)
+    p["solver"].update(dt=.001,steps=1000,sample_stride=10)
+    return Project.model_validate(p)
+
+
+def rigid_workload():
+    p = example("collision").model_dump()
+    proto = p["bodies"][0]
+    rng = np.random.default_rng(42)
+    p["bodies"] = [{**proto,"id":f"b{i:03d}","position":[(i%10)*1.2,(i//10)*1.2+1.],
+        "velocity":rng.uniform(-.2,.2,2).tolist()} for i in range(100)]
+    p["world"]["gravity"] = [0.,-9.80665]
+    floor = {"id":"floor","kind":"static","position":[0.,0.],"velocity":[0.,0.],
+        "angle":0.,"angular_velocity":0.,"geometry":{"type":"segment","a":[-30.,0.],"b":[30.,0.],"radius":.1},
+        "material":{"restitution":.1,"friction":.5}}
+    p["bodies"].append(floor)
+    for body in p["bodies"][:-1]:
+        body["material"]={"restitution":.1,"friction":.5}
+    p["solver"].update(steps=2400,sample_stride=24,iterations=30)
+    return Project.model_validate(p)
+
+
+def check_run(scene):
+    run=simulate(scene)
+    if run.status!="COMPLETED" or not np.isfinite(run.position).all():
+        raise RuntimeError(f"workload invalid: {run.status}: {run.reason}")
+    return {"samples":len(run.time),"bodies":len(run.config.body_ids),
+            "energy_delta":float(run.energy[-1]-run.energy[0]),"events":len(run.events),
+            "max_penetration":float(run.penetration.max()) if run.penetration is not None else None}
+
+
+def plot_workload():
+    x=np.arange(100000,dtype=float)*.001
+    y=np.sin(x)
+    y[23456]=10.
+    _,v=minmax_envelope(x,y)
+    if v.max()!=10.:
+        raise RuntimeError("lost narrow impulse")
+    return {"input_samples":len(x),"output_samples":len(v)}
+
+
+def cpu_model():
+    try:
+        for line in Path("/proc/cpuinfo").read_text().splitlines():
+            if line.startswith("model name"):
+                return line.split(":",1)[1].strip()
+    except OSError:
+        pass
+    return platform.processor() or platform.machine()
+
+
+def peak_rss():
+    try:
+        import resource
+        value=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+        return value if platform.system()=="Darwin" else value*1024
+    except ImportError:
+        return None
+
+
+def main():
+    parser=argparse.ArgumentParser()
+    parser.add_argument("--out",type=Path,required=True)
+    parser.add_argument("--video",action="store_true",help="Include three 300-frame CPU exports")
+    args=parser.parse_args()
+    args.out.mkdir(parents=True,exist_ok=True)
+    env={"commit":os.getenv("AETHER_CANDIDATE_SHA") or os.getenv("GITHUB_SHA"),"platform":platform.platform(),
+         "python":platform.python_version(),"cpu":cpu_model(),"logical_cpu_count":os.cpu_count(),
+         "numpy":version("numpy"),"scipy":version("scipy"),"pymunk":version("pymunk"),
+         "threads":{k:os.getenv(k) for k in ("OPENBLAS_NUM_THREADS","OMP_NUM_THREADS","MKL_NUM_THREADS")},
+         "power_mode":"not observed","reference_hardware":"CI host; not asserted equivalent to 4 physical cores/16 GB"}
+    workloads=[("rk4_100x10000",lambda:check_run(point_workload()),5.),
+               ("gravity_128x1000",lambda:check_run(gravity_workload()),10.),
+               ("rigid_100x2400",lambda:check_run(rigid_workload()),5.),
+               ("decimation_100k",plot_workload,.25)]
+    raw=[]
+    summaries=[]
+    def measure(name,fn,target,warmups,repeats):
+        for i in range(warmups+repeats):
+            start=time.perf_counter()
+            result=fn()
+            elapsed=time.perf_counter()-start
+            raw.append({"workload":name,"phase":"warmup" if i<warmups else "measured",
+                "iteration":i,"wall_s":elapsed,"peak_process_rss_bytes":peak_rss(),"correctness":result})
+        samples=[row["wall_s"] for row in raw if row["workload"]==name and row["phase"]=="measured"]
+        med=statistics.median(samples)
+        summary={"workload":name,"median_s":med,"min_s":min(samples),"max_s":max(samples),
+                 "stdev_s":statistics.stdev(samples),"target_s":target,"target_met_on_this_host":med<=target,
+                 "descriptive_p95_s":float(np.quantile(samples,.95)),"repetitions":len(samples)}
+        summaries.append(summary)
+        print("AETHER_BENCHMARK="+json.dumps(summary),flush=True)
+    for name,fn,target in workloads:
+        measure(name,fn,target,3,10)
+    if args.video:
+        run=simulate(example("spring"))
+        with tempfile.TemporaryDirectory() as work:
+            def video():
+                path=Path(work)/"video.mp4"
+                meta=export(run,"mp4",path,width=1920,height=1080,fps=30,end=10.,overwrite=True)
+                assert meta["frame_count"]==300
+                return {"frames":meta["frame_count"],"codec":meta["codec"],"bytes":path.stat().st_size}
+            measure("mp4_300_frames",video,120.,1,3)
+    (args.out/"measurements.json").write_text(json.dumps({"environment":env,"raw":raw,"summaries":summaries},indent=2),encoding="utf-8")
+    with (args.out/"raw.csv").open("w",newline="",encoding="utf-8") as f:
+        writer=csv.DictWriter(f,fieldnames=["workload","phase","iteration","wall_s","peak_process_rss_bytes","correctness"])
+        writer.writeheader()
+        for row in raw:
+            writer.writerow({**row,"correctness":json.dumps(row["correctness"],sort_keys=True)})
+
+
+if __name__=="__main__":
+    main()
