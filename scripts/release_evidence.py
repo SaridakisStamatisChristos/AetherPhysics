@@ -82,24 +82,28 @@ def main():
             )
             with Image.open(image) as decoded:
                 assert decoded.size == (width, height)
-                rgb=np.asarray(decoded.convert("RGB"),dtype=float)
+                rgb = np.asarray(decoded.convert("RGB"), dtype=float)
                 assert rgb.std() > 5
-                record=next(x for x in meta["frame_landmarks"] if x["frame"]==frame)
-                t=frame/30
-                assert abs(record["time"]-t)<1e-12
+                record = next(x for x in meta["frame_landmarks"] if x["frame"] == frame)
+                t = frame / 30
+                assert abs(record["time"] - t) < 1e-12
                 # Independent analytic oscillator position and decoded blue body marker.
-                body=record["bodies"][0]
-                assert abs(body["world"][0]-np.cos(2*t))<.001
-                x,y=map(lambda a:int(round(a)),body["pixel"])
-                assert 10<=x<width-10 and 10<=y<height-10
-                patch=rgb[y-9:y+10,x-9:x+10]
-                color=(patch[:,:,2]-patch[:,:,0]>40)&(patch[:,:,1]-patch[:,:,0]>30)&(patch[:,:,1]>90)
-                yy,xx=np.nonzero(color)
-                assert len(xx)>5,"decoded body marker missing"
+                body = record["bodies"][0]
+                assert abs(body["world"][0] - np.cos(2 * t)) < 0.001
+                x, y = (round(a) for a in body["pixel"])
+                assert 10 <= x < width - 10 and 10 <= y < height - 10
+                patch = rgb[y - 9 : y + 10, x - 9 : x + 10]
+                color = (
+                    (patch[:, :, 2] - patch[:, :, 0] > 40)
+                    & (patch[:, :, 1] - patch[:, :, 0] > 30)
+                    & (patch[:, :, 1] > 90)
+                )
+                yy, xx = np.nonzero(color)
+                assert len(xx) > 5, "decoded body marker missing"
                 # Compression/chroma subsampling may move the color centroid.
-                distance=float(np.hypot(xx.mean()-9,yy.mean()-9))
-                assert distance<=4.,f"decoded body marker mismatch: {distance}"
-                record["decoded_marker_distance_px"]=distance
+                distance = float(np.hypot(xx.mean() - 9, yy.mean() - 9))
+                assert distance <= 4.0, f"decoded body marker mismatch: {distance}"
+                record["decoded_marker_distance_px"] = distance
         metrics["videos"].append(
             {"metadata": meta, "ffprobe": data, "wall_s": time.perf_counter() - start}
         )
@@ -151,7 +155,7 @@ def main():
         ):
             window.replace_project(example(name))
             window.display_run(simulate(example(name)))
-            window.seek(min(len(window.run.time)-1, len(window.run.time)//3))
+            window.seek(min(len(window.run.time) - 1, len(window.run.time) // 3))
             app.processEvents()
             assert window.grab().save(str(ROOT / f"desktop-{name}.png"))
     finally:

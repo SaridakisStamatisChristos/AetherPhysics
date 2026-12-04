@@ -285,7 +285,11 @@ def run_rigid(config, on_progress=None, cancel_token=None, sample_sink=None):
                 if j.type == "slide"
                 else d
             )
-        if not (np.isfinite([energy, cumulative_work, penetration]).all() and np.isfinite(momentum).all() and np.isfinite(vals).all()):
+        if not (
+            np.isfinite([energy, cumulative_work, penetration]).all()
+            and np.isfinite(momentum).all()
+            and np.isfinite(vals).all()
+        ):
             raise SimulationError("NUMERIC_FAILURE", "nonfinite rigid diagnostics")
         times.append(t)
         Q.append(q)

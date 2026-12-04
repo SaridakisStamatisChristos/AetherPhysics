@@ -49,11 +49,11 @@ def write_json(path, value, overwrite=False):
         tmp.write_bytes(canonical(value))
 
 
-def protect_input(source,destination):
-    source=Path(source).resolve()
-    destination=Path(destination).resolve()
-    if destination==source or (source.is_dir() and source in destination.parents):
-        raise SimulationError("IO_ERROR","output may not replace an input or sealed run member")
+def protect_input(source, destination):
+    source = Path(source).resolve()
+    destination = Path(destination).resolve()
+    if destination == source or (source.is_dir() and source in destination.parents):
+        raise SimulationError("IO_ERROR", "output may not replace an input or sealed run member")
 
 
 def main(argv=None):
@@ -169,8 +169,8 @@ def main(argv=None):
         elif a.command == "compare":
             result = compare_runs(load_run(a.left), load_run(a.right))
             if a.out:
-                protect_input(a.left,a.out)
-                protect_input(a.right,a.out)
+                protect_input(a.left, a.out)
+                protect_input(a.right, a.out)
                 write_json(a.out, result, a.overwrite)
         elif a.command == "sweep-grid":
             result = sweep_grid(
@@ -185,13 +185,13 @@ def main(argv=None):
                 load_project(a.path), a.parameter, [float(v) for v in a.values.split(",")], a.out
             )
         elif a.command == "bundle":
-            protect_input(a.path,a.out)
+            protect_input(a.path, a.out)
             result = bundle(load_run(a.path), a.out, a.overwrite)
         elif a.command == "import":
             run = import_bundle(a.path, a.out)
             result = {"run_id": run.run_id, "status": run.status, "state_digest": state_digest(run)}
         else:
-            protect_input(a.path,a.out)
+            protect_input(a.path, a.out)
             options = {}
             keys = (
                 ("width", "height", "theme", "fps", "start", "end", "speed", "ffmpeg", "ffprobe")
@@ -209,7 +209,12 @@ def main(argv=None):
         print(json.dumps(result, allow_nan=False, indent=None if getattr(a, "json", False) else 2))
         return 0
     except KeyboardInterrupt:
-        print(json.dumps({"code": "CANCELLED", "message": "interrupted; recover any committed journal"}), file=sys.stderr)
+        print(
+            json.dumps(
+                {"code": "CANCELLED", "message": "interrupted; recover any committed journal"}
+            ),
+            file=sys.stderr,
+        )
         return 130
     except SimulationError as e:
         print(json.dumps({"code": e.code, "message": str(e)}), file=sys.stderr)

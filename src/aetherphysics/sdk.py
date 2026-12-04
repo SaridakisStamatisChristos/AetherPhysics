@@ -23,7 +23,12 @@ def simulate(scene, output_dir=None, on_progress=None, cancel_token=None):
         run = run_adaptive(cfg, on_progress, cancel_token, sink)
     else:
         run = run_point(cfg, on_progress, cancel_token, sink)
-    run = replace(run, provenance=journal.provenance if journal is not None else capture_provenance(project.backend == "rigid2d"))
+    run = replace(
+        run,
+        provenance=journal.provenance
+        if journal is not None
+        else capture_provenance(project.backend == "rigid2d"),
+    )
     if journal is not None:
         run = journal.finish(run)
     return run

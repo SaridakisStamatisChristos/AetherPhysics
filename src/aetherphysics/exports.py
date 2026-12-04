@@ -339,5 +339,13 @@ def import_bundle(path, output_dir=None):
             if output_dir is not None:
                 seal(run, output_dir)
             return run
-    except (ValueError, OSError, zipfile.BadZipFile, TypeError, KeyError, RecursionError, EOFError) as e:
+    except (
+        ValueError,
+        OSError,
+        zipfile.BadZipFile,
+        TypeError,
+        KeyError,
+        RecursionError,
+        EOFError,
+    ) as e:
         raise SimulationError("IO_ERROR", str(e)) from e

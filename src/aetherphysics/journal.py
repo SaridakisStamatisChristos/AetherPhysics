@@ -16,7 +16,15 @@ import numpy as np
 
 from .contracts import Project, SimulationError, canonical, strict_loads
 from .core import RunRecord, compile_project, immutable
-from .storage import FIELDS, MAX_BYTES, RIGID_FIELDS, file_hash, seal, validate_record, capture_provenance
+from .storage import (
+    FIELDS,
+    MAX_BYTES,
+    RIGID_FIELDS,
+    capture_provenance,
+    file_hash,
+    seal,
+    validate_record,
+)
 
 
 def atomic_bytes(path, data):
@@ -75,7 +83,7 @@ class Journal:
                     "chunks": self.chunks,
                     "event_bytes": self.event_bytes,
                     "event_hash": self.event_hash.hexdigest(),
-                    "provenance":strict_loads(self.provenance),
+                    "provenance": strict_loads(self.provenance),
                 }
             ),
         )
@@ -102,7 +110,9 @@ class Journal:
             self._flush()
         except (OSError, SimulationError, ValueError) as exc:
             self.failed = True
-            raise SimulationError("IO_ERROR", "journal checkpoint failed; recover committed prefix") from exc
+            raise SimulationError(
+                "IO_ERROR", "journal checkpoint failed; recover committed prefix"
+            ) from exc
 
     def _flush(self):
         if not self.pending and not self.events:
@@ -128,7 +138,9 @@ class Journal:
         self.event_cursor += len(self.events)
         self.events = ()
         if self.pending:
-            self.chunks.append({"name": name, "size": dest.stat().st_size, "sha256": file_hash(dest)})
+            self.chunks.append(
+                {"name": name, "size": dest.stat().st_size, "sha256": file_hash(dest)}
+            )
         self.checkpoint()
         self.pending.clear()
 
@@ -243,10 +255,28 @@ def recover_journal(path, output_dir):
             reason="interrupted process; recovered checkpoint",
             events=events,
             run_id=meta["run_id"],
-            provenance=canonical(meta.get("provenance",{"source_revision":None,"environment":{"origin":"unrecorded legacy journal"}})),
+            provenance=canonical(
+                meta.get(
+                    "provenance",
+                    {
+                        "source_revision": None,
+                        "environment": {"origin": "unrecorded legacy journal"},
+                    },
+                )
+            ),
         )
         validate_record(run)
         seal(run, output_dir)
         return run
-    except (OSError, ValueError, TypeError, KeyError, AttributeError, IndexError, EOFError, RecursionError, zipfile.BadZipFile) as exc:
+    except (
+        OSError,
+        ValueError,
+        TypeError,
+        KeyError,
+        AttributeError,
+        IndexError,
+        EOFError,
+        RecursionError,
+        zipfile.BadZipFile,
+    ) as exc:
         raise SimulationError("IO_ERROR", str(exc)) from exc

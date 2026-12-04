@@ -1009,7 +1009,10 @@ class Studio(W.QMainWindow):
                 self.metrics.setText(
                     self.metrics.text() + f"\nModal angular frequencies: {frequencies}"
                 )
-        if self.template_ids.get(self.project.project_id) == "spring" and len(self.project.bodies) == 1:
+        if (
+            self.template_ids.get(self.project.project_id) == "spring"
+            and len(self.project.bodies) == 1
+        ):
             body = self.project.bodies[0]
             springs = [f for f in self.project.forces if f.type == "spring_anchor"]
             if (

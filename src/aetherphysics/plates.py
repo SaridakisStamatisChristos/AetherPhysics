@@ -400,9 +400,27 @@ def render_video(
                     raise SimulationError("CANCELLED", "video export cancelled")
                 draw(fig, axes, run, project, float(t), theme, "plate", limits)
                 canvas.draw()
-                if i in (0,len(times)-1):
-                    _,q,_,_=replay_state(run,float(t))
-                    frame_landmarks.append({"frame":i,"time":float(t),"bodies":[{"id":body_id,"world":xy.tolist(),"pixel":[float(px),float(height-py)]} for body_id,xy,(px,py) in zip(run.config.body_ids,q,axes[0].transData.transform(q),strict=True)]})
+                if i in (0, len(times) - 1):
+                    _, q, _, _ = replay_state(run, float(t))
+                    frame_landmarks.append(
+                        {
+                            "frame": i,
+                            "time": float(t),
+                            "bodies": [
+                                {
+                                    "id": body_id,
+                                    "world": xy.tolist(),
+                                    "pixel": [float(px), float(height - py)],
+                                }
+                                for body_id, xy, (px, py) in zip(
+                                    run.config.body_ids,
+                                    q,
+                                    axes[0].transData.transform(q),
+                                    strict=True,
+                                )
+                            ],
+                        }
+                    )
                 proc.stdin.write(np.asarray(canvas.buffer_rgba())[:, :, :3].tobytes())
                 if on_progress:
                     on_progress(i + 1, len(times))
@@ -471,7 +489,7 @@ def render_video(
         "frame_count": len(times),
         "start": start,
         "end_exclusive": end,
-        "frame_landmarks":frame_landmarks,
+        "frame_landmarks": frame_landmarks,
         "first_time": float(times[0]),
         "last_time": float(times[-1]),
         "speed": speed,

@@ -6,8 +6,8 @@ import hashlib
 import math
 import os
 import tempfile
-from pathlib import Path
 from itertools import islice
+from pathlib import Path
 
 from .contracts import Project, SimulationError, canonical
 from .sdk import analyze, simulate
@@ -59,7 +59,7 @@ def parameterized(scene, path, value):
 
 
 def sweep(scene, parameter, values, output_dir=None, cancel_token=None):
-    values = list(islice(values,257))
+    values = list(islice(values, 257))
     if not 1 <= len(values) <= 256:
         raise SimulationError("RESOURCE_LIMIT", "sweep must have 1–256 members")
     if any(
@@ -120,7 +120,7 @@ def sweep_grid(scene, grid, output_dir=None, cancel_token=None, seed_policy="fix
     values = []
     count = 1
     for axis in axes:
-        if not isinstance(axis,str):
+        if not isinstance(axis, str):
             raise SimulationError("INVALID_SCHEMA", "grid axes must be parameter paths")
         try:
             axis_values = list(islice(grid[axis], 257))
