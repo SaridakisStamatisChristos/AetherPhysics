@@ -12,6 +12,7 @@
 [![Source quality](https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/workflows/quality-diagnostics.yml/badge.svg)](https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/workflows/quality-diagnostics.yml)
 ![Python](https://img.shields.io/badge/Python-3.11%20%7C%203.12-3776AB)
 ![Execution](https://img.shields.io/badge/Execution-local%20CPU-147D82)
+[![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 
 [Quick start](#quick-start) · [Laboratory gallery](#laboratory-gallery) · [Architecture](#architecture) · [Scientific scope](#scientific-scope) · [Verification](#verification)
 
@@ -156,8 +157,7 @@ measurements. All output is simulated data, not experimental measurements.
 Read [science](docs/science.md), [contact model](docs/contact-model.md),
 [artifact formats](docs/formats.md) and [dependency provenance](THIRD_PARTY_NOTICES.md).
 
-No paid APIs, cloud runtime, Blender or mandatory GPU. No application license
-has been assigned by the implementer. The repository remains a development candidate until the mandatory release evidence is complete, even after integration into main. Do not equate
+No paid APIs, cloud runtime, Blender or mandatory GPU. The repository remains a development candidate until the mandatory release evidence is complete, even after integration into main. Do not equate
 offscreen Qt CI with hands-on desktop acceptance.
 
 ## Dependency provenance
@@ -186,7 +186,7 @@ These measurements are not generalized to other hardware.
 **Deferred acceptance:** final full-size visual re-review, logged-in physical
 Windows/Ubuntu interaction, accessibility/action counts, and specified
 reference-host timing. See [native desktop acceptance](docs/native-desktop-acceptance.md).
-Integration into main is not a certification, license grant or version tag.
+Integration into main is not a certification or version tag.
 
 
 Run the test suite from the installed environment using `python -m pytest -q`.
@@ -196,3 +196,10 @@ unverified gates, performance measurements and remaining work.
 ## Scientific acceptance and audit
 
 The [independent lab predicates](docs/lab-oracles.md) explain all 18 example checks. [SOTA audit and remediation ledger](docs/evidence/sota-audit-2026-12-04.md) records the defects found after the first green matrix. The SDK exposes `compare_phase` for smooth sinusoidal point trajectories and rejects unsupported contact or poorly resolved fits. Provenance attached to a run describes the original producer, not the machine that later imports or exports it. Native desktop acceptance is separate from automated Qt rendering.
+
+## License
+
+AetherPhysics is licensed under the [Apache License, Version 2.0](LICENSE).
+Third-party dependencies remain subject to their own licenses and obligations;
+see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). In particular, the
+application license does not replace Qt or FFmpeg licensing requirements.

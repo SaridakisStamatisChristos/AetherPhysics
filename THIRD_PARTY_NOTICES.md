@@ -1,5 +1,5 @@
 # Dependency provenance
-Application license remains owner-selected. No third-party code or binary is vendored.
+The application is licensed under Apache-2.0 (see [LICENSE](LICENSE)); the dependencies retain their respective licenses. No third-party code or binary is vendored.
 Development constraints are not a release lock. Exact wheel hashes, bundled native notices, dependency license texts and SBOM are required before A1/F5 acceptance.
 - NumPy: BSD-3-Clause, https://numpy.org/
 - SciPy: BSD-3-Clause, https://scipy.org/
