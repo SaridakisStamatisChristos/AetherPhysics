@@ -1,7 +1,8 @@
 """Deterministic point compiler and bounded simulation loop."""
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
+from uuid import uuid4
 from types import MappingProxyType
 from threading import Condition, Event
 
@@ -130,6 +131,7 @@ class RunRecord:
     omega: np.ndarray | None = None
     penetration: np.ndarray | None = None
     constraint_error: np.ndarray | None = None
+    run_id: str = field(default_factory=lambda: uuid4().hex)
 
 
 def run_point(config, on_progress=None, cancel_token=None):

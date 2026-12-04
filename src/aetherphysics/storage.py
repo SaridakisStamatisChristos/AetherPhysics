@@ -51,7 +51,11 @@ def seal(run, output_dir):
     planned = sum(getattr(run,x).nbytes for x in fields)
     if shutil.disk_usage(root).free < planned+16*1024**2:
         raise SimulationError("RESOURCE_LIMIT","insufficient disk reserve")
-    uid = uuid.uuid4().hex
+    uid = run.run_id
+    if not isinstance(uid,str) or len(uid)!=32 or any(c not in '0123456789abcdef' for c in uid):
+        raise SimulationError('INVALID_SCHEMA','invalid run ID')
+    if (root/uid).exists():
+        raise SimulationError('IO_ERROR','run already exists')
     stage = Path(tempfile.mkdtemp(prefix=".staging-",dir=root))
     try:
         (stage/"project.json").write_bytes(run.config.project_bytes)
@@ -67,6 +71,9 @@ def seal(run, output_dir):
                     "scene_hash":hashlib.sha256(run.config.project_bytes).hexdigest(),
                     "start_s":float(run.time[0]),"end_s":float(run.time[-1]),
                     "reason":run.reason,"files":files,
+                    "configuration_hash":hashlib.sha256(run.config.project_bytes).hexdigest(),
+                    "solver":Project.model_validate_json(run.config.project_bytes).solver.model_dump(mode="json"),
+                    "unit_system":Project.model_validate_json(run.config.project_bytes).units,
                     "environment":{"python":platform.python_version(),"platform":platform.platform(),
                                    "numpy":version("numpy"),"scipy":version("scipy"),
                                    "pymunk":version("pymunk") if run.angle is not None else None},
@@ -137,8 +144,13 @@ def load_run(path):
                 raise ValueError("invalid trajectory")
         if arrays["time"][0]!=0 or np.any(np.diff(arrays["time"])<=0):
             raise ValueError("invalid time grid")
+        if safe("events.jsonl").stat().st_size>128*1024**2:
+            raise ValueError("event stream exceeds budget")
         events=tuple(canonical(strict_loads(line)) for line in safe("events.jsonl").read_bytes().splitlines())
-        run = RunRecord(cfg,m["status"],**arrays,reason=m["reason"],events=events)
+        uid=m["run_id"]
+        if not isinstance(uid,str) or len(uid)!=32 or any(c not in "0123456789abcdef" for c in uid):
+            raise ValueError("invalid run ID")
+        run = RunRecord(cfg,m["status"],**arrays,reason=m["reason"],events=events,run_id=uid)
         if state_digest(run)!=m["state_digest"]:
             raise ValueError("semantic state digest mismatch")
         return run
