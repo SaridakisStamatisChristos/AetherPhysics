@@ -1,20 +1,96 @@
 # AetherPhysics
-Local-first, CPU classical mechanics laboratory under development.
 
-**Development branch — not a qualified v1.0 release.** Initial supported runtime: planar point mechanics, fixed-step solvers, sealed small-run records. The project schema includes rigid geometry, but rigid simulation is not yet enabled.
+**Local-first planar classical mechanics laboratory — initial development candidate.**
 
-## Developer quick start
-Python 3.11 or 3.12:
+AetherPhysics provides a native Qt scene editor, deterministic point mechanics,
+adaptive SciPy integration, Pymunk rigid-body contacts, guided experiments,
+replay and measurement, and local scientific exports. Campaigns A–F are the
+initial scope. G–L remain reserved. See the [master specification](docs/AetherPhysics-Master-Implementation-Handoff.md)
+and [evidence ledger](docs/evidence/gates.json) for exact acceptance status.
 
-    python -m venv .venv
-    # Activate the virtual environment for your shell
-    python -m pip install -e ".[test]"
-    aetherphysics doctor --json
-    aetherphysics validate examples/spring.aphys.json
-    aetherphysics run examples/spring.aphys.json --out runs
-    python -m pytest -q
+```mermaid
+flowchart LR
+  P[Typed project] --> C[Validated compiler]
+  C --> N[NumPy point integrators]
+  C --> S[SciPy adaptive]
+  C --> R[Pymunk rigid2d]
+  N --> T[Immutable trajectory]
+  S --> T
+  R --> T
+  T --> A[Analysis and sweeps]
+  T --> G[Qt studio and replay]
+  T --> E[SVG PNG MP4 data]
+  T --> B[Checksummed exchange bundle]
+```
 
-Use the returned run directory with `aetherphysics analyze RUN_DIR --metric energy`.
-Coordinates: x right, y up, SI unless explicitly dimensionless. Verlet rejects velocity-dependent forces. Explicit Euler is a first-order teaching method, not energy conserving.
+## Getting started
 
-See [normative handoff](docs/AetherPhysics-Master-Implementation-Handoff.md) and [gate ledger](docs/evidence/gates.json). No license for application code has been assigned by the owner. Dependency ranges are not release locks.
+See [installation and offline setup](docs/installation.md). The hashed
+platform installer is authoritative; developer installs with pip may resolve
+newer dependency versions and are not release-reproducible.
+
+```bash
+aetherphysics doctor --json
+aetherphysics examples list
+aetherphysics examples copy spring --out spring.json
+aetherphysics validate spring.json
+aetherphysics run spring.json --out runs --json
+aetherphysics gui spring.json
+```
+
+Use the run directory returned by the run command in the following commands
+(replace RUN_DIR with its actual path).
+
+```bash
+aetherphysics analyze RUN_DIR --metric energy
+aetherphysics export RUN_DIR --format svg --view scene --out scene.svg
+aetherphysics export RUN_DIR --format png --view energy --out energy.png
+aetherphysics export RUN_DIR --format mp4 --out motion.mp4
+aetherphysics export RUN_DIR --format csv --out data.csv
+aetherphysics bundle RUN_DIR --out experiment.aetherbundle
+aetherphysics import experiment.aetherbundle
+aetherphysics compare RUN_DIR RUN_DIR
+aetherphysics sweep spring.json --parameter forces.s1.k --values 1,4,9 --out sweeps
+```
+
+## Laboratory gallery
+
+The installed catalogue includes spring, coupled and damped oscillators,
+driven motion, pendulum, free fall, projectile with and without drag, binary
+and elliptic orbits, three-body motion, collision, billiards, incline and
+stack. Each is editable as a typed scene rather than a hard-coded animation.
+Use the gallery in the desktop or `examples copy` in the CLI.
+
+## Python SDK
+
+```python
+from aetherphysics import load_project, simulate, analyze, export
+from aetherphysics.storage import seal
+
+project = load_project("spring.json")
+run = simulate(project)
+print(run.status, analyze(run, ["energy", "period"]))
+path = seal(run, "runs")
+export(run, "svg", "spring.svg")
+```
+
+## Scientific scope
+
+The point backend uses fixed tick Euler, semi-implicit Euler, velocity
+Verlet and RK4, plus bounded RK45/DOP853 segments. Rigid contact is a separate
+native-engine approximation, not an exact simultaneous-impact solver.
+Unsupported metrics are identified rather than silently treated as physical
+measurements. All output is simulated data, not experimental measurements.
+Read [science](docs/science.md), [contact model](docs/contact-model.md),
+[artifact formats](docs/formats.md) and [dependency provenance](THIRD_PARTY_NOTICES.md).
+
+No paid APIs, cloud runtime, Blender or mandatory GPU. No application license
+has been assigned by the implementer. The repository is a development
+candidate until the mandatory release evidence is complete. Do not equate
+offscreen Qt CI with hands-on desktop acceptance.
+
+## Verification
+
+Run the test suite from the installed environment using `python -m pytest -q`.
+The Actions workflows record actual checks; consult the campaign checkpoint for
+unverified gates, performance measurements and remaining work.
