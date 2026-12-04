@@ -492,9 +492,14 @@ class Studio(W.QMainWindow):
         self.gallery = W.QComboBox()
         self.gallery.setAccessibleName("Laboratory templates")
         self.catalog = catalogue()
+        self.template_ids = {}
         for item in self.catalog:
-            self.gallery.addItem(lab_icon(example(item["id"])), item["id"], item["id"])
-        self.gallery.setCurrentText(self.project.project_id)
+            template = example(item["id"])
+            self.template_ids[template.project_id] = item["id"]
+            self.gallery.addItem(lab_icon(template), item["id"], item["id"])
+        self.gallery.setCurrentIndex(
+            self.gallery.findData(self.template_ids.get(self.project.project_id))
+        )
         self.gallery.currentIndexChanged.connect(self.load_template)
         self.lab_text = W.QLabel()
         self.lab_text.setWordWrap(True)
@@ -579,7 +584,9 @@ class Studio(W.QMainWindow):
 
     def refresh(self):
         self.gallery.blockSignals(True)
-        self.gallery.setCurrentIndex(self.gallery.findData(self.project.project_id))
+        self.gallery.setCurrentIndex(
+            self.gallery.findData(self.template_ids.get(self.project.project_id))
+        )
         self.gallery.blockSignals(False)
         self.tree.blockSignals(True)
         self.tree.clear()
@@ -601,7 +608,8 @@ class Studio(W.QMainWindow):
         else:
             self.inspect(None, None)
         self.show_initial(fit=True)
-        meta = next((x for x in self.catalog if x["id"] == self.project.project_id), None)
+        template_id = self.template_ids.get(self.project.project_id)
+        meta = next((x for x in self.catalog if x["id"] == template_id), None)
         self.lab_text.setText(
             f"{self.project.title}\n{self.project.backend} · {self.project.solver.method} · dt={self.project.solver.dt:g}\n"
             + (
@@ -865,7 +873,7 @@ class Studio(W.QMainWindow):
         self.refresh()
 
     def load_template(self):
-        if self.thread is None:
+        if self.thread is None and self.gallery.currentData() is not None:
             self.replace_project(example(self.gallery.currentData()))
 
     def open_project(self):
