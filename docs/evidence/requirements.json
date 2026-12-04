@@ -1,0 +1,198 @@
+[
+  {
+    "id": "R01",
+    "subcampaigns": [
+      "A1",
+      "A2",
+      "A3"
+    ],
+    "source": "handoff §0.2",
+    "status": "UNVERIFIED",
+    "rationale": null
+  },
+  {
+    "id": "R02",
+    "subcampaigns": [
+      "A4",
+      "B1",
+      "B2",
+      "B3",
+      "B4",
+      "B5"
+    ],
+    "source": "handoff §0.2",
+    "status": "UNVERIFIED",
+    "rationale": null
+  },
+  {
+    "id": "R03",
+    "subcampaigns": [
+      "C1",
+      "C2",
+      "C3",
+      "C4",
+      "C5"
+    ],
+    "source": "handoff §0.2",
+    "status": "UNVERIFIED",
+    "rationale": null
+  },
+  {
+    "id": "R04",
+    "subcampaigns": [
+      "D1",
+      "D2",
+      "D3",
+      "D4",
+      "D5"
+    ],
+    "source": "handoff §0.2",
+    "status": "UNVERIFIED",
+    "rationale": null
+  },
+  {
+    "id": "R05",
+    "subcampaigns": [
+      "E1",
+      "E2",
+      "E3",
+      "E4",
+      "E5"
+    ],
+    "source": "handoff §0.2",
+    "status": "UNVERIFIED",
+    "rationale": null
+  },
+  {
+    "id": "R06",
+    "subcampaigns": [
+      "F1",
+      "F2",
+      "F3"
+    ],
+    "source": "handoff §0.2",
+    "status": "UNVERIFIED",
+    "rationale": null
+  },
+  {
+    "id": "R07",
+    "subcampaigns": [
+      "A5",
+      "F4",
+      "F5"
+    ],
+    "source": "handoff §0.2",
+    "status": "UNVERIFIED",
+    "rationale": null
+  },
+  {
+    "id": "R08",
+    "subcampaigns": [
+      "A1",
+      "A2",
+      "A3",
+      "A4",
+      "A5",
+      "B1",
+      "B2",
+      "B3",
+      "B4",
+      "B5",
+      "C1",
+      "C2",
+      "C3",
+      "C4",
+      "C5",
+      "D1",
+      "D2",
+      "D3",
+      "D4",
+      "D5",
+      "E1",
+      "E2",
+      "E3",
+      "E4",
+      "E5",
+      "F1",
+      "F2",
+      "F3",
+      "F4",
+      "F5"
+    ],
+    "source": "handoff §0.2",
+    "status": "UNVERIFIED",
+    "rationale": null
+  },
+  {
+    "id": "R09",
+    "subcampaigns": [
+      "A1",
+      "A2",
+      "A3",
+      "A4",
+      "A5",
+      "B1",
+      "B2",
+      "B3",
+      "B4",
+      "B5",
+      "C1",
+      "C2",
+      "C3",
+      "C4",
+      "C5",
+      "D1",
+      "D2",
+      "D3",
+      "D4",
+      "D5",
+      "E1",
+      "E2",
+      "E3",
+      "E4",
+      "E5",
+      "F1",
+      "F2",
+      "F3",
+      "F4",
+      "F5"
+    ],
+    "source": "handoff §0.2",
+    "status": "UNVERIFIED",
+    "rationale": null
+  },
+  {
+    "id": "R10",
+    "subcampaigns": [
+      "F4"
+    ],
+    "source": "handoff §0.2",
+    "status": "UNVERIFIED",
+    "rationale": null
+  },
+  {
+    "id": "R11",
+    "subcampaigns": [],
+    "source": "handoff §0.2",
+    "status": "N/A",
+    "rationale": "G–L deferred by owner"
+  },
+  {
+    "id": "R12",
+    "subcampaigns": [
+      "E1",
+      "E2",
+      "E3",
+      "E4",
+      "E5",
+      "F1",
+      "F2",
+      "F3",
+      "F4",
+      "F5"
+    ],
+    "source": "handoff §0.2",
+    "status": "UNVERIFIED",
+    "rationale": null
+  }
+]

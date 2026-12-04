@@ -1,0 +1,10 @@
+[
+  {
+    "claim": "v1.0 readiness",
+    "status": "UNVERIFIED"
+  },
+  {
+    "claim": "Windows/Ubuntu release portability",
+    "status": "UNVERIFIED"
+  }
+]
