@@ -7,14 +7,14 @@
   {
     "claim": "Windows/Ubuntu release portability",
     "status": "VERIFIED",
-    "evidence": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47319964126",
-    "scope": "Six successful lanes on 5b5249340ebb728c6019cc3d900352f78c58afdf; later candidate pending"
+    "evidence": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47326600399",
+    "scope": "Six successful lanes on 0788bff4; subsequent explicit sample override and native plugin checks pending."
   },
   {
     "claim": "Runnable scientific development candidate",
     "status": "VERIFIED",
-    "evidence": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47320525263",
-    "scope": "170 passed on 7b714da0afb16fe1d41dba1f4d808d4e428bcd6a"
+    "evidence": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47327161956",
+    "scope": "176 passed on 0d00a8f2; subsequent non-color/accessibility and native plugin checks pending."
   },
   {
     "claim": "Independent mutation checks",
@@ -32,5 +32,11 @@
     "claim": "Commercial/enterprise/comparative SOTA",
     "status": "UNVERIFIED",
     "limitations": "Application license not assigned; comparative external benchmark absent; enterprise services outside desktop scope."
+  },
+  {
+    "claim": "Persisted partial run data and installed documented command matrix",
+    "status": "VERIFIED",
+    "evidence": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47327161956",
+    "scope": "176-test scoped execution; previous six-lane release matrix for partial exports; no native human review or sibling compatibility claim."
   }
 ]

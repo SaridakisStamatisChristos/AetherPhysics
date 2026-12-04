@@ -90,7 +90,9 @@ def main(argv=None):
             p.add_argument("path")
         if cmd == "gui":
             p.add_argument("path", nargs="?")
-            p.add_argument("--smoke", action="store_true", help="Open and close a finite Qt startup check")
+            p.add_argument(
+                "--smoke", action="store_true", help="Open and close a finite Qt startup check"
+            )
         if cmd in ("run", "export", "bundle", "sweep", "sweep-grid", "recover"):
             p.add_argument("--out", required=True)
         if cmd == "import":

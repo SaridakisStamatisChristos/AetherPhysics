@@ -1,9 +1,9 @@
 {
   "branch": "feature/aetherphysics-v1",
   "base": "f2c41592e43f7e159bee9450597a0c5d7956753e",
-  "evaluated_candidate": "7b714da0afb16fe1d41dba1f4d808d4e428bcd6a",
-  "latest_code_candidate": "55289a0b35375b30c376f07735cb410c54585064",
-  "phase": "SOTA audit and R7 targeted remediation",
+  "evaluated_candidate": "0d00a8f2797983e9e51a3d2cf88a4ee94f9eb59e",
+  "latest_code_candidate": "5ba6335bcc4e1ccf2697e9f60f06ef6dc6747215",
+  "phase": "Residual A–F implementation complete where executable; native and visual assurance closure",
   "completed": [
     "A1",
     "A2",
@@ -25,7 +25,9 @@
     "D3",
     "D4",
     "D5",
-    "F3"
+    "F1",
+    "F3",
+    "F4"
   ],
   "partially_evidenced": [
     "E1",
@@ -33,9 +35,7 @@
     "E3",
     "E4",
     "E5",
-    "F1",
     "F2",
-    "F4",
     "F5"
   ],
   "remaining": [
@@ -44,12 +44,10 @@
     "E3",
     "E4",
     "E5",
-    "F1",
     "F2",
-    "F4",
     "F5"
   ],
-  "release_decision": "NO-GO for certified v1.0; development candidate only",
-  "next_action": "Check exact-head workflows, complete residual native desktop, reference-host and predicate-specific verification; do not merge without authorization.",
+  "release_decision": "NO-GO for certified v1.0; remaining physical desktop, reference-host and exact-head evidence",
+  "next_action": "Verify exact-head CI including native Qt plugin startup; inspect full-size visual artifacts; collect physical reference-host and actual desktop evidence using docs/native-desktop-acceptance.md. Do not merge without authorization.",
   "deferred": "G–L"
 }

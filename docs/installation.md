@@ -28,3 +28,5 @@ Run `./aether.sh doctor --json` or `.\aether.ps1 doctor --json`.
 Launch GUI with the same wrapper plus `gui`. Remove the project-local
 .venv directory to uninstall; preserve your separately stored experiments
 and sealed runs. No global installation, account, or background service is required.
+
+For native Linux XCB startup, ensure the Qt XCB runtime libraries (including libxkbcommon-x11-0 and libxcb-cursor0) are installed. Run the finite startup check with the platform wrapper: `./aether.sh gui --smoke` or `.\\aether.ps1 gui --smoke`. Native machine evidence and actual human review are documented in [native desktop acceptance](native-desktop-acceptance.md).

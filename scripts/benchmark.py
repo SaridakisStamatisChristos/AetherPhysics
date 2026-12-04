@@ -198,7 +198,8 @@ def main():
             "target_statistic": "descriptive_p95" if name == "linked_plot_100k" else "median",
             "target_met_on_this_host": (
                 float(np.quantile(samples, 0.95)) if name == "linked_plot_100k" else med
-            ) <= target,
+            )
+            <= target,
             "descriptive_p95_s": float(np.quantile(samples, 0.95)),
             "repetitions": len(samples),
         }
@@ -287,7 +288,10 @@ def main():
         app.processEvents()
         studio.grab()
         studio.close()
-        return {"backend": f"Qt {app.platformName()} raster", "startup": "warm in-process, not cold executable"}
+        return {
+            "backend": f"Qt {app.platformName()} raster",
+            "startup": "warm in-process, not cold executable",
+        }
 
     measure("studio_warm_start", warm_start, 5.0, 3, 10)
     if args.video:

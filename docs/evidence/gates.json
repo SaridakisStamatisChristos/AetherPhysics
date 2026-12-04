@@ -743,9 +743,19 @@
         "run": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47319964126",
         "tested_sha": "5b5249340ebb728c6019cc3d900352f78c58afdf",
         "scope": "Six completed successful Windows/Ubuntu release lanes at 168-test scientific revision."
+      },
+      {
+        "run": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47327161956",
+        "tested_sha": "0d00a8f2797983e9e51a3d2cf88a4ee94f9eb59e",
+        "scope": "176 passed; persisted partial data in eight formats, full installed command matrix including finite GUI startup, linked deletion and force rendering, bounded sample override."
+      },
+      {
+        "run": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47326600399",
+        "tested_sha": "0788bff48383337e4aa19caa453d52d4eafc5fa7",
+        "scope": "Six completed successful Windows/Ubuntu release lanes including the new persisted export and installed command tests before GUI smoke and sample override."
       }
     ],
-    "limitations": "Automated edit, undo/redo, roundtrip, transport resize and guided UI tested. Native Windows/Ubuntu interactive desktop not observed; linked-removal prompt not independently exercised."
+    "limitations": "Linked-removal cancel/confirm/undo, resize and installed GUI startup exercised. Human-operated Windows/Ubuntu desktop still unobserved; latest native platform-plugin CI pending."
   },
   {
     "id": "E2",
@@ -777,9 +787,19 @@
         "run": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47319964126",
         "tested_sha": "5b5249340ebb728c6019cc3d900352f78c58afdf",
         "scope": "Six completed successful Windows/Ubuntu release lanes at 168-test scientific revision."
+      },
+      {
+        "run": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47327161956",
+        "tested_sha": "0d00a8f2797983e9e51a3d2cf88a4ee94f9eb59e",
+        "scope": "176 passed; persisted partial data in eight formats, full installed command matrix including finite GUI startup, linked deletion and force rendering, bounded sample override."
+      },
+      {
+        "run": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47326600399",
+        "tested_sha": "0788bff48383337e4aa19caa453d52d4eafc5fa7",
+        "scope": "Six completed successful Windows/Ubuntu release lanes including the new persisted export and installed command tests before GUI smoke and sample override."
       }
     ],
-    "limitations": "Pause/step/cancel, million-step close and replay-speed digest invariance tested; cancellation latency on specified physical reference host unverified."
+    "limitations": "Pause, single-step, close and replay digest checks passed earlier. Native collector waits for at least 1000 ticks before measuring cancellation; specified reference-machine results unavailable."
   },
   {
     "id": "E3",
@@ -816,9 +836,24 @@
         "run": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47319964126",
         "tested_sha": "5b5249340ebb728c6019cc3d900352f78c58afdf",
         "scope": "Six completed successful Windows/Ubuntu release lanes at 168-test scientific revision."
+      },
+      {
+        "run": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47327161956",
+        "tested_sha": "0d00a8f2797983e9e51a3d2cf88a4ee94f9eb59e",
+        "scope": "176 passed; persisted partial data in eight formats, full installed command matrix including finite GUI startup, linked deletion and force rendering, bounded sample override."
+      },
+      {
+        "run": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47326600399",
+        "tested_sha": "0788bff48383337e4aa19caa453d52d4eafc5fa7",
+        "scope": "Six completed successful Windows/Ubuntu release lanes including the new persisted export and installed command tests before GUI smoke and sample override."
+      },
+      {
+        "run": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47321175093",
+        "tested_sha": "89f4375faa81e02a362fee2046d70d350f169152",
+        "scope": "Reviewed all ten desktop and six plate images via actual CI contact sheets; full-resolution review remains separate."
       }
     ],
-    "limitations": "Projection, swept bounds, units, overlays and prior 10-view offscreen review; independent Qt force-arrow landmark and latest full-size visual review outstanding."
+    "limitations": "Independent rendered Hooke-law arrow direction passed; non-color glyphs and accessible labels added. Ten contact-sheet views reviewed; latest full-size visual review and new glyph revision regression pending."
   },
   {
     "id": "E4",
@@ -855,9 +890,19 @@
         "run": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47319178865",
         "tested_sha": "ea91d2b03f0fef108f3323aba440e1e20cfa8ef5",
         "scope": "Successful assurance: 3 rejected mutations, inventory, artifact generation; hosted rigid 5.212 s miss recorded."
+      },
+      {
+        "run": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47327161956",
+        "tested_sha": "0d00a8f2797983e9e51a3d2cf88a4ee94f9eb59e",
+        "scope": "176 passed; persisted partial data in eight formats, full installed command matrix including finite GUI startup, linked deletion and force rendering, bounded sample override."
+      },
+      {
+        "run": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47326600399",
+        "tested_sha": "0788bff48383337e4aa19caa453d52d4eafc5fa7",
+        "scope": "Six completed successful Windows/Ubuntu release lanes including the new persisted export and installed command tests before GUI smoke and sample override."
       }
     ],
-    "limitations": "Full statistics invariant under decimation; linked selection, mismatched units and impulse preservation tested. Hosted 100k plot timing passes; physical reference host unverified."
+    "limitations": "Full statistics and impulse preservation verified; explicit 100k saved-sample override preserves default and 2 GiB cap. Actual linked Studio benchmark and physical reference host pending."
   },
   {
     "id": "E5",
@@ -889,13 +934,23 @@
         "run": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47319964126",
         "tested_sha": "5b5249340ebb728c6019cc3d900352f78c58afdf",
         "scope": "Six completed successful Windows/Ubuntu release lanes at 168-test scientific revision."
+      },
+      {
+        "run": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47327161956",
+        "tested_sha": "0d00a8f2797983e9e51a3d2cf88a4ee94f9eb59e",
+        "scope": "176 passed; persisted partial data in eight formats, full installed command matrix including finite GUI startup, linked deletion and force rendering, bounded sample override."
+      },
+      {
+        "run": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47326600399",
+        "tested_sha": "0788bff48383337e4aa19caa453d52d4eafc5fa7",
+        "scope": "Six completed successful Windows/Ubuntu release lanes including the new persisted export and installed command tests before GUI smoke and sample override."
       }
     ],
-    "limitations": "18 gallery entries, guided spring editing and export, contrast checks and representative workflows tested offscreen. Native accessibility and actual intentional-action count not independently observed."
+    "limitations": "Guided spring, 18 gallery entries, three representative automated workflows and contrast checks exercised. Added non-color glyphs and accessible names. Native human interaction/action count remains unobserved."
   },
   {
     "id": "F1",
-    "status": "PARTIAL",
+    "status": "VERIFIED",
     "predicate": "round-trip a 1001-sample scene, numeric equality within float serialization tolerance, body IDs and masks intact; invalid digest, traversal archive and object array rejected; verify CSV row count and units independently; partial run explicitly labeled in all export formats supporting metadata.",
     "candidate_sha": "7b714da0afb16fe1d41dba1f4d808d4e428bcd6a",
     "evidence": [
@@ -923,9 +978,19 @@
         "run": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47319964126",
         "tested_sha": "5b5249340ebb728c6019cc3d900352f78c58afdf",
         "scope": "Six completed successful Windows/Ubuntu release lanes at 168-test scientific revision."
+      },
+      {
+        "run": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47327161956",
+        "tested_sha": "0d00a8f2797983e9e51a3d2cf88a4ee94f9eb59e",
+        "scope": "176 passed; persisted partial data in eight formats, full installed command matrix including finite GUI startup, linked deletion and force rendering, bounded sample override."
+      },
+      {
+        "run": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47326600399",
+        "tested_sha": "0788bff48383337e4aa19caa453d52d4eafc5fa7",
+        "scope": "Six completed successful Windows/Ubuntu release lanes including the new persisted export and installed command tests before GUI smoke and sample override."
       }
     ],
-    "limitations": "1001-sample roundtrip, corrupt hashes, traversal and malicious object array with correct hash tested; unsupported-field metadata retained; complete per-format partial/mask audit remains."
+    "limitations": "All eight persisted partial exports tested, status/body IDs/unsupported fields/digest/CSV units and count/NPZ fields checked independently; 1001-sample roundtrip and hostile archive/object array tests previously passed. Latest candidate rerun pending."
   },
   {
     "id": "F2",
@@ -962,9 +1027,24 @@
         "run": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47319964126",
         "tested_sha": "5b5249340ebb728c6019cc3d900352f78c58afdf",
         "scope": "Six completed successful Windows/Ubuntu release lanes at 168-test scientific revision."
+      },
+      {
+        "run": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47327161956",
+        "tested_sha": "0d00a8f2797983e9e51a3d2cf88a4ee94f9eb59e",
+        "scope": "176 passed; persisted partial data in eight formats, full installed command matrix including finite GUI startup, linked deletion and force rendering, bounded sample override."
+      },
+      {
+        "run": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47326600399",
+        "tested_sha": "0788bff48383337e4aa19caa453d52d4eafc5fa7",
+        "scope": "Six completed successful Windows/Ubuntu release lanes including the new persisted export and installed command tests before GUI smoke and sample override."
+      },
+      {
+        "run": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47321175093",
+        "tested_sha": "89f4375faa81e02a362fee2046d70d350f169152",
+        "scope": "Reviewed all ten desktop and six plate images via actual CI contact sheets; full-resolution review remains separate."
       }
     ],
-    "limitations": "Independent 2-pixel raster landmark and SVG external link/script checks pass; six plates reviewed at prior contact-sheet scale, latest full-size visual review outstanding."
+    "limitations": "SVG/PNG independent checks and six actual plate contact-sheet review passed. Full-resolution review pending; new pipeline emits original-size review previews with original PNG SHA."
   },
   {
     "id": "F3",
@@ -1012,7 +1092,7 @@
   },
   {
     "id": "F4",
-    "status": "PARTIAL",
+    "status": "VERIFIED",
     "predicate": "all documented commands run in clean install against fixtures; external-like fixture validator reads bundle, rejects wrong unit/version, verifies hashes; same scientific config yields equivalent result from SDK/CLI/GUI; absent siblings do not impair standalone use. Do not claim real sibling integration until counterpart tests executed.",
     "candidate_sha": "7b714da0afb16fe1d41dba1f4d808d4e428bcd6a",
     "evidence": [
@@ -1045,9 +1125,19 @@
         "run": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47319964126",
         "tested_sha": "5b5249340ebb728c6019cc3d900352f78c58afdf",
         "scope": "Six completed successful Windows/Ubuntu release lanes at 168-test scientific revision."
+      },
+      {
+        "run": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47327161956",
+        "tested_sha": "0d00a8f2797983e9e51a3d2cf88a4ee94f9eb59e",
+        "scope": "176 passed; persisted partial data in eight formats, full installed command matrix including finite GUI startup, linked deletion and force rendering, bounded sample override."
+      },
+      {
+        "run": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47326600399",
+        "tested_sha": "0788bff48383337e4aa19caa453d52d4eafc5fa7",
+        "scope": "Six completed successful Windows/Ubuntu release lanes including the new persisted export and installed command tests before GUI smoke and sample override."
       }
     ],
-    "limitations": "Installed CLI and representative SDK/GUI parity plus external validator; Cartesian sweep invocation and protected sealed outputs verified. Exhaustive documented command matrix remains."
+    "limitations": "All installed documented headless commands and exports, recover, Cartesian sweep, CLI/SDK parity, external exchange validation and finite GUI startup exercised. No sibling integration claim. Native platform plugin CI pending separately under E1/F5."
   },
   {
     "id": "F5",
@@ -1094,8 +1184,23 @@
         "run": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47319178865",
         "tested_sha": "ea91d2b03f0fef108f3323aba440e1e20cfa8ef5",
         "scope": "Successful assurance: 3 rejected mutations, inventory, artifact generation; hosted rigid 5.212 s miss recorded."
+      },
+      {
+        "run": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47327161956",
+        "tested_sha": "0d00a8f2797983e9e51a3d2cf88a4ee94f9eb59e",
+        "scope": "176 passed; persisted partial data in eight formats, full installed command matrix including finite GUI startup, linked deletion and force rendering, bounded sample override."
+      },
+      {
+        "run": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47326600399",
+        "tested_sha": "0788bff48383337e4aa19caa453d52d4eafc5fa7",
+        "scope": "Six completed successful Windows/Ubuntu release lanes including the new persisted export and installed command tests before GUI smoke and sample override."
+      },
+      {
+        "run": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47321175093",
+        "tested_sha": "89f4375faa81e02a362fee2046d70d350f169152",
+        "scope": "Reviewed all ten desktop and six plate images via actual CI contact sheets; full-resolution review remains separate."
       }
     ],
-    "limitations": "Six-lane 168-test matrix green; 170-test scoped candidate green; formatting/evidence head pending. Physical desktop unverified; hosted rigid benchmark varies, no target relaxation."
+    "limitations": "Six-lane earlier matrix green; 176 scoped tests green; exact-head source formatting diagnostic passed after formatting. Final exact-head matrix, full-size review and physical native reference evidence pending. No thresholds relaxed."
   }
 ]

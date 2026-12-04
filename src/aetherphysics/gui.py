@@ -1380,6 +1380,7 @@ def main(path=None, *, smoke=False):
     w.show()
     w.canvas.fit()
     if smoke:
+
         def finish_smoke():
             ok = w.isVisible() and w.canvas.width() > 0 and w.canvas.height() > 0
             w.close()

@@ -226,9 +226,7 @@ def test_qt_force_arrow_against_hooke_law():
         # The production legend normalizes the largest force to 65 logical px.
         left = round(35 * ratio)
         right = round(15 * ratio)
-        assert any(
-            amber(cx - left + dx, cy + dy) for dx in range(-8, 9) for dy in range(-2, 3)
-        )
+        assert any(amber(cx - left + dx, cy + dy) for dx in range(-8, 9) for dy in range(-2, 3))
         assert not any(amber(cx + right, cy + dy) for dy in range(-2, 3))
         assert canvas.camera().project(1, 1)[1] < canvas.camera().project(1, 0)[1]
     finally:
