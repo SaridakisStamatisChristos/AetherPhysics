@@ -103,5 +103,26 @@
     "experiment": "Inspect finite-horizon convergence and COM",
     "prediction": "Momentum and COM invariance for closed model",
     "provenance": "original simulated idealization"
+  },
+  {
+    "id": "two-link",
+    "equation": "Two coupled pivot constraints",
+    "experiment": "Inspect hinge residual and finite-horizon motion",
+    "prediction": "Joint anchors remain coincident within iterative solver tolerance",
+    "provenance": "original simulated idealization"
+  },
+  {
+    "id": "cradle",
+    "equation": "Multiple unilateral contact impulses",
+    "experiment": "Track individual ball impulses",
+    "prediction": "Qualitative transfer of momentum; simultaneous impact is approximate",
+    "provenance": "original simulated idealization"
+  },
+  {
+    "id": "sliding",
+    "equation": "a = −μg for sliding block",
+    "experiment": "Measure velocity slope before rest",
+    "prediction": "a = −1.96133 m/s² for effective μ=.2",
+    "provenance": "original simulated idealization"
   }
 ]

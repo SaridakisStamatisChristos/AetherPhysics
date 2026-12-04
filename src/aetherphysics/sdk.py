@@ -62,6 +62,14 @@ def analyze(run, metrics=None):
                 "units": "m",
                 "warning": "discrete iterative contact, not exact impact",
             }
+        elif key == "equilibrium" and project.backend == "rigid2d":
+            from .contact_analysis import equilibrium
+
+            result[key] = equilibrium(run)
+        elif key == "impulses" and project.backend == "rigid2d":
+            from .contact_analysis import impulse_history
+
+            result[key] = {"support": "estimated", "records": impulse_history(run), "units": "N s" if project.units == "SI" else "1"}
         elif key == "constraints" and project.backend == "rigid2d":
             result[key] = {
                 "support": "estimated",

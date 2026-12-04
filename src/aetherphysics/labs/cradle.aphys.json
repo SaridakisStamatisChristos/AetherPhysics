@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "project_id": "cradle",
+  "title": "Five-ball Newton's cradle (qualitative)",
+  "backend": "rigid2d",
+  "world": {
+    "gravity": [
+      0,
+      -9.80665
+    ]
+  },
+  "bodies": [
+    {
+      "id": "ball0",
+      "kind": "dynamic",
+      "mass": 1,
+      "position": [
+        -0.35,
+        -0.9367496997597597
+      ],
+      "velocity": [
+        0,
+        0
+      ],
+      "angle": 0,
+      "angular_velocity": 0,
+      "geometry": {
+        "type": "circle",
+        "radius": 0.2
+      },
+      "material": {
+        "restitution": 1,
+        "friction": 0
+      }
+    },
+    {
+      "id": "ball1",
+      "kind": "dynamic",
+      "mass": 1,
+      "position": [
+        0.4,
+        -1
+      ],
+      "velocity": [
+        0,
+        0
+      ],
+      "angle": 0,
+      "angular_velocity": 0,
+      "geometry": {
+        "type": "circle",
+        "radius": 0.2
+      },
+      "material": {
+        "restitution": 1,
+        "friction": 0
+      }
+    },
+    {
+      "id": "ball2",
+      "kind": "dynamic",
+      "mass": 1,
+      "position": [
+        0.8,
+        -1
+      ],
+      "velocity": [
+        0,
+        0
+      ],
+      "angle": 0,
+      "angular_velocity": 0,
+      "geometry": {
+        "type": "circle",
+        "radius": 0.2
+      },
+      "material": {
+        "restitution": 1,
+        "friction": 0
+      }
+    },
+    {
+      "id": "ball3",
+      "kind": "dynamic",
+      "mass": 1,
+      "position": [
+        1.2000000000000002,
+        -1
+      ],
+      "velocity": [
+        0,
+        0
+      ],
+      "angle": 0,
+      "angular_velocity": 0,
+      "geometry": {
+        "type": "circle",
+        "radius": 0.2
+      },
+      "material": {
+        "restitution": 1,
+        "friction": 0
+      }
+    },
+    {
+      "id": "ball4",
+      "kind": "dynamic",
+      "mass": 1,
+      "position": [
+        1.6,
+        -1
+      ],
+      "velocity": [
+        0,
+        0
+      ],
+      "angle": 0,
+      "angular_velocity": 0,
+      "geometry": {
+        "type": "circle",
+        "radius": 0.2
+      },
+      "material": {
+        "restitution": 1,
+        "friction": 0
+      }
+    }
+  ],
+  "constraints": [
+    {
+      "id": "string0",
+      "type": "pin",
+      "body": "ball0",
+      "anchor": [
+        0,
+        0
+      ],
+      "other_anchor": [
+        0,
+        0
+      ],
+      "distance": 1
+    },
+    {
+      "id": "string1",
+      "type": "pin",
+      "body": "ball1",
+      "anchor": [
+        0,
+        0
+      ],
+      "other_anchor": [
+        0.4,
+        0
+      ],
+      "distance": 1
+    },
+    {
+      "id": "string2",
+      "type": "pin",
+      "body": "ball2",
+      "anchor": [
+        0,
+        0
+      ],
+      "other_anchor": [
+        0.8,
+        0
+      ],
+      "distance": 1
+    },
+    {
+      "id": "string3",
+      "type": "pin",
+      "body": "ball3",
+      "anchor": [
+        0,
+        0
+      ],
+      "other_anchor": [
+        1.2000000000000002,
+        0
+      ],
+      "distance": 1
+    },
+    {
+      "id": "string4",
+      "type": "pin",
+      "body": "ball4",
+      "anchor": [
+        0,
+        0
+      ],
+      "other_anchor": [
+        1.6,
+        0
+      ],
+      "distance": 1
+    }
+  ],
+  "solver": {
+    "method": "rigid",
+    "dt": 0.001,
+    "steps": 5000,
+    "sample_stride": 10,
+    "iterations": 40
+  }
+}
