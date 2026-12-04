@@ -156,8 +156,7 @@ def analyze(run, metrics=None):
     for key, record in result.items():
         if key == "probes":
             result[key] = {
-                name: metric_record(value, len(run.time), name)
-                for name, value in record.items()
+                name: metric_record(value, len(run.time), name) for name, value in record.items()
             }
         else:
             result[key] = metric_record(record, len(run.time))

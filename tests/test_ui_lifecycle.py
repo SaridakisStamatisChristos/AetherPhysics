@@ -26,6 +26,7 @@ def test_three_labs_and_close(tmp_path):
     try:
         for name in ("spring", "projectile", "collision"):
             w.replace_project(example(name))
+            assert w.gallery.currentData() == name
             w.start()
             pump(app, lambda: w.thread is None)
             assert w.run.status == "COMPLETED"

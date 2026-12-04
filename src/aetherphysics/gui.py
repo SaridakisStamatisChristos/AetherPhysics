@@ -440,7 +440,9 @@ class Studio(W.QMainWindow):
         lay.addWidget(self.plot)
         lay.addWidget(self.slider)
         lay.addWidget(self.timeline)
-        self.dock("Scientific traces / replay", bottom, C.Qt.DockWidgetArea.BottomDockWidgetArea)
+        self.trace_dock = self.dock(
+            "Scientific traces / replay", bottom, C.Qt.DockWidgetArea.BottomDockWidgetArea
+        )
         self.timer = C.QTimer(self)
         self.timer.setInterval(33)
         self.timer.timeout.connect(self.replay_tick)
@@ -507,9 +509,13 @@ class Studio(W.QMainWindow):
         )
         help_text.setWordWrap(True)
         ll.addWidget(help_text)
-        self.dock("Guided laboratory", lab, C.Qt.DockWidgetArea.RightDockWidgetArea)
+        lab_scroll = W.QScrollArea()
+        lab_scroll.setWidgetResizable(True)
+        lab_scroll.setWidget(lab)
+        self.dock("Guided laboratory", lab_scroll, C.Qt.DockWidgetArea.RightDockWidgetArea)
         self.statusBar().showMessage("Local CPU simulation · ready")
         self.refresh()
+        self.resizeDocks([self.trace_dock], [240], C.Qt.Orientation.Vertical)
 
     def dock(self, title, widget, side):
         d = W.QDockWidget(title, self)
@@ -572,6 +578,9 @@ class Studio(W.QMainWindow):
         self.history_box.setEnabled(not running)
 
     def refresh(self):
+        self.gallery.blockSignals(True)
+        self.gallery.setCurrentIndex(self.gallery.findData(self.project.project_id))
+        self.gallery.blockSignals(False)
         self.tree.blockSignals(True)
         self.tree.clear()
         for group in ["bodies", "forces", "constraints", "probes"]:
