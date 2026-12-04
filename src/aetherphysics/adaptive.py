@@ -17,6 +17,8 @@ def run_adaptive(config, on_progress=None, cancel_token=None, sample_sink=None):
     m = config.mass
     y = np.concatenate((config.initial.reshape(-1), [0.0, 0.0]))
     times, samples = [], []
+    energies = []
+    component_atol = np.concatenate((np.full(2*n, s.position_atol or s.atol), np.full(2*n, s.velocity_atol or s.atol), np.full(2, s.work_atol or s.atol)))
     events = []
     floor = project.world.floor
     t = 0.0
@@ -40,6 +42,7 @@ def run_adaptive(config, on_progress=None, cancel_token=None, sample_sink=None):
         _, u, _, _ = diag(t, z)
         if sample_sink is not None:
             sample_sink({"time": t, "position": q, "velocity": v, "energy": float(0.5 * np.sum(m[:, None] * v**2) + u), "momentum": np.sum(m[:, None] * v, axis=0), "external_work": z[-2], "dissipation": z[-1]}, events)
+        energies.append(float(0.5 * np.sum(m[:, None] * v**2) + u))
         times.append(float(t))
         samples.append(z.copy())
 
@@ -65,8 +68,8 @@ def run_adaptive(config, on_progress=None, cancel_token=None, sample_sink=None):
             )
         )
 
-    save(0.0, y)
     try:
+        save(0.0, y)
         # A floor at initial time is terminal if already below, descending,
         # or stationary vertically with downward acceleration. Upward launch is valid.
         hit = None
@@ -95,7 +98,7 @@ def run_adaptive(config, on_progress=None, cancel_token=None, sample_sink=None):
                     y,
                     method=s.method,
                     rtol=s.rtol,
-                    atol=s.atol,
+                    atol=component_atol,
                     max_step=s.dt,
                     dense_output=True,
                     events=None if floor is None else [crossing(i) for i in range(n)],
@@ -121,21 +124,18 @@ def run_adaptive(config, on_progress=None, cancel_token=None, sample_sink=None):
             save(t, y)
     except (ValueError, FloatingPointError, SimulationError) as e:
         status, reason = "FAILED", f"{getattr(e, 'code', 'NUMERIC_FAILURE')}: {e}"
+    if not times:
+        raise SimulationError("NUMERIC_FAILURE", reason or "invalid initial state")
     z = np.asarray(samples)
     q = z[:, : 2 * n].reshape(-1, n, 2)
     v = z[:, 2 * n : 4 * n].reshape(-1, n, 2)
-    energy = []
-    for ti, zi in zip(times, z):
-        _, u, _, _ = diag(ti, zi)
-        vi = zi[2 * n : 4 * n].reshape(n, 2)
-        energy.append(float(0.5 * np.sum(m[:, None] * vi**2) + u))
     return RunRecord(
         config,
         status,
         immutable(times),
         immutable(q),
         immutable(v),
-        immutable(energy),
+        immutable(energies),
         immutable(np.sum(m[None, :, None] * v, axis=1)),
         immutable(z[:, -2]),
         immutable(z[:, -1]),

@@ -1,13 +1,16 @@
+from .capabilities import Capabilities
 from .analysis import compare_runs, convergence, observable
 from .contracts import Project, SimulationError, ValidationReport, load_project, validate
 from .core import CancelToken, RunConfig, RunControl, RunRecord
-from .experiments import sweep
+from .experiments import sweep, sweep_grid
 from .exports import bundle, export, import_bundle
+from .journal import recover_journal
 from .sdk import analyze, simulate
 from .storage import load_run, state_digest
 
 __all__ = [
     "CancelToken",
+    "Capabilities",
     "Project",
     "RunConfig",
     "RunControl",
@@ -26,7 +29,7 @@ __all__ = [
     "simulate",
     "state_digest",
     "sweep",
+    "sweep_grid",
+    "recover_journal",
     "validate",
 ]
-
-from .journal import recover_journal as recover_journal

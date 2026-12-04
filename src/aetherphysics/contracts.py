@@ -223,6 +223,9 @@ class Solver(Model):
     seed: Annotated[int, Field(ge=0, le=2**64 - 1)] = 0
     atol: Positive = 1e-10
     rtol: Positive = 1e-10
+    position_atol: Positive | None = None
+    velocity_atol: Positive | None = None
+    work_atol: Positive | None = None
     iterations: Annotated[int, Field(ge=1, le=500)] = 20
     collision_slop: Nonnegative = 0.001
 

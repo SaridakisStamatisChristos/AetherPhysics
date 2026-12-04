@@ -6,6 +6,9 @@ import json
 import shutil
 import sys
 from importlib.metadata import version
+from pathlib import Path
+
+from .capabilities import Capabilities
 
 from .analysis import compare_runs
 from .contracts import Project, SimulationError, canonical, load_project
@@ -29,6 +32,7 @@ def doctor():
             optional[key] = False
             diagnostics[key] = str(exc)
     return {
+        "capabilities": Capabilities().report(),
         "python": sys.version.split()[0],
         "numpy": version("numpy"),
         "scipy": version("scipy"),
@@ -127,7 +131,7 @@ def main(argv=None):
             result = {"valid": True, "issues": []}
         elif a.command == "run":
             run = simulate(load_project(a.path), output_dir=a.out)
-            path = str(__import__('pathlib').Path(a.out) / run.run_id)
+            path = str(Path(a.out) / run.run_id)
             result = {
                 "status": run.status,
                 "path": str(path),

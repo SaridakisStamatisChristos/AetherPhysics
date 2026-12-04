@@ -107,3 +107,78 @@ def sweep(scene, parameter, values, output_dir=None, cancel_token=None):
         os.replace(tmp, root / "summary.json")
         result["path"] = str(root)
     return result
+
+
+def sweep_grid(scene, grid, output_dir=None, cancel_token=None, seed_policy="fixed", rank=None):
+    """Bounded Cartesian grid in insertion order, with explicit seed and failure policy."""
+    from itertools import product
+
+    if not isinstance(grid, dict) or not grid or len(grid) > 16:
+        raise SimulationError("INVALID_SCHEMA", "grid requires 1–16 parameter axes")
+    axes = list(grid)
+    values = []
+    count = 1
+    for axis in axes:
+        axis_values = list(grid[axis])
+        count *= len(axis_values)
+        if not 1 <= count <= 256:
+            raise SimulationError("RESOURCE_LIMIT", "Cartesian grid exceeds 256 members")
+        if any(isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(v) for v in axis_values):
+            raise SimulationError("INVALID_SCHEMA", "grid values must be finite scalar numbers")
+        values.append(axis_values)
+    if seed_policy not in ("fixed", "increment"):
+        raise SimulationError("INVALID_SCHEMA", "unknown seed policy")
+    if rank not in (None, "period", "energy.final"):
+        raise SimulationError("INVALID_SCHEMA", "unsupported ranking metric")
+    root = None
+    if output_dir is not None:
+        parent = Path(output_dir)
+        parent.mkdir(parents=True, exist_ok=True)
+        root = Path(tempfile.mkdtemp(prefix="grid-", dir=parent))
+    rows = []
+    paths = []
+    status = "COMPLETED"
+    for i, member in enumerate(product(*values)):
+        if cancel_token and cancel_token.cancelled:
+            status = "CANCELLED"
+            break
+        row = {"index": i, "parameters": dict(zip(axes, member, strict=True))}
+        try:
+            p = scene
+            for axis, value in zip(axes, member, strict=True):
+                p = parameterized(p, axis, value)
+            if seed_policy == "increment":
+                data = p.model_dump()
+                data["solver"]["seed"] = (scene.solver.seed + i) % 2**64
+                p = Project.model_validate(data)
+            row["seed"] = p.solver.seed
+            run = simulate(p, output_dir=root, cancel_token=cancel_token)
+            row.update(status=run.status, reason=run.reason, digest=state_digest(run), metrics=analyze(run, ["energy", "period"]))
+            if root is not None:
+                paths.append({"index": i, "path": run.run_id})
+            if run.status == "CANCELLED":
+                status = "CANCELLED"
+        except (SimulationError, ValueError) as exc:
+            row.update(status="FAILED", reason=str(exc))
+        rows.append(row)
+        if status == "CANCELLED":
+            break
+    if status == "COMPLETED" and any(row["status"] != "COMPLETED" for row in rows):
+        status = "PARTIAL"
+    ranking = []
+    if rank is not None:
+        for row in rows:
+            if row["status"] != "COMPLETED":
+                continue
+            metric = row["metrics"]["period"].get("value") if rank == "period" else row["metrics"]["energy"]["final"]
+            if metric is not None:
+                ranking.append({"index": row["index"], "value": metric})
+        ranking.sort(key=lambda x: (x["value"], x["index"]))
+    semantic = {"axes": axes, "grid": values, "seed_policy": seed_policy, "status": status, "rows": rows, "rank": rank, "ranking": ranking}
+    result = {**semantic, "digest": hashlib.sha256(canonical(semantic)).hexdigest(), "runs": paths}
+    if root is not None:
+        tmp = root / "summary.tmp"
+        tmp.write_bytes(canonical(result))
+        os.replace(tmp, root / "summary.json")
+        result["path"] = str(root)
+    return result

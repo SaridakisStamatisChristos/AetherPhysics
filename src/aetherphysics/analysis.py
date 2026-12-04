@@ -28,6 +28,8 @@ def compare_runs(a, b):
         raise SimulationError("INVALID_SCHEMA", "incompatible body IDs")
     pa = Project.model_validate_json(a.config.project_bytes)
     pb = Project.model_validate_json(b.config.project_bytes)
+    if pa.backend != pb.backend:
+        raise SimulationError("INVALID_SCHEMA", "incompatible backends")
     if pa.units != pb.units:
         raise SimulationError("INVALID_SCHEMA", "incompatible units")
     lo = max(a.time[0], b.time[0])
@@ -45,6 +47,9 @@ def compare_runs(a, b):
     )
 
     def interp(r):
+        if r.angle is not None:
+            indices = np.searchsorted(r.time, t, side="right") - 1
+            return r.position[indices].reshape(len(t), -1)
         return np.stack(
             [np.interp(t, r.time, x) for x in r.position.reshape(len(r.time), -1).T], axis=1
         )
@@ -55,6 +60,7 @@ def compare_runs(a, b):
         "end_s": float(hi),
         "samples": len(t),
         "position_rms": float(np.sqrt(np.mean(error**2))),
+        "alignment": "causal saved state" if a.angle is not None else "linear position interpolation",
         "position_max_abs": float(np.max(np.abs(error))),
         "units": "m" if pa.units == "SI" else "1",
     }
