@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "project_id": "projectile",
+  "title": "Projectile in vacuum",
+  "world": {
+    "gravity": [
+      0,
+      -9.80665
+    ],
+    "floor": 0
+  },
+  "bodies": [
+    {
+      "id": "m",
+      "kind": "point",
+      "mass": 1,
+      "position": [
+        0,
+        0
+      ],
+      "velocity": [
+        7.0710678118654755,
+        7.0710678118654755
+      ]
+    }
+  ],
+  "forces": [],
+  "solver": {
+    "method": "DOP853",
+    "dt": 0.01,
+    "steps": 300,
+    "sample_stride": 2
+  }
+}

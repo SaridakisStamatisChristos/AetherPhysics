@@ -1,9 +1,9 @@
 from .contracts import Project, SimulationError, ValidationReport, load_project, validate
-from .core import CancelToken, RunConfig, RunRecord
+from .core import CancelToken, RunControl, RunConfig, RunRecord
 from .sdk import analyze, simulate
 from .storage import load_run, state_digest
 from .analysis import compare_runs, observable, convergence
 from .experiments import sweep
 
-__all__ = ["Project","SimulationError","ValidationReport","CancelToken","RunConfig",
+__all__ = ["Project","SimulationError","ValidationReport","CancelToken","RunControl","RunConfig",
            "RunRecord","load_project","validate","simulate","analyze","load_run","state_digest","compare_runs","observable","convergence","sweep"]

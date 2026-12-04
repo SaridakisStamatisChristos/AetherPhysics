@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from types import MappingProxyType
-from threading import Event
+from threading import Condition, Event
 
 import numpy as np
 
@@ -53,6 +53,64 @@ class CancelToken:
     @property
     def cancelled(self):
         return self._event.is_set()
+
+
+
+class RunControl(CancelToken):
+    """Fixed-step cooperative pause and one-tick permits."""
+    def __init__(self):
+        super().__init__()
+        self._cv=Condition()
+        self._paused=False
+        self._permits=0
+        self._tick=0
+
+    @property
+    def tick(self):
+        with self._cv:
+            return self._tick
+
+    @property
+    def paused(self):
+        with self._cv:
+            return self._paused
+
+    def pause(self):
+        with self._cv:
+            self._paused=True
+            self._permits=0
+
+    def resume(self):
+        with self._cv:
+            self._paused=False
+            self._permits=0
+            self._cv.notify_all()
+
+    def single_step(self):
+        with self._cv:
+            if not self._paused:
+                raise RuntimeError("single step requires paused fixed run")
+            self._permits+=1
+            self._cv.notify_all()
+
+    def cancel(self):
+        super().cancel()
+        with self._cv:
+            self._cv.notify_all()
+
+    def before_tick(self):
+        with self._cv:
+            while self._paused and not self._permits and not self.cancelled:
+                self._cv.wait()
+            if self.cancelled:
+                return False
+            if self._paused:
+                self._permits-=1
+            return True
+
+    def after_tick(self,i):
+        with self._cv:
+            self._tick=i
 
 
 @dataclass(frozen=True)
@@ -107,7 +165,7 @@ def run_point(config, on_progress=None, cancel_token=None):
             prev = diagnostic(t,y)
             save(t,y,prev)
             for i in range(1,settings.steps+1):
-                if cancel_token and cancel_token.cancelled:
+                if cancel_token and (cancel_token.cancelled or (isinstance(cancel_token,RunControl) and not cancel_token.before_tick())):
                     status, reason = "CANCELLED","user cancellation"
                     break
                 new = fixed_step(settings.method,rhs,t,y,h)
@@ -118,10 +176,13 @@ def run_point(config, on_progress=None, cancel_token=None):
                 cumulative_work += h*(prev[2]+diag[2])/2
                 cumulative_loss += h*(prev[3]+diag[3])/2
                 y,t,prev = new,new_t,diag
-                if i % settings.sample_stride == 0 or i == settings.steps:
+                if isinstance(cancel_token,RunControl):
+                    cancel_token.after_tick(i)
+                sampled = i % settings.sample_stride == 0 or i == settings.steps
+                if sampled:
                     save(t,y,prev)
-                    if on_progress:
-                        on_progress(i,immutable(y))
+                if on_progress and (sampled or isinstance(cancel_token,RunControl)):
+                    on_progress(i,immutable(y))
             if times[-1] != t:
                 save(t,y,prev)
         except (FloatingPointError,SimulationError) as e:

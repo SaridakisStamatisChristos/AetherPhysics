@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "project_id": "billiards",
+  "title": "Oblique impact",
+  "backend": "rigid2d",
+  "world": {
+    "gravity": [
+      0,
+      0
+    ]
+  },
+  "bodies": [
+    {
+      "id": "a",
+      "kind": "dynamic",
+      "mass": 1,
+      "position": [
+        -2,
+        0.35
+      ],
+      "velocity": [
+        1.5,
+        0
+      ],
+      "angle": 0,
+      "angular_velocity": 0,
+      "geometry": {
+        "type": "circle",
+        "radius": 0.4
+      },
+      "material": {
+        "restitution": 1,
+        "friction": 0
+      }
+    },
+    {
+      "id": "b",
+      "kind": "dynamic",
+      "mass": 1,
+      "position": [
+        0,
+        0
+      ],
+      "velocity": [
+        0,
+        0
+      ],
+      "angle": 0,
+      "angular_velocity": 0,
+      "geometry": {
+        "type": "circle",
+        "radius": 0.4
+      },
+      "material": {
+        "restitution": 1,
+        "friction": 0
+      }
+    }
+  ],
+  "constraints": [],
+  "solver": {
+    "method": "rigid",
+    "dt": 0.001,
+    "steps": 2400,
+    "sample_stride": 10,
+    "iterations": 30
+  }
+}

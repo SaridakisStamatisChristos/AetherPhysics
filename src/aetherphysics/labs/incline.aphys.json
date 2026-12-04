@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "project_id": "incline",
+  "title": "Rolling disk on incline",
+  "backend": "rigid2d",
+  "world": {
+    "gravity": [
+      0,
+      -9.80665
+    ]
+  },
+  "bodies": [
+    {
+      "id": "floor",
+      "kind": "static",
+      "position": [
+        0,
+        0
+      ],
+      "velocity": [
+        0,
+        0
+      ],
+      "angle": -0.2,
+      "angular_velocity": 0,
+      "geometry": {
+        "type": "segment",
+        "a": [
+          -8,
+          0
+        ],
+        "b": [
+          8,
+          0
+        ],
+        "radius": 0.12
+      },
+      "material": {
+        "restitution": 0.6,
+        "friction": 1
+      }
+    },
+    {
+      "id": "disk",
+      "kind": "dynamic",
+      "mass": 1,
+      "position": [
+        0.10330805201343184,
+        0.5096346204774457
+      ],
+      "velocity": [
+        0,
+        0
+      ],
+      "angle": 0,
+      "angular_velocity": 0,
+      "geometry": {
+        "type": "circle",
+        "radius": 0.4
+      },
+      "material": {
+        "restitution": 0,
+        "friction": 1
+      }
+    }
+  ],
+  "constraints": [],
+  "solver": {
+    "method": "rigid",
+    "dt": 0.001,
+    "steps": 2400,
+    "sample_stride": 10,
+    "iterations": 30
+  }
+}

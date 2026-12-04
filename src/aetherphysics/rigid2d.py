@@ -4,7 +4,7 @@ from __future__ import annotations
 import math
 import numpy as np
 from .contracts import Circle, Polygon, Segment, Project, SimulationError, canonical
-from .core import RunRecord, immutable
+from .core import RunControl, RunRecord, immutable
 
 MAX_EVENTS = 200000
 
@@ -223,7 +223,7 @@ def run_rigid(config,on_progress=None,cancel_token=None):
     last_tick=0
     try:
         for step in range(1,s.steps+1):
-            if cancel_token and cancel_token.cancelled:
+            if cancel_token and (cancel_token.cancelled or (isinstance(cancel_token,RunControl) and not cancel_token.before_tick())):
                 status,reason="CANCELLED","user cancellation"
                 break
             guard(*st)
@@ -237,11 +237,14 @@ def run_rigid(config,on_progress=None,cancel_token=None):
             st=new;last_tick=step
             if event_overflow:
                 raise SimulationError("RESOURCE_LIMIT","contact event budget reached")
-            if step%s.sample_stride==0 or step==s.steps:
+            if isinstance(cancel_token,RunControl):
+                cancel_token.after_tick(step)
+            sampled=step%s.sample_stride==0 or step==s.steps
+            if sampled:
                 save(step*s.dt,st)
                 penetration=0.
-                if on_progress:
-                    on_progress(step,immutable(np.stack(st[:2])))
+            if on_progress and (sampled or isinstance(cancel_token,RunControl)):
+                on_progress(step,immutable(np.stack(st[:2])))
     except (SimulationError,FloatingPointError) as e:
         status,reason="FAILED",f"{getattr(e,'code','NUMERIC_FAILURE')}: {e}"
     if times[-1]!=last_tick*s.dt:
