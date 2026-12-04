@@ -104,6 +104,7 @@ def metadata(run, fmt):
         "format": fmt,
         "run_id": run.run_id,
         "status": run.status,
+        "reason": run.reason,
         "state_digest": state_digest(run),
         "project_id": project.project_id,
         "scene_revision": project.revision,
