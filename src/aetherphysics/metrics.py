@@ -1,4 +1,5 @@
 """Public metric metadata contract; numerical payload remains backward compatible."""
+
 from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field

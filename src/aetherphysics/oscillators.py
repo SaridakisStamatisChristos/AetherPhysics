@@ -56,49 +56,70 @@ def forced_oscillator(t, m, k, c, amplitude, omega, phase, x0, v0):
     """Independent augmented linear matrix-exponential reference for a sine drive."""
     from scipy.linalg import expm
 
-    if not np.isfinite([m,k,c,amplitude,omega,phase,x0,v0]).all() or m<=0 or k<0 or c<0 or omega<0:
+    if (
+        not np.isfinite([m, k, c, amplitude, omega, phase, x0, v0]).all()
+        or m <= 0
+        or k < 0
+        or c < 0
+        or omega < 0
+    ):
         raise ValueError("invalid driven oscillator")
-    t=np.asarray(t,dtype=float)
-    if t.ndim!=1 or not np.isfinite(t).all() or np.any(t<0):
+    t = np.asarray(t, dtype=float)
+    if t.ndim != 1 or not np.isfinite(t).all() or np.any(t < 0):
         raise ValueError("finite nonnegative 1D time required")
-    matrix=np.array([[0.,1.,0.,0.],[-k/m,-c/m,amplitude/m,0.],[0.,0.,0.,omega],[0.,0.,-omega,0.]])
-    initial=np.array([x0,v0,np.sin(phase),np.cos(phase)])
-    return np.asarray([(expm(matrix*ti)@initial)[:2] for ti in t])
+    matrix = np.array(
+        [
+            [0.0, 1.0, 0.0, 0.0],
+            [-k / m, -c / m, amplitude / m, 0.0],
+            [0.0, 0.0, 0.0, omega],
+            [0.0, 0.0, -omega, 0.0],
+        ]
+    )
+    initial = np.array([x0, v0, np.sin(phase), np.cos(phase)])
+    return np.asarray([(expm(matrix * ti) @ initial)[:2] for ti in t])
 
 
 def modal_analysis(run):
     """Exact linear two-mass chain only; report projections, not nonlinear modes."""
     from .contracts import AnchorSpring, PairSpring, Project, SimulationError
 
-    p=Project.model_validate_json(run.config.project_bytes)
-    if p.backend!="point" or len(p.bodies)!=2 or any(p.world.gravity):
-        raise SimulationError("UNSUPPORTED_MODEL","isolated 1D two-mass chain required")
+    p = Project.model_validate_json(run.config.project_bytes)
+    if p.backend != "point" or len(p.bodies) != 2 or any(p.world.gravity):
+        raise SimulationError("UNSUPPORTED_MODEL", "isolated 1D two-mass chain required")
     if any(b.position[1] or b.velocity[1] for b in p.bodies):
-        raise SimulationError("UNSUPPORTED_MODEL","chain must start in invariant x-axis subspace")
-    anchors={}
-    pair=None
+        raise SimulationError("UNSUPPORTED_MODEL", "chain must start in invariant x-axis subspace")
+    anchors = {}
+    pair = None
     for f in p.forces:
-        if not isinstance(f,(AnchorSpring,PairSpring)) or f.rest_length or f.damping:
-            raise SimulationError("UNSUPPORTED_MODEL","nonlinear or damped chain modes not supported")
-        if isinstance(f,AnchorSpring):
+        if not isinstance(f, (AnchorSpring, PairSpring)) or f.rest_length or f.damping:
+            raise SimulationError(
+                "UNSUPPORTED_MODEL", "nonlinear or damped chain modes not supported"
+            )
+        if isinstance(f, AnchorSpring):
             if f.anchor[1] or f.body in anchors:
-                raise SimulationError("UNSUPPORTED_MODEL","one fixed x-axis anchor per body required")
-            anchors[f.body]=f
+                raise SimulationError(
+                    "UNSUPPORTED_MODEL", "one fixed x-axis anchor per body required"
+                )
+            anchors[f.body] = f
         else:
             if pair is not None:
-                raise SimulationError("UNSUPPORTED_MODEL","one connecting spring required")
-            pair=f
-    a,b=run.config.body_ids
-    if pair is None or set(anchors)!={a,b} or {pair.body,pair.other}!={a,b}:
-        raise SimulationError("UNSUPPORTED_MODEL","exact two-mass chain topology required")
-    values,modes,M,K=chain_modes(run.config.mass,[anchors[a].k,pair.k,anchors[b].k])
-    load=np.array([anchors[a].k*anchors[a].anchor[0],anchors[b].k*anchors[b].anchor[0]])
-    equilibrium=np.linalg.pinv(K)@load
-    if not np.allclose(K@equilibrium,load,rtol=1e-10,atol=1e-12):
-        raise SimulationError("UNSUPPORTED_MODEL","no compatible equilibrium")
-    coordinates=(run.position[:,:,0]-equilibrium)@M@modes
-    return {"squared_frequencies":values.tolist(),"angular_frequencies":np.sqrt(values).tolist(),
-            "mass_normalized_modes":modes.tolist(),"equilibrium":equilibrium.tolist(),
-            "initial_modal_coordinates":coordinates[0].tolist(),
-            "modal_max_abs":np.max(np.abs(coordinates),axis=0).tolist(),
-            "scope":"linear undamped two-mass chain; modal coordinates from original saved samples"}
+                raise SimulationError("UNSUPPORTED_MODEL", "one connecting spring required")
+            pair = f
+    a, b = run.config.body_ids
+    if pair is None or set(anchors) != {a, b} or {pair.body, pair.other} != {a, b}:
+        raise SimulationError("UNSUPPORTED_MODEL", "exact two-mass chain topology required")
+    values, modes, M, K = chain_modes(run.config.mass, [anchors[a].k, pair.k, anchors[b].k])
+    load = np.array([anchors[a].k * anchors[a].anchor[0], anchors[b].k * anchors[b].anchor[0]])
+    equilibrium = np.linalg.pinv(K) @ load
+    if not np.allclose(K @ equilibrium, load, rtol=1e-10, atol=1e-12):
+        raise SimulationError("UNSUPPORTED_MODEL", "no compatible equilibrium")
+    coordinates = (run.position[:, :, 0] - equilibrium) @ M @ modes
+    return {
+        "squared_frequencies": values.tolist(),
+        "angular_frequencies": np.sqrt(values).tolist(),
+        "mass_normalized_modes": modes.tolist(),
+        "equilibrium": equilibrium.tolist(),
+        "initial_modal_coordinates": coordinates[0].tolist(),
+        "modal_max_abs": np.max(np.abs(coordinates), axis=0).tolist(),
+        "scope": "linear undamped two-mass chain; modal coordinates from original saved samples",
+    }

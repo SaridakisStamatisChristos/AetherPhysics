@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
 from collections.abc import Mapping
+from dataclasses import dataclass, field
 from threading import Condition, Event
 from types import MappingProxyType
 from uuid import uuid4
@@ -147,7 +147,9 @@ class RunRecord:
     solver_diagnostics: Mapping[str, float | int] = field(default_factory=dict)
 
     def __post_init__(self):
-        object.__setattr__(self, "solver_diagnostics", MappingProxyType(dict(self.solver_diagnostics)))
+        object.__setattr__(
+            self, "solver_diagnostics", MappingProxyType(dict(self.solver_diagnostics))
+        )
 
 
 def run_point(config, on_progress=None, cancel_token=None, sample_sink=None):

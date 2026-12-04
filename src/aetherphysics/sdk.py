@@ -136,7 +136,10 @@ def analyze(run, metrics=None):
             result[key] = {}
             for probe in project.probes:
                 try:
-                    result[key][probe.id] = {"support": "estimated", **summarize_observable(run, probe.body, probe.quantity)}
+                    result[key][probe.id] = {
+                        "support": "estimated",
+                        **summarize_observable(run, probe.body, probe.quantity),
+                    }
                 except SimulationError as e:
                     result[key][probe.id] = {"support": "unsupported", "reason": str(e)}
         elif key == "period":
@@ -150,9 +153,12 @@ def analyze(run, metrics=None):
             }
         else:
             result[key] = {"support": "unsupported"}
-    for key in result:
+    for key, record in result.items():
         if key == "probes":
-            result[key] = {name: metric_record(value, len(run.time), name) for name, value in result[key].items()}
+            result[key] = {
+                name: metric_record(value, len(run.time), name)
+                for name, value in record.items()
+            }
         else:
-            result[key] = metric_record(result[key], len(run.time))
+            result[key] = metric_record(record, len(run.time))
     return result

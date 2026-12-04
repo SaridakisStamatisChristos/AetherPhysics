@@ -989,7 +989,9 @@ class Studio(W.QMainWindow):
             mode_info = analyze(run, ["modes"])["modes"]
             if mode_info["support"] == "supported":
                 frequencies = ", ".join(f"{w:.4g}" for w in mode_info["angular_frequencies"])
-                self.metrics.setText(self.metrics.text() + f"\nModal angular frequencies: {frequencies}")
+                self.metrics.setText(
+                    self.metrics.text() + f"\nModal angular frequencies: {frequencies}"
+                )
         if self.project.project_id == "spring" and len(self.project.bodies) == 1:
             body = self.project.bodies[0]
             springs = [f for f in self.project.forces if f.type == "spring_anchor"]

@@ -1,4 +1,5 @@
 """Generate measured release artifacts; raises on failed automated predicates."""
+
 import json
 import os
 import subprocess
@@ -20,8 +21,17 @@ ROOT = Path("release-evidence")
 def probe(path):
     data = subprocess.run(
         [
-            "ffprobe", "-v", "error", "-count_frames", "-select_streams", "v:0",
-            "-show_streams", "-show_format", "-of", "json", str(path),
+            "ffprobe",
+            "-v",
+            "error",
+            "-count_frames",
+            "-select_streams",
+            "v:0",
+            "-show_streams",
+            "-show_format",
+            "-of",
+            "json",
+            str(path),
         ],
         capture_output=True,
         text=True,
@@ -33,7 +43,11 @@ def probe(path):
 
 def main():
     ROOT.mkdir(exist_ok=True)
-    metrics = {"commit": os.environ.get("AETHER_CANDIDATE_SHA") or os.environ.get("GITHUB_SHA"), "videos": [], "plates": []}
+    metrics = {
+        "commit": os.environ.get("AETHER_CANDIDATE_SHA") or os.environ.get("GITHUB_SHA"),
+        "videos": [],
+        "plates": [],
+    }
     run = simulate(example("spring"))
     before = state_digest(run)
     for width, height, end in [(1920, 1080, 10.0), (1080, 1920, 1.0)]:
@@ -50,15 +64,28 @@ def main():
         for frame in (0, frames - 1):
             image = ROOT / f"frame-{width}x{height}-{frame}.png"
             subprocess.run(
-                ["ffmpeg", "-v", "error", "-y", "-i", str(path), "-vf",
-                 f"select=eq(n\\,{frame})", "-frames:v", "1", str(image)],
+                [
+                    "ffmpeg",
+                    "-v",
+                    "error",
+                    "-y",
+                    "-i",
+                    str(path),
+                    "-vf",
+                    f"select=eq(n\\,{frame})",
+                    "-frames:v",
+                    "1",
+                    str(image),
+                ],
                 check=True,
                 timeout=120,
             )
             with Image.open(image) as decoded:
                 assert decoded.size == (width, height)
                 assert np.asarray(decoded).std() > 5
-        metrics["videos"].append({"metadata": meta, "ffprobe": data, "wall_s": time.perf_counter()-start})
+        metrics["videos"].append(
+            {"metadata": meta, "ffprobe": data, "wall_s": time.perf_counter() - start}
+        )
     for name in ("spring", "projectile", "collision", "binary", "incline", "coupled"):
         scene = simulate(example(name))
         path = ROOT / f"{name}-plate.png"
@@ -85,6 +112,7 @@ def main():
         raise AssertionError("missing encoder unexpectedly succeeded")
     # Offscreen screenshots are evidence for inspection, not desktop certification.
     from PySide6.QtWidgets import QApplication
+
     from aetherphysics.gui import Studio
 
     app = QApplication.instance() or QApplication([])
@@ -92,8 +120,18 @@ def main():
     window.resize(1280, 900)
     window.show()
     try:
-        for name in ("spring", "coupled", "projectile", "free-fall", "collision", "stack",
-                     "incline", "pendulum", "binary", "three-body"):
+        for name in (
+            "spring",
+            "coupled",
+            "projectile",
+            "free-fall",
+            "collision",
+            "stack",
+            "incline",
+            "pendulum",
+            "binary",
+            "three-body",
+        ):
             window.replace_project(example(name))
             app.processEvents()
             assert window.grab().save(str(ROOT / f"desktop-{name}.png"))
