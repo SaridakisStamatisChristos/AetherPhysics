@@ -59,7 +59,7 @@ def geometry_scales(g):
     )
 
 
-def run_rigid(config, on_progress=None, cancel_token=None):
+def run_rigid(config, on_progress=None, cancel_token=None, sample_sink=None):
     try:
         import pymunk as pm
     except ImportError as e:
@@ -295,6 +295,8 @@ def run_rigid(config, on_progress=None, cancel_token=None):
                 else d
             )
         errors.append(vals)
+        if sample_sink is not None:
+            sample_sink({"time": t, "position": q, "velocity": v, "energy": E[-1], "momentum": P[-1], "external_work": cumulative_work, "dissipation": 0.0, "angle": a, "omega": w, "penetration": penetration, "constraint_error": vals}, events)
 
     st = state()
     guard(*st)

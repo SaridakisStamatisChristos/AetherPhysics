@@ -2,24 +2,26 @@
 
 from .contracts import Project, SimulationError
 from .core import compile_project, run_point
-from .storage import seal
+from .journal import Journal
 
 
 def simulate(scene, output_dir=None, on_progress=None, cancel_token=None):
     cfg = compile_project(scene)
     project = Project.model_validate_json(cfg.project_bytes)
+    journal = Journal(cfg, output_dir) if output_dir is not None else None
+    sink = journal.sample if journal is not None else None
     if project.backend == "rigid2d":
         from .rigid2d import run_rigid
 
-        run = run_rigid(cfg, on_progress, cancel_token)
+        run = run_rigid(cfg, on_progress, cancel_token, sink)
     elif project.solver.method in ("RK45", "DOP853"):
         from .adaptive import run_adaptive
 
-        run = run_adaptive(cfg, on_progress, cancel_token)
+        run = run_adaptive(cfg, on_progress, cancel_token, sink)
     else:
-        run = run_point(cfg, on_progress, cancel_token)
-    if output_dir is not None:
-        seal(run, output_dir)
+        run = run_point(cfg, on_progress, cancel_token, sink)
+    if journal is not None:
+        run = journal.finish(run)
     return run
 
 

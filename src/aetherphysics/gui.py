@@ -38,7 +38,6 @@ from .scene_render import (
     replay_state,
     spring_polyline,
 )
-from .storage import seal
 
 pg.setConfigOptions(useOpenGL=False, antialias=True)
 
@@ -818,8 +817,8 @@ class Studio(W.QMainWindow):
         control = CancelToken() if scene.solver.method in ("RK45", "DOP853") else RunControl()
 
         def task(cb):
-            result = simulate(scene, on_progress=cb, cancel_token=control)
-            return result, seal(result, self.workspace)
+            result = simulate(scene, output_dir=self.workspace, on_progress=cb, cancel_token=control)
+            return result, self.workspace / result.run_id
 
         self.launch(task, self.accept_run, control)
         self.notify("Simulation running")

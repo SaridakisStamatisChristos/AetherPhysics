@@ -28,3 +28,5 @@ __all__ = [
     "sweep",
     "validate",
 ]
+
+from .journal import recover_journal as recover_journal

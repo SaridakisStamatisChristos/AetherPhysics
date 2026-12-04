@@ -10,7 +10,7 @@ from .core import RunRecord, immutable
 from .mechanics import evaluate
 
 
-def run_adaptive(config, on_progress=None, cancel_token=None):
+def run_adaptive(config, on_progress=None, cancel_token=None, sample_sink=None):
     project = Project.model_validate_json(config.project_bytes)
     s = project.solver
     n = len(config.body_ids)
@@ -36,6 +36,10 @@ def run_adaptive(config, on_progress=None, cancel_token=None):
             raise SimulationError("NUMERIC_FAILURE", "nonfinite adaptive state")
         if times and t == times[-1]:
             return
+        q, v = z[:-2].reshape(2, n, 2)
+        _, u, _, _ = diag(t, z)
+        if sample_sink is not None:
+            sample_sink({"time": t, "position": q, "velocity": v, "energy": float(0.5 * np.sum(m[:, None] * v**2) + u), "momentum": np.sum(m[:, None] * v, axis=0), "external_work": z[-2], "dissipation": z[-1]}, events)
         times.append(float(t))
         samples.append(z.copy())
 

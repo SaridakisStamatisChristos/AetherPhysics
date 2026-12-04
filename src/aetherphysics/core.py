@@ -145,7 +145,7 @@ class RunRecord:
     run_id: str = field(default_factory=lambda: uuid4().hex)
 
 
-def run_point(config, on_progress=None, cancel_token=None):
+def run_point(config, on_progress=None, cancel_token=None, sample_sink=None):
     project = Project.model_validate_json(config.project_bytes)
     m = config.mass
     settings = project.solver
@@ -180,6 +180,8 @@ def run_point(config, on_progress=None, cancel_token=None):
         momenta.append(momentum)
         work.append(cumulative_work)
         loss.append(cumulative_loss)
+        if sample_sink is not None:
+            sample_sink({"time": t, "position": y[0], "velocity": y[1], "energy": energy, "momentum": momentum, "external_work": cumulative_work, "dissipation": cumulative_loss})
 
     with np.errstate(over="raise", invalid="raise", divide="raise"):
         try:

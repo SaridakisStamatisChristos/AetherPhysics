@@ -13,7 +13,8 @@ from .experiments import sweep
 from .exports import FORMATS, bundle, export, import_bundle, output_file
 from .lab_catalogue import catalogue, example
 from .sdk import analyze, simulate
-from .storage import load_run, seal, state_digest
+from .storage import load_run, state_digest
+from .journal import recover_journal
 
 
 def doctor():
@@ -55,6 +56,7 @@ def main(argv=None):
         "analyze",
         "schema",
         "gui",
+        "recover",
         "compare",
         "sweep",
         "export",
@@ -63,11 +65,11 @@ def main(argv=None):
     ):
         p = sub.add_parser(cmd)
         p.add_argument("--json", action="store_true")
-        if cmd in ("validate", "run", "analyze", "export", "bundle", "import", "sweep"):
+        if cmd in ("validate", "run", "analyze", "export", "bundle", "import", "sweep", "recover"):
             p.add_argument("path")
         if cmd == "gui":
             p.add_argument("path", nargs="?")
-        if cmd in ("run", "export", "bundle", "sweep"):
+        if cmd in ("run", "export", "bundle", "sweep", "recover"):
             p.add_argument("--out", required=True)
         if cmd == "import":
             p.add_argument("--out")
@@ -124,8 +126,8 @@ def main(argv=None):
             load_project(a.path)
             result = {"valid": True, "issues": []}
         elif a.command == "run":
-            run = simulate(load_project(a.path))
-            path = seal(run, a.out)
+            run = simulate(load_project(a.path), output_dir=a.out)
+            path = str(__import__('pathlib').Path(a.out) / run.run_id)
             result = {
                 "status": run.status,
                 "path": str(path),
@@ -134,6 +136,9 @@ def main(argv=None):
             }
             print(json.dumps(result, allow_nan=False))
             return {"COMPLETED": 0, "FAILED": 4, "CANCELLED": 130}[run.status]
+        elif a.command == "recover":
+            run = recover_journal(a.path, a.out)
+            result = {"status": run.status, "run_id": run.run_id}
         elif a.command == "analyze":
             result = analyze(load_run(a.path), a.metric)
         elif a.command == "compare":
