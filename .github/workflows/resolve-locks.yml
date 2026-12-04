@@ -1,0 +1,22 @@
+name: Binary wheel resolution
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'requirements/resolve.py'
+permissions:
+  contents: read
+jobs:
+  resolve:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2022]
+        python: ['3.11', '3.12']
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065b
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python requirements/resolve.py --out resolved
