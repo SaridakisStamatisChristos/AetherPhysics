@@ -211,11 +211,11 @@ class Canvas(W.QWidget):
             pen(color, width)
             p.drawPolyline(G.QPolygonF([pt(x) for x in points]))
 
-        def arrow(a, d, color):
+        def arrow(a, d, color, label="", style=C.Qt.PenStyle.SolidLine):
             if np.linalg.norm(d) <= 1e-14:
                 return
             b = np.asarray(a) + d
-            line(a, b, color, 1.6)
+            line(a, b, color, 1.6, style)
             tip = np.asarray(cam.project(*b))
             start = np.asarray(cam.project(*a))
             direction = tip - start
@@ -224,8 +224,11 @@ class Canvas(W.QWidget):
                 return
             direction /= length
             normal = np.array([-direction[1], direction[0]])
+            pen(color, 1.6)
             for side in (-1, 1):
                 p.drawLine(C.QPointF(*tip), C.QPointF(*(tip - 9 * direction + side * 4 * normal)))
+            if label and length >= 16:
+                p.drawText(C.QPointF(*(tip + 8 * normal + 3 * direction)), label)
 
         lo = cam.inverse(0, self.height())
         hi = cam.inverse(self.width(), 0)
@@ -305,14 +308,14 @@ class Canvas(W.QWidget):
                 pen("#edb76b", 2)
                 p.setBrush(C.Qt.BrushStyle.NoBrush)
                 p.drawEllipse(center, 4, 4)
-                arrow(origin, normal * 24 / self.scale, "#edb76b")
+                arrow(origin, normal * 24 / self.scale, "#edb76b", "n")
                 jt = payload["tangent_impulse_on_a"]
                 if abs(jt) > 1e-12:
-                    arrow(origin, tangent * np.sign(jt) * 18 / self.scale, "#df8be9")
+                    arrow(origin, tangent * np.sign(jt) * 18 / self.scale, "#df8be9", "t")
         vmax = float(np.max(np.linalg.norm(self.v, axis=1)))
         vscale = 65 / (max(1.0, vmax) * self.scale)
         for q, v in zip(self.q, self.v):
-            arrow(q, v * vscale, palette["velocity"])
+            arrow(q, v * vscale, palette["velocity"], "v")
         force_label = ""
         if self.project.backend == "point" and self.config is not None:
             try:
@@ -322,7 +325,7 @@ class Canvas(W.QWidget):
                 fmax = float(np.max(np.linalg.norm(f, axis=1)))
                 fscale = 65 / (max(1.0, fmax) * self.scale)
                 for q, v in zip(self.q, f):
-                    arrow(q, v * fscale, palette["force"])
+                    arrow(q, v * fscale, palette["force"], "F", C.Qt.PenStyle.DashLine)
                 force_label = f"  |  Force: {fscale * self.scale:.1f} px/{'N' if self.project.units == 'SI' else 'normalized unit'}"
             except (ValueError, RuntimeError, ArithmeticError, SimulationError):
                 force_label = "  |  Force unavailable"
@@ -406,10 +409,12 @@ class Studio(W.QMainWindow):
         scroll.setWidget(self.inspect_host)
         self.dock("Inspector", scroll, C.Qt.DockWidgetArea.RightDockWidgetArea)
         self.plot = pg.PlotWidget()
+        self.plot.setAccessibleName("Scientific trace and time selection")
         self.plot.setBackground("#101b2c")
         self.plot.showGrid(x=True, y=True, alpha=0.25)
         self.plot.scene().sigMouseClicked.connect(self.plot_clicked)
         self.plot_kind = W.QComboBox()
+        self.plot_kind.setAccessibleName("Scientific observable")
         self.plot_kind.addItems(
             [
                 "Position x",
@@ -466,6 +471,7 @@ class Studio(W.QMainWindow):
         ]:
             self.action(text, fn, key, self.bar)
         self.speed = W.QComboBox()
+        self.speed.setAccessibleName("Replay speed multiplier")
         self.speed.addItems(["0.25", "0.5", "1", "2", "4"])
         self.speed.setCurrentText("1")
         self.bar.addWidget(W.QLabel("Replay ×"))
@@ -538,6 +544,9 @@ class Studio(W.QMainWindow):
             a.setShortcut(shortcut)
         a.triggered.connect(lambda checked=False: fn())
         bar.addAction(a)
+        widget = bar.widgetForAction(a)
+        if widget is not None:
+            widget.setAccessibleName(text)
         self.actions[text] = a
         return a
 

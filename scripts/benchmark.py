@@ -158,7 +158,7 @@ def main():
             k: os.getenv(k) for k in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS")
         },
         "power_mode": "not observed",
-        "reference_hardware": "CI host; not asserted equivalent to 4 physical cores/16 GB",
+        "reference_hardware": "Observed host; not asserted equivalent to 4 physical cores/16 GB",
     }
     workloads = [
         ("rk4_100x10000", lambda: check_run(point_workload()), 5.0),
@@ -202,6 +202,11 @@ def main():
             "descriptive_p95_s": float(np.quantile(samples, 0.95)),
             "repetitions": len(samples),
         }
+        if name == "desktop_frame_100":
+            summary["p95_budget_s"] = 0.05
+            summary["target_met_on_this_host"] = bool(
+                summary["target_met_on_this_host"] and summary["descriptive_p95_s"] <= 0.05
+            )
         summaries.append(summary)
         print("AETHER_BENCHMARK=" + json.dumps(summary), flush=True)
 
@@ -218,6 +223,13 @@ def main():
     scene["solver"].update(steps=99_999, sample_stride=1, saved_sample_limit=100_000)
     long_run = simulate(Project.model_validate(scene))
     assert long_run.status == "COMPLETED" and len(long_run.time) == 100_000
+    from aetherphysics import load_run, state_digest
+    from aetherphysics.storage import seal
+
+    with tempfile.TemporaryDirectory() as work:
+        restored = load_run(seal(long_run, work))
+        assert state_digest(restored) == state_digest(long_run)
+        long_run = restored
     studio = Studio()
     studio.resize(1280, 900)
     studio.show()
