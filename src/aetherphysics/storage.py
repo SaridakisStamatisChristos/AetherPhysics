@@ -14,7 +14,7 @@ from pathlib import Path
 
 import numpy as np
 
-from .contracts import Project, SimulationError, canonical, strict_loads
+from .contracts import Project, SimulationError, Solver, canonical, strict_loads
 from .core import RunRecord, compile_project, immutable
 
 FIELDS = ("time", "position", "velocity", "energy", "momentum", "external_work", "dissipation")
@@ -42,6 +42,18 @@ def state_digest(run):
     for event in run.events:
         h.update(event + b"\n")
     return h.hexdigest()
+
+
+def capture_provenance(rigid=False):
+    return canonical({
+        "source_revision":os.environ.get("AETHER_CANDIDATE_SHA") or os.environ.get("GITHUB_SHA"),
+        "environment":{
+            "python":platform.python_version(),"platform":platform.platform(),
+            "machine":platform.machine(),"processor":platform.processor(),
+            "threads":{k:os.environ.get(k) for k in ("OPENBLAS_NUM_THREADS","OMP_NUM_THREADS","MKL_NUM_THREADS")},
+            "numpy":version("numpy"),"scipy":version("scipy"),"pymunk":version("pymunk") if rigid else None,
+        }
+    })
 
 
 def validate_record(run):
@@ -89,6 +101,9 @@ def validate_record(run):
         if event["kind"] == "floor_crossing":
             if p.backend != "point" or p.world.floor is None or len(ids)!=1 or abs(et-t[-1])>tol:
                 raise ValueError("invalid floor event")
+            xy = event["payload"].get("position")
+            if not isinstance(xy,list) or len(xy)!=2 or not np.array_equal(xy,run.position[-1,run.config.index[ids[0]]]):
+                raise ValueError("floor event position mismatch")
             floor_seen = True
         elif event["kind"] == "contact_impulse":
             if p.backend != "rigid2d" or len(ids)!=2 or ids[0]==ids[1] or abs(et-tick*p.solver.dt)>tol:
@@ -104,6 +119,9 @@ def validate_record(run):
                     raise ValueError("invalid contact scalar")
             if type(payload.get("first_contact")) is not bool or not isinstance(payload.get("points"),list):
                 raise ValueError("invalid contact details")
+            for point in payload["points"]:
+                if not isinstance(point,dict) or set(point)!={"a","b"} or any(not isinstance(v,list) or len(v)!=2 or any(type(x) not in (int,float) or not math.isfinite(x) for x in v) for v in point.values()):
+                    raise ValueError("invalid contact point")
         else:
             raise ValueError("unknown event kind")
         previous=et
@@ -304,7 +322,7 @@ def load_run(path):
             provenance=canonical({"source_revision":m.get("source_revision"),"environment":m["environment"]}),
         )
         validate_record(run)
-        if (m["start_s"] != float(run.time[0]) or m["end_s"] != float(run.time[-1]) or m["configuration_hash"] != m["scene_hash"] or m["unit_system"] != project.units or m["solver"] != project.solver.model_dump(mode="json") or m["unsupported_fields"] != (["dissipation"] if run.angle is not None else [])):
+        if (m["start_s"] != float(run.time[0]) or m["end_s"] != float(run.time[-1]) or m["configuration_hash"] != m["scene_hash"] or m["unit_system"] != project.units or Solver.model_validate(m["solver"]) != project.solver or m["unsupported_fields"] != (["dissipation"] if run.angle is not None else [])):
             raise ValueError("manifest semantic metadata mismatch")
         if state_digest(run) != m["state_digest"]:
             raise ValueError("semantic state digest mismatch")

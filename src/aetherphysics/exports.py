@@ -295,7 +295,7 @@ def validate_exchange(exchange, run, manifest):
     expected = envelope(run, manifest)
     if exchange.get("required_capabilities") != ["planar_trajectory_v1"]:
         raise SimulationError("UNSUPPORTED_MODEL", "unsupported required exchange capability")
-    for field in ("kind", "time_basis", "frame", "quantities", "provenance"):
+    for field in ("kind", "time_basis", "frame", "quantities", "provenance", "source_revision"):
         if exchange.get(field) != expected[field]:
             raise SimulationError("INVALID_SCHEMA", f"exchange {field} mismatch")
 
@@ -339,5 +339,5 @@ def import_bundle(path, output_dir=None):
             if output_dir is not None:
                 seal(run, output_dir)
             return run
-    except (ValueError, OSError, zipfile.BadZipFile, TypeError, KeyError) as e:
+    except (ValueError, OSError, zipfile.BadZipFile, TypeError, KeyError, RecursionError, EOFError) as e:
         raise SimulationError("IO_ERROR", str(e)) from e

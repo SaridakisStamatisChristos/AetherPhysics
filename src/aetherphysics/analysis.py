@@ -54,16 +54,31 @@ def compare_runs(a, b):
             [np.interp(t, r.time, x) for x in r.position.reshape(len(r.time), -1).T], axis=1
         )
 
-    error = interp(a) - interp(b)
+    # Bound temporary alignment arrays independently of body count and saved history.
+    total = 0.0
+    maximum = 0.0
+    elements = 0
+    grid = t
+    block = max(1, min(256, 65536 // (2 * len(a.config.body_ids))))
+    for start in range(0,len(grid),block):
+        t = grid[start:start+block]
+        error = interp(a) - interp(b)
+        if not np.isfinite(error).all():
+            raise SimulationError("NUMERIC_FAILURE","nonfinite comparison")
+        total += float(np.sum(error**2))
+        maximum = max(maximum,float(np.max(np.abs(error))))
+        elements += error.size
+    if not np.isfinite(total):
+        raise SimulationError("NUMERIC_FAILURE","comparison overflow")
     return {
         "start_s": float(lo),
         "end_s": float(hi),
-        "samples": len(t),
-        "position_rms": float(np.sqrt(np.mean(error**2))),
+        "samples": len(grid),
+        "position_rms": float(np.sqrt(total/elements)),
         "alignment": "causal saved state"
         if a.angle is not None
         else "linear position interpolation",
-        "position_max_abs": float(np.max(np.abs(error))),
+        "position_max_abs": maximum,
         "units": "m" if pa.units == "SI" else "1",
     }
 
@@ -230,3 +245,48 @@ def convergence(scene, steps=None):
         else None,
         "warning": "self-convergence, not an independent accuracy oracle",
     }
+
+
+def sinusoid_fit(time, signal, omega):
+    """Time-weighted fit A*sin(omega*t+phase)+offset; reject undersampled/poor fits."""
+    t = np.asarray(time,dtype=float)
+    y = np.asarray(signal,dtype=float)
+    if t.ndim != 1 or y.shape != t.shape or len(t)<8 or not np.isfinite(t).all() or not np.isfinite(y).all() or not np.isfinite(omega) or omega<=0 or np.any(np.diff(t)<=0):
+        raise SimulationError("INVALID_SCHEMA","invalid sinusoid samples or frequency")
+    h=np.diff(t)
+    period_s=2*np.pi/omega
+    if t[-1]-t[0]<2*period_s or h.max()>period_s/10:
+        raise SimulationError("UNSUPPORTED_MODEL","insufficient cycles or sampling resolution")
+    weights=np.concatenate(([h[0]/2],(h[:-1]+h[1:])/2,[h[-1]/2]))
+    local=t-t[0]
+    design=np.column_stack((np.sin(omega*local),np.cos(omega*local),np.ones(len(t))))
+    w=np.sqrt(weights)
+    coeff,_,rank,_=np.linalg.lstsq(design*w[:,None],y*w,rcond=None)
+    amp=float(np.hypot(*coeff[:2]))
+    residual=float(np.sqrt(np.average((y-design@coeff)**2,weights=weights)))
+    if rank!=3 or not np.isfinite(amp) or not np.isfinite(residual) or amp<=np.finfo(float).eps*max(1.,float(np.max(np.abs(y)))) or residual>0.05*amp:
+        raise SimulationError("UNSUPPORTED_MODEL","signal is not resolved by a single sinusoid")
+    return {"amplitude":amp,"phase_rad":float(np.arctan2(coeff[1],coeff[0])),"phase_origin":float(t[0]),"offset":float(coeff[2]),"period":period_s,"fit_rms":residual,"support":"estimated"}
+
+
+def compare_phase(a,b,body_id,quantity,omega):
+    """Compare fitted phases relative to the same overlap start; no contact interpolation."""
+    pa=Project.model_validate_json(a.config.project_bytes)
+    pb=Project.model_validate_json(b.config.project_bytes)
+    if pa.units!=pb.units or pa.backend!=pb.backend:
+        raise SimulationError("INVALID_SCHEMA","incompatible units or backend")
+    if pa.backend!="point":
+        raise SimulationError("UNSUPPORTED_MODEL","sinusoid phase comparison requires smooth point trajectories")
+    lo=max(a.time[0],b.time[0])
+    hi=min(a.time[-1],b.time[-1])
+    if hi<=lo:
+        raise SimulationError("INVALID_SCHEMA","no overlapping time interval")
+    fits=[]
+    for r in (a,b):
+        values,_=observable(r,body_id,quantity)
+        mask=(r.time>=lo)&(r.time<=hi)
+        fit=sinusoid_fit(r.time[mask],values[mask],omega)
+        fit["phase_rad"] = float(np.angle(np.exp(1j*(fit["phase_rad"]+omega*(lo-fit["phase_origin"])))))
+        fit["phase_origin"]=float(lo)
+        fits.append(fit)
+    return {"phase_difference_rad":float(np.angle(np.exp(1j*(fits[1]["phase_rad"]-fits[0]["phase_rad"])))),"first":fits[0],"second":fits[1],"start":float(lo),"end":float(hi)}

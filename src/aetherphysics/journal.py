@@ -16,7 +16,7 @@ import numpy as np
 
 from .contracts import Project, SimulationError, canonical, strict_loads
 from .core import RunRecord, compile_project, immutable
-from .storage import FIELDS, MAX_BYTES, RIGID_FIELDS, file_hash, seal, validate_record
+from .storage import FIELDS, MAX_BYTES, RIGID_FIELDS, file_hash, seal, validate_record, capture_provenance
 
 
 def atomic_bytes(path, data):
@@ -44,6 +44,7 @@ class Journal:
         self.path.mkdir()
         project = Project.model_validate_json(config.project_bytes)
         self.fields = FIELDS + RIGID_FIELDS if project.backend == "rigid2d" else FIELDS
+        self.provenance = capture_provenance(project.backend == "rigid2d")
         planned = (
             config.max_samples * 8 * (12 * len(config.body_ids) + len(project.constraints) + 10)
         )
@@ -74,6 +75,7 @@ class Journal:
                     "chunks": self.chunks,
                     "event_bytes": self.event_bytes,
                     "event_hash": self.event_hash.hexdigest(),
+                    "provenance":strict_loads(self.provenance),
                 }
             ),
         )
@@ -241,6 +243,7 @@ def recover_journal(path, output_dir):
             reason="interrupted process; recovered checkpoint",
             events=events,
             run_id=meta["run_id"],
+            provenance=canonical(meta.get("provenance",{"source_revision":None,"environment":{"origin":"unrecorded legacy journal"}})),
         )
         validate_record(run)
         seal(run, output_dir)
