@@ -2,18 +2,30 @@
   {
     "claim": "v1.0 readiness",
     "status": "UNVERIFIED",
-    "decision": "NO-GO: 30 original hard gates remain partially evidenced"
+    "decision": "NO-GO: original predicates still partly evidenced"
   },
   {
     "claim": "Windows/Ubuntu release portability",
     "status": "PARTIAL",
-    "evidence": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47310172920",
-    "limitations": "Ubuntu 24.04 3.11/3.12 passed; all supported lanes and final exact-head results required"
+    "evidence": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47315215250",
+    "limitations": "All six lanes passed on 4726e93; later Windows hostname audit false positive fixed in 613c07d; exact final head not certified."
   },
   {
     "claim": "Runnable scientific development candidate",
     "status": "VERIFIED",
-    "evidence": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47309971694",
-    "scope": "90 tests passed in 12.62s on Ubuntu 24.04 Python 3.12; not complete handoff compliance"
+    "evidence": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47315785492",
+    "scope": "133 tests passed on a21939c; not complete handoff compliance"
+  },
+  {
+    "claim": "Independent mutation checks",
+    "status": "VERIFIED",
+    "evidence": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47314706060",
+    "scope": "Three mutations rejected at 98ee2af"
+  },
+  {
+    "claim": "Reference-host performance",
+    "status": "PARTIAL",
+    "evidence": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47314706060",
+    "limitations": "Hosted runner, not specified physical host; rigid median 5.101 s vs 5 s; later workloads pending."
   }
 ]
