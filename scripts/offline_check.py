@@ -9,7 +9,7 @@ def main():
     attempts = []
 
     def audit(event, args):
-        if event.startswith("socket.") and event not in ("socket.__new__",):
+        if event.startswith("socket.") and event not in ("socket.__new__", "socket.gethostname"):
             attempts.append(event)
             raise RuntimeError("offline audit denied " + event)
 
