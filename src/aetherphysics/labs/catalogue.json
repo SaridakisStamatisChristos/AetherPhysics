@@ -1,0 +1,128 @@
+[
+  {
+    "id": "free-fall",
+    "equation": "y'' = -g",
+    "experiment": "Inspect final y and velocity after 1 s",
+    "prediction": "y(1)=20-g/2; v(1)=-g",
+    "provenance": "original simulated idealization"
+  },
+  {
+    "id": "spring",
+    "equation": "x'' = -kx/m",
+    "experiment": "Change spring k; estimate oscillation period",
+    "prediction": "T=2π√(m/k)",
+    "provenance": "original simulated idealization"
+  },
+  {
+    "id": "projectile",
+    "equation": "q'' = (0,-g)",
+    "experiment": "Compare range and flight time",
+    "prediction": "R=v²/g for 45° equal heights",
+    "provenance": "original simulated idealization"
+  },
+  {
+    "id": "projectile-drag",
+    "equation": "m v' = mg-cv",
+    "experiment": "Compare with vacuum range",
+    "prediction": "Drag reduces range in this fixture",
+    "provenance": "original simulated idealization"
+  },
+  {
+    "id": "damped",
+    "equation": "mx''+cx'+kx=0",
+    "experiment": "Observe amplitude envelope and work residual",
+    "prediction": "Energy nonincreasing within numerical tolerance",
+    "provenance": "original simulated idealization"
+  },
+  {
+    "id": "driven",
+    "equation": "mx''+cx'+kx=A sin(ωt)",
+    "experiment": "Compare amplitude vs driving frequency",
+    "prediction": "External work and dissipation balance mechanical energy change",
+    "provenance": "original simulated idealization"
+  },
+  {
+    "id": "coupled",
+    "equation": "M x''+Kx=0",
+    "experiment": "Inspect antisymmetric mode",
+    "prediction": "Squared frequencies 4 and 12",
+    "provenance": "original simulated idealization"
+  },
+  {
+    "id": "collision",
+    "equation": "Conserve momentum; restitution e=1",
+    "experiment": "Compare before/after velocity",
+    "prediction": "Equal masses exchange normal velocities",
+    "provenance": "original simulated idealization"
+  },
+  {
+    "id": "billiards",
+    "equation": "Isolated oblique frictionless contact",
+    "experiment": "Inspect normal impulse and momentum",
+    "prediction": "Total momentum conserved; kinetic energy approximately conserved",
+    "provenance": "original simulated idealization"
+  },
+  {
+    "id": "stack",
+    "equation": "Iterative unilateral contacts",
+    "experiment": "Inspect penetration and settling",
+    "prediction": "Five-box fixture target ≤2% width penetration and ≤0.05 m/s final speed",
+    "provenance": "original simulated idealization"
+  },
+  {
+    "id": "pendulum",
+    "equation": "I_p θ''≈−mgd θ",
+    "experiment": "Inspect period and pivot residual",
+    "prediction": "Small-angle T=2π√(I_p/(mgd))",
+    "provenance": "original simulated idealization"
+  },
+  {
+    "id": "incline",
+    "equation": "a=(2/3)g sin α for nonslip solid disk",
+    "experiment": "Compare linear acceleration and rotation",
+    "prediction": "Nonslip acceleration target within 5%",
+    "provenance": "original simulated idealization"
+  },
+  {
+    "id": "binary",
+    "equation": "μ=G(m1+m2)",
+    "experiment": "Inspect separation and COM",
+    "prediction": "r=1, T=2π in normalized units",
+    "provenance": "original simulated idealization"
+  },
+  {
+    "id": "ellipse",
+    "equation": "Kepler unsoftened binary",
+    "experiment": "Inspect eccentricity and period",
+    "prediction": "a=1, e=.4, T=2π",
+    "provenance": "original simulated idealization"
+  },
+  {
+    "id": "three-body",
+    "equation": "Pairwise Newtonian gravity",
+    "experiment": "Inspect finite-horizon convergence and COM",
+    "prediction": "Momentum and COM invariance for closed model",
+    "provenance": "original simulated idealization"
+  },
+  {
+    "id": "two-link",
+    "equation": "Two coupled pivot constraints",
+    "experiment": "Inspect hinge residual and finite-horizon motion",
+    "prediction": "Joint anchors remain coincident within iterative solver tolerance",
+    "provenance": "original simulated idealization"
+  },
+  {
+    "id": "cradle",
+    "equation": "Multiple unilateral contact impulses",
+    "experiment": "Track individual ball impulses",
+    "prediction": "Qualitative transfer of momentum; simultaneous impact is approximate",
+    "provenance": "original simulated idealization"
+  },
+  {
+    "id": "sliding",
+    "equation": "a = −μg for sliding block",
+    "experiment": "Measure velocity slope before rest",
+    "prediction": "a = −1.96133 m/s² for effective μ=.2",
+    "provenance": "original simulated idealization"
+  }
+]

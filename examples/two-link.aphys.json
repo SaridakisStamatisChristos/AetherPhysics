@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "project_id": "two-link",
+  "title": "Two-link physical pendulum",
+  "backend": "rigid2d",
+  "world": {
+    "gravity": [
+      0,
+      -9.80665
+    ]
+  },
+  "bodies": [
+    {
+      "id": "a",
+      "kind": "dynamic",
+      "mass": 1,
+      "position": [
+        0.2,
+        -0.8
+      ],
+      "velocity": [
+        0,
+        0
+      ],
+      "angle": 0,
+      "angular_velocity": 0,
+      "geometry": {
+        "type": "circle",
+        "radius": 0.2
+      },
+      "material": {
+        "restitution": 1,
+        "friction": 0
+      }
+    },
+    {
+      "id": "b",
+      "kind": "dynamic",
+      "mass": 1,
+      "position": [
+        0.45,
+        -1.7
+      ],
+      "velocity": [
+        0,
+        0
+      ],
+      "angle": 0,
+      "angular_velocity": 0,
+      "geometry": {
+        "type": "circle",
+        "radius": 0.2
+      },
+      "material": {
+        "restitution": 1,
+        "friction": 0
+      }
+    }
+  ],
+  "constraints": [
+    {
+      "id": "top",
+      "type": "pivot",
+      "body": "a",
+      "anchor": [
+        -0.2,
+        0.8
+      ],
+      "other_anchor": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "hinge",
+      "type": "pivot",
+      "body": "b",
+      "anchor": [
+        -0.25,
+        0.4
+      ],
+      "other_anchor": [
+        0,
+        -0.5
+      ],
+      "other": "a"
+    }
+  ],
+  "solver": {
+    "method": "rigid",
+    "dt": 0.001,
+    "steps": 5000,
+    "sample_stride": 10,
+    "iterations": 40
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "project_id": "sliding",
+  "title": "Sliding block — Coulomb friction",
+  "backend": "rigid2d",
+  "world": {
+    "gravity": [
+      0,
+      -9.80665
+    ]
+  },
+  "bodies": [
+    {
+      "id": "floor",
+      "kind": "static",
+      "position": [
+        0,
+        0
+      ],
+      "velocity": [
+        0,
+        0
+      ],
+      "angle": 0,
+      "angular_velocity": 0,
+      "geometry": {
+        "type": "segment",
+        "a": [
+          -20,
+          0
+        ],
+        "b": [
+          20,
+          0
+        ],
+        "radius": 0.12
+      },
+      "material": {
+        "restitution": 0,
+        "friction": 1
+      }
+    },
+    {
+      "id": "block",
+      "kind": "dynamic",
+      "mass": 1,
+      "position": [
+        0,
+        0.37
+      ],
+      "velocity": [
+        5,
+        0
+      ],
+      "angle": 0,
+      "angular_velocity": 0,
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            -0.5,
+            -0.25
+          ],
+          [
+            0.5,
+            -0.25
+          ],
+          [
+            0.5,
+            0.25
+          ],
+          [
+            -0.5,
+            0.25
+          ]
+        ]
+      },
+      "material": {
+        "restitution": 0,
+        "friction": 0.2
+      }
+    }
+  ],
+  "constraints": [],
+  "solver": {
+    "method": "rigid",
+    "dt": 0.001,
+    "steps": 1500,
+    "sample_stride": 10,
+    "iterations": 40
+  }
+}

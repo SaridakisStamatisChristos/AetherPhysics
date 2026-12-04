@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "project_id": "coupled",
+  "title": "Two coupled oscillators",
+  "world": {
+    "gravity": [
+      0,
+      0
+    ]
+  },
+  "bodies": [
+    {
+      "id": "a",
+      "kind": "point",
+      "mass": 1,
+      "position": [
+        1,
+        0
+      ],
+      "velocity": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "b",
+      "kind": "point",
+      "mass": 1,
+      "position": [
+        -1,
+        0
+      ],
+      "velocity": [
+        0,
+        0
+      ]
+    }
+  ],
+  "forces": [
+    {
+      "id": "left",
+      "type": "spring_anchor",
+      "body": "a",
+      "anchor": [
+        0,
+        0
+      ],
+      "k": 4,
+      "rest_length": 0
+    },
+    {
+      "id": "right",
+      "type": "spring_anchor",
+      "body": "b",
+      "anchor": [
+        0,
+        0
+      ],
+      "k": 4,
+      "rest_length": 0
+    },
+    {
+      "id": "link",
+      "type": "spring_pair",
+      "body": "a",
+      "other": "b",
+      "k": 4,
+      "rest_length": 0
+    }
+  ],
+  "solver": {
+    "method": "verlet",
+    "dt": 0.005,
+    "steps": 6000,
+    "sample_stride": 4
+  }
+}

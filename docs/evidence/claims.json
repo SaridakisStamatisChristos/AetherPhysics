@@ -1,0 +1,42 @@
+[
+  {
+    "claim": "v1.0 readiness",
+    "status": "UNVERIFIED",
+    "decision": "NO-GO: residual predicates and final exact-head CI"
+  },
+  {
+    "claim": "Windows/Ubuntu release portability",
+    "status": "VERIFIED",
+    "evidence": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47326600399",
+    "scope": "Six successful lanes on 0788bff4; subsequent explicit sample override and native plugin checks pending."
+  },
+  {
+    "claim": "Runnable scientific development candidate",
+    "status": "VERIFIED",
+    "evidence": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47327161956",
+    "scope": "176 passed on 0d00a8f2; subsequent non-color/accessibility and native plugin checks pending."
+  },
+  {
+    "claim": "Independent mutation checks",
+    "status": "VERIFIED",
+    "evidence": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47319178865",
+    "scope": "Three rejected on ea91d2b; later exact-head assurance pending"
+  },
+  {
+    "claim": "Reference-host performance",
+    "status": "PARTIAL",
+    "evidence": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47319178865",
+    "limitations": "Hosted runner not specified physical host. Rigid 5.212 s vs 5 s; baseline 759c651 passed 4.416 s. Preserve both measurements."
+  },
+  {
+    "claim": "Commercial/enterprise/comparative SOTA",
+    "status": "UNVERIFIED",
+    "limitations": "Application license not assigned; comparative external benchmark absent; enterprise services outside desktop scope."
+  },
+  {
+    "claim": "Persisted partial run data and installed documented command matrix",
+    "status": "VERIFIED",
+    "evidence": "https://github.com/SaridakisStamatisChristos/AetherPhysics/actions/runs/47327161956",
+    "scope": "176-test scoped execution; previous six-lane release matrix for partial exports; no native human review or sibling compatibility claim."
+  }
+]

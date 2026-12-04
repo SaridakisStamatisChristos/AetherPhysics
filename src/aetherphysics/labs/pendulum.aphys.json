@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "project_id": "pendulum",
+  "title": "Rigid pivot pendulum",
+  "backend": "rigid2d",
+  "world": {
+    "gravity": [
+      0,
+      -9.80665
+    ]
+  },
+  "bodies": [
+    {
+      "id": "bob",
+      "kind": "dynamic",
+      "mass": 1,
+      "position": [
+        0.04997916927067833,
+        -0.9987502603949663
+      ],
+      "velocity": [
+        0,
+        0
+      ],
+      "angle": 0,
+      "angular_velocity": 0,
+      "geometry": {
+        "type": "circle",
+        "radius": 0.2
+      },
+      "material": {
+        "restitution": 0,
+        "friction": 0
+      }
+    }
+  ],
+  "constraints": [
+    {
+      "id": "pivot",
+      "type": "pivot",
+      "body": "bob",
+      "anchor": [
+        -0.04997916927067833,
+        0.9987502603949663
+      ],
+      "other_anchor": [
+        0,
+        0
+      ]
+    }
+  ],
+  "solver": {
+    "method": "rigid",
+    "dt": 0.001,
+    "steps": 12500,
+    "sample_stride": 10,
+    "iterations": 30
+  }
+}

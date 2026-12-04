@@ -1,0 +1,122 @@
+name: AetherPhysics release candidate
+on:
+  workflow_dispatch:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  acceptance:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-22.04, ubuntu-24.04, windows-2022]
+        python: ['3.11', '3.12']
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    env:
+      AETHER_CANDIDATE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+      QT_QPA_PLATFORM: offscreen
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      PYTHONHASHSEED: '0'
+      MPLBACKEND: Agg
+      PIP_DISABLE_PIP_VERSION_CHECK: '1'
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Native Linux runtime
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libegl1 libgl1 libxkbcommon0 libdbus-1-3 libxcb-cursor0 libxkbcommon-x11-0 libxcb-xkb1 libxcb-icccm4 libxcb-keysyms1 libxcb-randr0 libxcb-xinerama0 libxcb-xfixes0 libxcb-sync1 libxcb-shm0 libxcb-render0 libx11-xcb1 libfontconfig1 libxrender1 libxext6 ffmpeg xvfb xauth
+      - name: Windows encoder prerequisite
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          choco install ffmpeg --yes --no-progress
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          "$env:ChocolateyInstall\bin" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+      - name: Check encoder availability
+        run: |
+          ffmpeg -version
+          ffprobe -version
+      - name: Linux base installation
+        if: runner.os == 'Linux'
+        run: |
+          bash install.sh --base
+          cd "$RUNNER_TEMP"
+          "$GITHUB_WORKSPACE/.venv/bin/python" -c 'import sys, aetherphysics; assert "PySide6" not in sys.modules'
+          "$GITHUB_WORKSPACE/.venv/bin/python" -m aetherphysics doctor --json
+          cd "$GITHUB_WORKSPACE"
+          rm -rf .venv
+      - name: Windows base installation
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          .\install.ps1 -Base
+          Push-Location $env:RUNNER_TEMP
+          & "$env:GITHUB_WORKSPACE\.venv\Scripts\python.exe" -c 'import sys, aetherphysics; assert "PySide6" not in sys.modules'
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Pop-Location
+          Remove-Item -Recurse -Force .venv
+      - name: Prepare verified wheelhouse
+        shell: bash
+        run: |
+          tag="$(python -c 'import platform,sys; print(platform.system().lower()+"-"+str(sys.version_info.major)+"."+str(sys.version_info.minor))')"
+          python -m pip download --only-binary=:all: --require-hashes -r "requirements/$tag-full.txt" -d wheelhouse
+      - name: Linux offline installation
+        if: runner.os == 'Linux'
+        run: bash install.sh --offline wheelhouse
+      - name: Windows offline installation
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: .\install.ps1 -Offline wheelhouse
+      - name: Verify installed wheel, scientific and GUI tests
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" = "Windows" ]; then py=.venv/Scripts/python.exe; else py=.venv/bin/python; fi
+          "$py" -m build --wheel --no-isolation
+          "$py" -m pip install --no-index --no-deps --force-reinstall dist/*.whl
+          "$py" -m pytest -q --junitxml=acceptance.xml
+          "$py" -m aetherphysics doctor --json
+          "$py" scripts/release_evidence.py
+          "$py" scripts/license_evidence.py release-evidence/licenses
+          "$py" scripts/offline_check.py
+      - name: Installed entrypoint outside checkout
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" = "Windows" ]; then app="$GITHUB_WORKSPACE/.venv/Scripts/aetherphysics.exe"; else app="$GITHUB_WORKSPACE/.venv/bin/aetherphysics"; fi
+          cd "$RUNNER_TEMP"
+          "$app" examples list
+          "$app" doctor --json
+      - name: Linux native XCB startup under Xvfb (not physical desktop)
+        if: runner.os == 'Linux'
+        run: |
+          plugin="$(.venv/bin/python -c 'from PySide6.QtCore import QLibraryInfo; print(QLibraryInfo.path(QLibraryInfo.LibraryPath.PluginsPath))')/platforms/libqxcb.so"
+          ldd "$plugin" | tee xcb-dependencies.txt
+          if grep -q 'not found' xcb-dependencies.txt; then exit 1; fi
+          xvfb-run -a env QT_DEBUG_PLUGINS=1 QT_QPA_PLATFORM=xcb .venv/bin/aetherphysics gui examples/spring.aphys.json --smoke
+      - name: Windows native Qt startup (hosted runner, not physical desktop)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $env:QT_QPA_PLATFORM = 'windows'
+          & .\.venv\Scripts\aetherphysics.exe gui examples/spring.aphys.json --smoke
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Linux isolated-network execution
+        if: runner.os == 'Linux'
+        run: sudo unshare -n -- sudo -u "$USER" "$PWD/.venv/bin/python" -m aetherphysics run examples/spring.aphys.json --out offline-runs --json
+      - name: Preserve verification artifacts
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: acceptance-${{ matrix.os }}-py${{ matrix.python }}
+          path: |
+            acceptance.xml
+            release-evidence/
+            dist/*.whl
+          if-no-files-found: warn
