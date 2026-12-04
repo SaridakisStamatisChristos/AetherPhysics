@@ -33,7 +33,7 @@ def probe(path):
 
 def main():
     ROOT.mkdir(exist_ok=True)
-    metrics = {"commit": os.environ.get("GITHUB_SHA"), "videos": [], "plates": []}
+    metrics = {"commit": os.environ.get("AETHER_CANDIDATE_SHA") or os.environ.get("GITHUB_SHA"), "videos": [], "plates": []}
     run = simulate(example("spring"))
     before = state_digest(run)
     for width, height, end in [(1920, 1080, 10.0), (1080, 1920, 1.0)]:

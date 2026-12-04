@@ -213,9 +213,7 @@ def convergence(scene, steps=None):
         if result.status != "COMPLETED":
             raise SimulationError("NUMERIC_FAILURE", "refinement run failed")
         runs.append(result)
-    errors = [
-        float(np.linalg.norm(a.position[-1] - b.position[-1])) for a, b in pairwise(runs)
-    ]
+    errors = [float(np.linalg.norm(a.position[-1] - b.position[-1])) for a, b in pairwise(runs)]
     floor = 100 * np.finfo(float).eps * max(1.0, float(np.linalg.norm(runs[-1].position[-1])))
     return {
         "position_differences": errors,

@@ -80,7 +80,7 @@ def seal(run, output_dir):
             "end_s": float(run.time[-1]),
             "reason": run.reason,
             "files": files,
-            "source_revision": os.environ.get("GITHUB_SHA"),
+            "source_revision": os.environ.get("AETHER_CANDIDATE_SHA") or os.environ.get("GITHUB_SHA"),
             "configuration_hash": hashlib.sha256(run.config.project_bytes).hexdigest(),
             "solver": Project.model_validate_json(run.config.project_bytes).solver.model_dump(
                 mode="json"
