@@ -31,3 +31,5 @@ If hardware differs, retain the observed results without claiming equivalence.
 Hosted CI, Xvfb and Qt offscreen are valuable automated evidence, but are not
 a physical-reference-host or logged-in desktop observation. Native desktop
 claims stay explicitly unverified until actual evidence is supplied.
+
+For a machine-readable run, execute `python scripts/native_acceptance.py --out native-evidence` from the installed environment, with the candidate SHA in AETHER_CANDIDATE_SHA. It refuses offscreen/minimal Qt. The script records raw cancellation timings and screenshots, runs the benchmark suite, and does not infer physical reference equivalence or human approval. `aetherphysics gui spring.json --smoke` is a finite installed-entrypoint startup check; it is not a human interaction test.

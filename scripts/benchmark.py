@@ -195,7 +195,10 @@ def main():
             "max_s": max(samples),
             "stdev_s": statistics.stdev(samples),
             "target_s": target,
-            "target_met_on_this_host": med <= target,
+            "target_statistic": "descriptive_p95" if name == "linked_plot_100k" else "median",
+            "target_met_on_this_host": (
+                float(np.quantile(samples, 0.95)) if name == "linked_plot_100k" else med
+            ) <= target,
             "descriptive_p95_s": float(np.quantile(samples, 0.95)),
             "repetitions": len(samples),
         }
@@ -225,7 +228,7 @@ def main():
         app.processEvents()
         graph.grab()
         assert yy.max() == 10.0
-        return {"samples": len(x), "visible": len(yy), "backend": "Qt offscreen raster"}
+        return {"samples": len(x), "visible": len(yy), "backend": f"Qt {app.platformName()} raster"}
 
     measure("linked_plot_100k", linked_plot, 0.25, 3, 10)
     graph.close()
@@ -249,7 +252,7 @@ def main():
         return {
             "bodies": len(cfg.body_ids),
             "size": [1920, 1080],
-            "backend": "Qt offscreen raster synthetic playback",
+            "backend": f"Qt {app.platformName()} raster synthetic playback",
         }
 
     measure("desktop_frame_100", replay_frame, 1 / 30, 3, 10)
@@ -261,7 +264,7 @@ def main():
         app.processEvents()
         studio.grab()
         studio.close()
-        return {"backend": "Qt offscreen raster", "startup": "warm in-process, not cold executable"}
+        return {"backend": f"Qt {app.platformName()} raster", "startup": "warm in-process, not cold executable"}
 
     measure("studio_warm_start", warm_start, 5.0, 3, 10)
     if args.video:

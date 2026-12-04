@@ -90,6 +90,7 @@ def main(argv=None):
             p.add_argument("path")
         if cmd == "gui":
             p.add_argument("path", nargs="?")
+            p.add_argument("--smoke", action="store_true", help="Open and close a finite Qt startup check")
         if cmd in ("run", "export", "bundle", "sweep", "sweep-grid", "recover"):
             p.add_argument("--out", required=True)
         if cmd == "import":
@@ -136,7 +137,7 @@ def main(argv=None):
                 from .gui import main as gui_main
             except ImportError as e:
                 raise SimulationError("DEPENDENCY_UNAVAILABLE", "install aetherphysics[gui]") from e
-            return gui_main(a.path)
+            return gui_main(a.path, smoke=a.smoke)
         if a.command == "doctor":
             result = doctor()
         elif a.command == "schema":

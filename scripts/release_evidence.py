@@ -161,7 +161,7 @@ def main():
     finally:
         window.close()
         app.processEvents()
-    metrics["desktop"] = "Qt offscreen; actual desktop platform review still required"
+    metrics["desktop"] = f"Qt {app.platformName()}; human desktop review still required"
     (ROOT / "measurements.json").write_text(json.dumps(metrics, indent=2), encoding="utf-8")
     print("Release artifacts generated and machine checks passed")
 

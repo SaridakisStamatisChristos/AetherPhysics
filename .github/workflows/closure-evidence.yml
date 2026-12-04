@@ -30,6 +30,7 @@ jobs:
       - run: .venv/bin/python scripts/benchmark.py --out benchmark-evidence --video
       - run: .venv/bin/python scripts/release_evidence.py
       - run: .venv/bin/python scripts/visual_review.py
+      - run: .venv/bin/python scripts/fullsize_review.py
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         if: always()
         with:

@@ -1363,11 +1363,18 @@ class Studio(W.QMainWindow):
             event.accept()
 
 
-def main(path=None):
+def main(path=None, *, smoke=False):
     app = W.QApplication.instance() or W.QApplication([])
     app.setApplicationName("AetherPhysics")
     app.setStyle("Fusion")
     w = Studio(load_project(path) if path else None)
     w.show()
     w.canvas.fit()
+    if smoke:
+        def finish_smoke():
+            ok = w.isVisible() and w.canvas.width() > 0 and w.canvas.height() > 0
+            w.close()
+            app.exit(0 if ok else 4)
+
+        C.QTimer.singleShot(200, finish_smoke)
     return app.exec()

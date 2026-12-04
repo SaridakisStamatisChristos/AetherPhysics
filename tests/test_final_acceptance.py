@@ -173,6 +173,7 @@ def test_installed_commands_outside_checkout(tmp_path):
     j.sample({k: getattr(run, k)[0] for k in fields})
     assert cmd("recover", j.path, "--out", tmp_path / "recovered")["status"] == "FAILED"
     assert "usage:" in cmd("gui", "--help", parse=False)
+    cmd("gui", scene_path, "--smoke", parse=False)
 
 
 def test_linked_deletion_cancel_confirm_undo(tmp_path, monkeypatch):
