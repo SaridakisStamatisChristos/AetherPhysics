@@ -127,6 +127,52 @@ def main():
         print("AETHER_BENCHMARK="+json.dumps(summary),flush=True)
     for name,fn,target in workloads:
         measure(name,fn,target,3,10)
+    from PySide6.QtWidgets import QApplication
+    from aetherphysics.gui import Studio, Canvas
+    from aetherphysics.core import compile_project
+    import pyqtgraph as pg
+    app=QApplication.instance() or QApplication([])
+    graph=pg.PlotWidget()
+    graph.resize(1000,400)
+    graph.show()
+    trace=graph.plot()
+    x=np.arange(100000,dtype=float)*.001
+    y=np.sin(x)
+    y[23456]=10.
+    def linked_plot():
+        xx,yy=minmax_envelope(x,y)
+        trace.setData(xx,yy)
+        app.processEvents()
+        graph.grab()
+        assert yy.max()==10.
+        return {"samples":len(x),"visible":len(yy),"backend":"Qt offscreen raster"}
+    measure("linked_plot_100k",linked_plot,.25,3,10)
+    graph.close()
+    scene=rigid_workload()
+    cfg=compile_project(scene)
+    canvas=Canvas()
+    canvas.resize(1920,1080)
+    canvas.show()
+    canvas.update_state(scene,cfg.initial[0],cfg.initial[1],np.zeros(len(cfg.body_ids)),fit=True)
+    frame=0
+    def replay_frame():
+        nonlocal frame
+        frame+=1
+        q=cfg.initial[0]+frame*.001*cfg.initial[1]
+        canvas.update_state(scene,q,cfg.initial[1],np.zeros(len(cfg.body_ids)),t=frame/30)
+        app.processEvents()
+        canvas.grab()
+        return {"bodies":len(cfg.body_ids),"size":[1920,1080],"backend":"Qt offscreen raster synthetic playback"}
+    measure("desktop_frame_100",replay_frame,1/30,3,10)
+    canvas.close()
+    def warm_start():
+        studio=Studio()
+        studio.show()
+        app.processEvents()
+        studio.grab()
+        studio.close()
+        return {"backend":"Qt offscreen raster","startup":"warm in-process, not cold executable"}
+    measure("studio_warm_start",warm_start,5.,3,10)
     if args.video:
         run=simulate(example("spring"))
         with tempfile.TemporaryDirectory() as work:

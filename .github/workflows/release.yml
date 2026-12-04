@@ -80,9 +80,19 @@ jobs:
         run: |
           if [ "$RUNNER_OS" = "Windows" ]; then py=.venv/Scripts/python.exe; else py=.venv/bin/python; fi
           "$py" -m build --wheel --no-isolation
+          "$py" -m pip install --no-index --no-deps --force-reinstall dist/*.whl
           "$py" -m pytest -q --junitxml=acceptance.xml
           "$py" -m aetherphysics doctor --json
           "$py" scripts/release_evidence.py
+          "$py" scripts/license_evidence.py release-evidence/licenses
+          "$py" scripts/offline_check.py
+      - name: Installed entrypoint outside checkout
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" = "Windows" ]; then app="$GITHUB_WORKSPACE/.venv/Scripts/aetherphysics.exe"; else app="$GITHUB_WORKSPACE/.venv/bin/aetherphysics"; fi
+          cd "$RUNNER_TEMP"
+          "$app" examples list
+          "$app" doctor --json
       - name: Linux isolated-network execution
         if: runner.os == 'Linux'
         run: sudo unshare -n -- sudo -u "$USER" "$PWD/.venv/bin/python" -m aetherphysics run examples/spring.aphys.json --out offline-runs --json

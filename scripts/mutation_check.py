@@ -29,7 +29,7 @@ def main():
             path.write_text(data.replace(old,new),encoding="utf-8")
             env={**os.environ,"PYTHONPATH":str(root/"src")}
             command=[sys.executable,"-m","pytest","-q",str(root/"tests"/test),"-k",selector]
-            proc=subprocess.run(command,cwd=root,env=env,capture_output=True,text=True,timeout=120)
+            proc=subprocess.run(command,cwd=root,env=env,capture_output=True,text=True,timeout=120,check=False)
             print(proc.stdout,flush=True)
             if proc.returncode!=1 or "failed" not in proc.stdout or "ERROR collecting" in proc.stdout:
                 raise RuntimeError(f"mutation {name} not rejected by scientific assertion: {proc.returncode}\n{proc.stderr}")
