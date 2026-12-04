@@ -328,7 +328,10 @@ class Canvas(W.QWidget):
                 force_label = "  |  Force unavailable"
         pen(palette["text"])
         p.drawText(
-            12, self.height() - 12, f"Velocity: {vscale * self.scale:.1f} px/{'(m/s)' if self.project.units == 'SI' else 'normalized unit'}" + force_label
+            12,
+            self.height() - 12,
+            f"Velocity: {vscale * self.scale:.1f} px/{'(m/s)' if self.project.units == 'SI' else 'normalized unit'}"
+            + force_label,
         )
 
 

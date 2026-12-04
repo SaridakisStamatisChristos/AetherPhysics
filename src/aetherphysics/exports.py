@@ -325,9 +325,12 @@ def import_bundle(path, output_dir=None):
                     if i.is_dir() or stat.S_ISLNK(i.external_attr >> 16):
                         raise ValueError("unsafe bundle member")
                     cap = (
-                        MAX_BYTES if i.filename == "trajectory.npz"
-                        else 128 * 1024**2 if i.filename == "events.jsonl"
-                        else 64 * 1024**2 if i.filename == "project.json"
+                        MAX_BYTES
+                        if i.filename == "trajectory.npz"
+                        else 128 * 1024**2
+                        if i.filename == "events.jsonl"
+                        else 64 * 1024**2
+                        if i.filename == "project.json"
                         else 4 * 1024**2
                     )
                     if i.file_size > cap:

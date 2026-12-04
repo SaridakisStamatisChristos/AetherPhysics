@@ -119,9 +119,11 @@ def primitives(project, q, angles=None):
         )
         result.append({"kind": "joint", "a": a, "b": b, "id": j.id})
         if j.type == "pivot":
-            result.append({"kind":"joint","a":pos[j.body],"b":a,"id":j.id + "-lever"})
+            result.append({"kind": "joint", "a": pos[j.body], "b": a, "id": j.id + "-lever"})
             if j.other:
-                result.append({"kind":"joint","a":pos[j.other],"b":b,"id":j.id + "-other-lever"})
+                result.append(
+                    {"kind": "joint", "a": pos[j.other], "b": b, "id": j.id + "-other-lever"}
+                )
     if project.world.floor is not None:
         result.append({"kind": "floor", "y": project.world.floor, "id": "floor"})
     return result
