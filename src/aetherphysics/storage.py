@@ -18,7 +18,12 @@ from .contracts import Project, SimulationError, canonical, strict_loads
 from .core import RunRecord, compile_project, immutable
 
 FIELDS = ("time","position","velocity","energy","momentum","external_work","dissipation")
+RIGID_FIELDS = ("angle","omega","penetration","constraint_error")
 MAX_BYTES = 2*1024**3
+
+
+def run_fields(run):
+    return FIELDS+RIGID_FIELDS if run.angle is not None else FIELDS
 
 
 def file_hash(path):
@@ -31,7 +36,7 @@ def file_hash(path):
 
 def state_digest(run):
     h = hashlib.sha256(run.config.project_bytes)
-    for key in FIELDS:
+    for key in run_fields(run):
         h.update(getattr(run,key).tobytes())
     h.update(canonical({"status":run.status,"reason":run.reason}))
     for event in run.events:
@@ -42,14 +47,15 @@ def state_digest(run):
 def seal(run, output_dir):
     root = Path(output_dir)
     root.mkdir(parents=True,exist_ok=True)
-    planned = sum(getattr(run,x).nbytes for x in FIELDS)
+    fields = run_fields(run)
+    planned = sum(getattr(run,x).nbytes for x in fields)
     if shutil.disk_usage(root).free < planned+16*1024**2:
         raise SimulationError("RESOURCE_LIMIT","insufficient disk reserve")
     uid = uuid.uuid4().hex
     stage = Path(tempfile.mkdtemp(prefix=".staging-",dir=root))
     try:
         (stage/"project.json").write_bytes(run.config.project_bytes)
-        np.savez(stage/"trajectory.npz",**{k:getattr(run,k) for k in FIELDS})
+        np.savez(stage/"trajectory.npz",**{k:getattr(run,k) for k in fields})
         (stage/"events.jsonl").write_bytes(b"".join(x+b"\n" for x in run.events))
         (stage/"diagnostics.json").write_bytes(canonical({"reason":run.reason}))
         (stage/"metrics.json").write_bytes(canonical({"energy_initial":float(run.energy[0]),
@@ -62,8 +68,10 @@ def seal(run, output_dir):
                     "start_s":float(run.time[0]),"end_s":float(run.time[-1]),
                     "reason":run.reason,"files":files,
                     "environment":{"python":platform.python_version(),"platform":platform.platform(),
-                                   "numpy":version("numpy"),"scipy":version("scipy")},
-                    "arrays":{k:{"shape":list(getattr(run,k).shape),"dtype":"<f8"} for k in FIELDS}}
+                                   "numpy":version("numpy"),"scipy":version("scipy"),
+                                   "pymunk":version("pymunk") if run.angle is not None else None},
+                    "unsupported_fields":["dissipation"] if run.angle is not None else [],
+                    "arrays":{k:{"shape":list(getattr(run,k).shape),"dtype":"<f8"} for k in fields}}
         (stage/"manifest.json").write_bytes(canonical(manifest))
         dest = root/uid
         os.rename(stage,dest)
@@ -96,15 +104,16 @@ def load_run(path):
                 raise ValueError(f"artifact verification failed: {name}")
         project = Project.model_validate(strict_loads(safe("project.json").read_bytes()))
         cfg = compile_project(project)
+        fields = FIELDS+RIGID_FIELDS if project.backend=="rigid2d" else FIELDS
         if list(cfg.body_ids) != m["body_ids"] or hashlib.sha256(cfg.project_bytes).hexdigest()!=m["scene_hash"]:
             raise ValueError("project/run identity mismatch")
         with zipfile.ZipFile(safe("trajectory.npz")) as z:
             names = [x.filename for x in z.infolist()]
-            if sorted(names)!=sorted(k+".npy" for k in FIELDS):
+            if sorted(names)!=sorted(k+".npy" for k in fields):
                 raise ValueError("unexpected NPZ members")
             if sum(x.file_size for x in z.infolist()) > MAX_BYTES:
                 raise ValueError("NPZ expansion limit exceeded")
-            for key in FIELDS:
+            for key in fields:
                 with z.open(key+".npy") as f:
                     ver = np.lib.format.read_magic(f)
                     if ver != (1,0):
@@ -116,12 +125,14 @@ def load_run(path):
                     if math.prod(shape)*8 > MAX_BYTES or math.prod(shape)*8 != z.getinfo(key+".npy").file_size-f.tell():
                         raise ValueError("invalid declared array size")
         with np.load(safe("trajectory.npz"),allow_pickle=False) as data:
-            arrays = {k:immutable(data[k]) for k in FIELDS}
+            arrays = {k:immutable(data[k]) for k in fields}
         n,t = len(cfg.body_ids),len(arrays["time"])
         if not 1<=t<=cfg.max_samples or arrays["time"].shape!=(t,):
             raise ValueError("invalid sample count")
-        for key in FIELDS:
-            shape = (t,n,2) if key in ("position","velocity") else (t,2) if key=="momentum" else (t,)
+        for key in fields:
+            shape = ((t,n,2) if key in ("position","velocity") else (t,2) if key=="momentum"
+                     else (t,n) if key in ("angle","omega") else (t,len(project.constraints))
+                     if key=="constraint_error" else (t,))
             if arrays[key].shape!=shape or not np.isfinite(arrays[key]).all():
                 raise ValueError("invalid trajectory")
         if arrays["time"][0]!=0 or np.any(np.diff(arrays["time"])<=0):

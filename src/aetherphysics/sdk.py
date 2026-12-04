@@ -7,7 +7,10 @@ from .storage import seal, load_run, state_digest
 def simulate(scene, output_dir=None, on_progress=None, cancel_token=None):
     cfg = compile_project(scene)
     project = Project.model_validate_json(cfg.project_bytes)
-    if project.solver.method in ("RK45", "DOP853"):
+    if project.backend == "rigid2d":
+        from .rigid2d import run_rigid
+        run = run_rigid(cfg,on_progress,cancel_token)
+    elif project.solver.method in ("RK45", "DOP853"):
         from .adaptive import run_adaptive
         run = run_adaptive(cfg,on_progress,cancel_token)
     else:
@@ -31,6 +34,12 @@ def analyze(run, metrics=None):
         elif key == "momentum":
             result[key] = {"units":"kg m/s" if project.units=="SI" else "1","support":"supported",
                            "initial":run.momentum[0].tolist(),"final":run.momentum[-1].tolist()}
+        elif key == "work" and project.backend == "rigid2d":
+            result[key] = {"support":"unsupported","reason":"contact dissipation / joint work not calibrated"}
+        elif key == "contact" and project.backend == "rigid2d":
+            result[key] = {"support":"estimated","step_contact_count":len(run.events),"maximum_sample_interval_penetration":float(run.penetration.max()),"units":"m","warning":"discrete iterative contact, not exact impact"}
+        elif key == "constraints" and project.backend == "rigid2d":
+            result[key] = {"support":"estimated","maximum_residual":float(run.constraint_error.max()) if run.constraint_error.size else 0.,"units":"m"}
         elif key == "work":
             result[key] = {"units":unit,"support":"estimated",
                            "quadrature":"adaptive augmented ODE" if project.solver.method in ("RK45","DOP853") else "trapezoid at fixed solver ticks",
