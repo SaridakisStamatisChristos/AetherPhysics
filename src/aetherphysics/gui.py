@@ -28,6 +28,9 @@ from .contracts import SimulationError, canonical
 from .core import compile_project
 from .lab_catalogue import catalogue, example
 from .mechanics import evaluate
+from .journal import atomic_bytes
+from .analysis import observable
+from .contact_analysis import impulse_history
 from .scene_render import (
     COLORS,
     PALETTES,
@@ -40,6 +43,43 @@ from .scene_render import (
 )
 
 pg.setConfigOptions(useOpenGL=False, antialias=True)
+
+
+def grid_ticks(lo, hi, step):
+    first = math.ceil(lo / step)
+    last = math.floor(hi / step)
+    if last - first > 200:
+        return []
+    return [i*step for i in range(first, last+1)]
+
+
+def lab_icon(project):
+    """Original CPU preview of the actual initial geometry, not a stock thumbnail."""
+    pix = G.QPixmap(96, 64)
+    pix.fill(G.QColor("#101b2c"))
+    paint = G.QPainter(pix)
+    paint.setRenderHint(G.QPainter.RenderHint.Antialiasing)
+    cfg = compile_project(project)
+    q = cfg.initial[0]
+    angles = None if project.backend == "point" else [b.angle for b in sorted(project.bodies,key=lambda x:x.id)]
+    center, span = bounds(project, q, angles, None)
+    camera = Camera(float(center[0]), float(center[1]), min(84/max(span[0],.1),52/max(span[1],.1)),96,64)
+    def pt(v):
+        return C.QPointF(*camera.project(*v))
+    for item in primitives(project,q,angles):
+        color = G.QColor(item.get("color","#91a8bd"))
+        paint.setPen(G.QPen(color,1.5))
+        paint.setBrush(color)
+        kind = item["kind"]
+        if kind in ("point","circle"):
+            radius = max(3,item.get("radius",.02)*camera.scale)
+            paint.drawEllipse(pt(item["center"]),radius,radius)
+        elif kind == "polygon":
+            paint.drawPolygon(G.QPolygonF([pt(x) for x in item["vertices"]]))
+        elif kind in ("spring","joint","segment"):
+            paint.drawLine(pt(item["a"]),pt(item["b"]))
+    paint.end()
+    return G.QIcon(pix)
 
 
 class Canvas(W.QWidget):
@@ -61,12 +101,13 @@ class Canvas(W.QWidget):
         self.scale = 100.0
         self.drag = None
         self.config = None
+        self.contacts = []
         self.setMouseTracking(True)
 
     def camera(self):
         return Camera(self.cx, self.cy, self.scale, self.width(), self.height())
 
-    def update_state(self, p, q, v, a=None, t=0.0, trails=None, fit=False):
+    def update_state(self, p, q, v, a=None, t=0.0, trails=None, fit=False, contacts=()):
         if self.project is not p:
             try:
                 self.config = compile_project(p)
@@ -78,6 +119,7 @@ class Canvas(W.QWidget):
         self.a = a
         self.t = t
         self.trails = trails
+        self.contacts = contacts
         if fit:
             self.fit()
         self.update()
@@ -181,15 +223,15 @@ class Canvas(W.QWidget):
         if step * self.scale < 35:
             step *= 2.5
         if self.project.display.show_grid:
-            for x in np.linspace(lo[0], hi[0], max(2, min(100, round((hi[0] - lo[0]) / step)))):
+            for x in grid_ticks(lo[0], hi[0], step):
                 line((x, lo[1]), (x, hi[1]), palette["grid"])
-            for y in np.linspace(lo[1], hi[1], max(2, min(100, round((hi[1] - lo[1]) / step)))):
+            for y in grid_ticks(lo[1], hi[1], step):
                 line((lo[0], y), (hi[0], y), palette["grid"])
         line((lo[0], 0), (hi[0], 0), palette["axis"])
         line((0, lo[1]), (0, hi[1]), palette["axis"])
         pen(palette["text"])
         unit = "m" if self.project.units == "SI" else "normalized"
-        p.drawText(12, 18, f"t = {self.t:.3f}  |  {self.scale:.1f} px/{unit}  |  y up")
+        p.drawText(12, 18, f"t = {self.t:.3f}  |  grid {step:g} {unit}  |  y up")
         if self.trails is not None and self.project.display.show_trails:
             for i in range(len(self.q)):
                 trail = self.trails[:, i]
@@ -234,6 +276,27 @@ class Canvas(W.QWidget):
                 pen(palette["text"])
                 center = pt(item["center"])
                 p.drawText(C.QPointF(center.x() + 10, center.y() - 9), item["id"])
+        if self.config is not None and np.sum(self.config.mass) > 0:
+            com = np.sum(self.q * self.config.mass[:, None], axis=0) / np.sum(self.config.mass)
+            center = pt(com)
+            pen(palette["text"], 1.5)
+            p.drawLine(C.QPointF(center.x()-7, center.y()), C.QPointF(center.x()+7, center.y()))
+            p.drawLine(C.QPointF(center.x(), center.y()-7), C.QPointF(center.x(), center.y()+7))
+            p.drawText(C.QPointF(center.x()+9, center.y()+15), "COM")
+        for contact in self.contacts:
+            payload = contact["payload"]
+            normal = np.asarray(payload["normal_a_to_b"])
+            tangent = np.array([-normal[1], normal[0]])
+            for pair in payload["points"]:
+                origin = (np.asarray(pair["a"]) + np.asarray(pair["b"])) / 2
+                center = pt(origin)
+                pen("#edb76b", 2)
+                p.setBrush(C.Qt.BrushStyle.NoBrush)
+                p.drawEllipse(center, 4, 4)
+                arrow(origin, normal * 24/self.scale, "#edb76b")
+                jt = payload["tangent_impulse_on_a"]
+                if abs(jt) > 1e-12:
+                    arrow(origin, tangent * np.sign(jt) * 18/self.scale, "#df8be9")
         vmax = float(np.max(np.linalg.norm(self.v, axis=1)))
         vscale = 65 / (max(1.0, vmax) * self.scale)
         for q, v in zip(self.q, self.v):
@@ -303,6 +366,7 @@ class Studio(W.QMainWindow):
         self.redo_stack = []
         self.run = None
         self.history = []
+        self.contact_index = {}
         self.thread = None
         self.worker = None
         self.control = None
@@ -335,6 +399,16 @@ class Studio(W.QMainWindow):
             [
                 "Position x",
                 "Velocity x",
+                "Position y",
+                "Velocity y",
+                "Force x",
+                "Force y",
+                "Acceleration x",
+                "Acceleration y",
+                "Angle",
+                "Angular velocity",
+                "Normal impulse",
+                "Tangential impulse",
                 "Energy",
                 "Phase",
                 "Momentum x",
@@ -385,7 +459,7 @@ class Studio(W.QMainWindow):
         self.action("Compare", self.compare, "", self.replay_bar)
         self.action("Sweep", self.start_sweep, "", self.replay_bar)
         self.action("Load run", self.open_run, "", self.replay_bar)
-        self.action("Export", self.export_run, "", self.replay_bar)
+        self.action("Export", self.export_run, "Ctrl+E", self.replay_bar)
         self.history_box = W.QComboBox()
         self.history_box.setAccessibleName("Run history")
         self.history_box.currentIndexChanged.connect(self.choose_history)
@@ -405,7 +479,7 @@ class Studio(W.QMainWindow):
         self.gallery.setAccessibleName("Laboratory templates")
         self.catalog = catalogue()
         for item in self.catalog:
-            self.gallery.addItem(item["id"], item["id"])
+            self.gallery.addItem(lab_icon(example(item["id"])), item["id"], item["id"])
         self.gallery.setCurrentText(self.project.project_id)
         self.gallery.currentIndexChanged.connect(self.load_template)
         self.lab_text = W.QLabel()
@@ -416,6 +490,9 @@ class Studio(W.QMainWindow):
         ll.addWidget(self.gallery)
         ll.addWidget(self.lab_text)
         ll.addWidget(self.metrics)
+        help_text = W.QLabel("Choose a lab → edit the inspector → F5 Run → inspect the timeline → Ctrl+E Export. Drag empty canvas to pan; wheel to zoom.")
+        help_text.setWordWrap(True)
+        ll.addWidget(help_text)
         self.dock("Guided laboratory", lab, C.Qt.DockWidgetArea.RightDockWidgetArea)
         self.statusBar().showMessage("Local CPU simulation · ready")
         self.refresh()
@@ -787,7 +864,7 @@ class Studio(W.QMainWindow):
         )
         if path:
             try:
-                Path(path).write_bytes(canonical(self.project))
+                atomic_bytes(Path(path), canonical(self.project))
                 self.notify("Project saved")
             except OSError as e:
                 self.notify(e)
@@ -868,6 +945,13 @@ class Studio(W.QMainWindow):
 
     def display_run(self, run):
         self.run = run
+        self.contact_index = {}
+        for raw in run.events:
+            event = json.loads(raw)
+            if event["kind"] == "contact_impulse":
+                index = int(np.searchsorted(run.time, event["time_s"], side="left"))
+                if index < len(run.time):
+                    self.contact_index.setdefault(index, []).append(event)
         self.project = Project.model_validate_json(run.config.project_bytes)
         self.refresh()
         self.slider.blockSignals(True)
@@ -885,6 +969,12 @@ class Studio(W.QMainWindow):
             self.metrics.text()
             + f"\nEnergy: {run.energy[0]:.6g} → {run.energy[-1]:.6g}\nWork residual: {m['work'].get('residual', 'unavailable')}"
         )
+        if self.project.project_id == "spring" and len(self.project.bodies) == 1:
+            body = self.project.bodies[0]
+            springs = [f for f in self.project.forces if f.type == "spring_anchor"]
+            if len(springs) == 1 and springs[0].k > 0 and springs[0].rest_length == 0 and springs[0].damping == 0 and len(self.project.forces) == 1:
+                expected = 2*math.pi*math.sqrt(body.mass/springs[0].k)
+                self.metrics.setText(self.metrics.text()+f"\nPredicted period: {expected:.6g}")
         self.draw_plot()
         self.seek(0, fit=True)
         self.controls()
@@ -928,6 +1018,19 @@ class Studio(W.QMainWindow):
         elif name == "Velocity x":
             y = r.velocity[:, i, 0]
             yl = "vx (m/s)"
+        elif name in ("Position y", "Velocity y", "Force x", "Force y", "Acceleration x", "Acceleration y", "Angle", "Angular velocity"):
+            quantity = {"Angle": "angle", "Angular velocity": "omega"}.get(name, name.lower().replace(" ", "."))
+            try:
+                y, units = observable(r, r.config.body_ids[i], quantity)
+                yl = f"{name} ({units})"
+            except SimulationError as exc:
+                self.notify(exc)
+        elif name in ("Normal impulse", "Tangential impulse") and r.angle is not None:
+            rows = impulse_history(r, r.config.body_ids[i])
+            x = np.asarray([row["time"] for row in rows])
+            key = "normal" if name == "Normal impulse" else "tangent"
+            y = np.asarray([row[key] for row in rows])
+            yl = f"{name} (N s, per contact step)"
         elif name == "Energy":
             y = r.energy
             yl = "Energy (J)"
@@ -955,7 +1058,10 @@ class Studio(W.QMainWindow):
             self.notify("Quantity unavailable for this run")
             return
         xx, yy = minmax_envelope(x, y)
-        self.plot.plot(xx, yy, pen=pg.mkPen("#58dce5", width=2))
+        if name.endswith("impulse"):
+            self.plot.plot(xx, yy, pen=None, symbol="o", symbolSize=4, symbolBrush="#58dce5")
+        else:
+            self.plot.plot(xx, yy, pen=pg.mkPen("#58dce5", width=2))
         if name != "Phase":
             index = min(self.slider.value(), len(r.time) - 1)
             self.cursor = pg.InfiniteLine(
@@ -997,6 +1103,7 @@ class Studio(W.QMainWindow):
             t=t,
             trails=r.position if fit else r.position[: i + 1],
             fit=fit,
+            contacts=self.contact_index.get(i, [])[:100],
         )
         self.timeline.setText(
             f"Replay · {t:.4f} s / {r.time[-1]:.4f} s · {r.status}"
@@ -1039,7 +1146,7 @@ class Studio(W.QMainWindow):
         self.slider.blockSignals(True)
         self.slider.setValue(i)
         self.slider.blockSignals(False)
-        self.canvas.update_state(self.project, q, v, a, t=t, trails=r.position[: i + 1])
+        self.canvas.update_state(self.project, q, v, a, t=t, trails=r.position[: i + 1], contacts=self.contact_index.get(i, [])[:100])
         self.timeline.setText(
             f"Replay · {t:.4f} s / {r.time[-1]:.4f} s"
             + (" · causal sample" if a is not None else "")
@@ -1065,6 +1172,12 @@ class Studio(W.QMainWindow):
         run = self.run
         token = CancelToken()
         options = {"cancel_token": token} if fmt == "mp4" else {}
+        if fmt in ("svg", "png"):
+            view, ok = W.QInputDialog.getItem(self, "Scientific view", "Export view", ["scene", "energy", "phase", "position", "velocity", "momentum", "contact", "constraints", "plate"], 0, False)
+            if not ok:
+                return
+            options["view"] = view
+            options["time_s"] = float(run.time[self.slider.value()])
         self.launch(lambda cb: export(run, fmt, path, **options), self.export_finished, token)
 
     @C.Slot(object)
@@ -1075,7 +1188,21 @@ class Studio(W.QMainWindow):
         try:
             a, b = self.history[-2][0], self.history[-1][0]
             m = compare_runs(a, b)
-            W.QMessageBox.information(self, "Run comparison", json.dumps(m, indent=2))
+            dialog = W.QDialog(self)
+            dialog.setWindowTitle("Scientific run comparison")
+            layout = W.QVBoxLayout(dialog)
+            graph = pg.PlotWidget()
+            graph.addLegend()
+            graph.setLabel("bottom", "Time")
+            graph.setLabel("left", "Position x", units=m["units"])
+            graph.plot(a.time, a.position[:,0,0], pen=pg.mkPen("#58dce5",width=2), name="Run A")
+            graph.plot(b.time, b.position[:,0,0], pen=pg.mkPen("#ffba63",width=2), name="Run B")
+            layout.addWidget(graph)
+            summary = W.QLabel(json.dumps(m, indent=2))
+            summary.setTextInteractionFlags(C.Qt.TextInteractionFlag.TextSelectableByMouse)
+            layout.addWidget(summary)
+            dialog.resize(780,520)
+            dialog.exec()
         except (SimulationError, OSError, ValueError, RuntimeError) as e:
             self.notify(e)
 
@@ -1117,6 +1244,14 @@ class Studio(W.QMainWindow):
             ):
                 table.setItem(i, j, W.QTableWidgetItem(str(value if value is not None else "—")))
         lay.addWidget(table)
+        points = [(row["value"], row.get("metrics", {}).get("period", {}).get("value")) for row in result["rows"] if row["status"] == "COMPLETED"]
+        points = [(x,y) for x,y in points if y is not None]
+        if points:
+            graph = pg.PlotWidget()
+            graph.setLabel("bottom", result["parameter"])
+            graph.setLabel("left", "Estimated period")
+            graph.plot([x for x,y in points], [y for x,y in points], pen=None, symbol="o")
+            lay.addWidget(graph)
         lay.addWidget(W.QLabel(str(result.get("path", ""))))
         dialog.resize(720, 350)
         dialog.exec()
