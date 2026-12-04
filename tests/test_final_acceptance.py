@@ -27,9 +27,7 @@ def test_persisted_partial_exports(tmp_path, kind):
     scene = example(kind)
     run = simulate(scene, cancel_token=token, on_progress=lambda *args: token.cancel())
     assert run.status == "CANCELLED" and len(run.time) >= 2
-    fields = {
-        "time", "position", "velocity", "energy", "momentum", "external_work", "dissipation"
-    }
+    fields = {"time", "position", "velocity", "energy", "momentum", "external_work", "dissipation"}
     rigid = kind == "collision"
     if rigid:
         fields.update(("angle", "omega", "penetration", "constraint_error"))
@@ -65,8 +63,14 @@ def test_persisted_partial_exports(tmp_path, kind):
             with path.open(newline="", encoding="utf-8") as stream:
                 reader = csv.DictReader(stream)
                 assert reader.fieldnames == [
-                    "time_s", "body_id", "x_m", "y_m", "vx_m_s", "vy_m_s",
-                    "theta_rad", "omega_rad_s",
+                    "time_s",
+                    "body_id",
+                    "x_m",
+                    "y_m",
+                    "vx_m_s",
+                    "vy_m_s",
+                    "theta_rad",
+                    "omega_rad_s",
                 ]
                 rows = list(reader)
             assert len(rows) == len(run.time) * len(run.config.body_ids)
@@ -132,13 +136,23 @@ def test_installed_commands_outside_checkout(tmp_path):
     assert cmd("compare", root, root, "--out", comparison)["position_rms"] == 0
     assert comparison.is_file()
     scalar = cmd(
-        "sweep", scene_path, "--parameter", "forces.s1.k",
-        "--values", "1,4,9", "--out", tmp_path / "scalar",
+        "sweep",
+        scene_path,
+        "--parameter",
+        "forces.s1.k",
+        "--values",
+        "1,4,9",
+        "--out",
+        tmp_path / "scalar",
     )
     assert len(scalar["runs"]) == 3
     grid = cmd(
-        "sweep-grid", scene_path, "--grid", '{"forces.s1.k":[1,4]}',
-        "--out", tmp_path / "grid",
+        "sweep-grid",
+        scene_path,
+        "--grid",
+        '{"forces.s1.k":[1,4]}',
+        "--out",
+        tmp_path / "grid",
     )
     assert len(grid["runs"]) == 2
     for fmt in ("svg", "png", "csv", "npz", "json", "jsonl", "mp4", "bundle"):
@@ -150,9 +164,10 @@ def test_installed_commands_outside_checkout(tmp_path):
         assert dest.is_file()
     bundle = tmp_path / "separate.aetherbundle"
     cmd("bundle", root, "--out", bundle)
-    assert cmd("import", bundle, "--out", tmp_path / "import")["state_digest"] == result[
-        "state_digest"
-    ]
+    assert (
+        cmd("import", bundle, "--out", tmp_path / "import")["state_digest"]
+        == result["state_digest"]
+    )
     j = Journal(compile_project(scene), tmp_path / "journal")
     fields = ("time", "position", "velocity", "energy", "momentum", "external_work", "dissipation")
     j.sample({k: getattr(run, k)[0] for k in fields})
