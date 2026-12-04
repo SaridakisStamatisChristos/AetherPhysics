@@ -1,5 +1,5 @@
-from .capabilities import Capabilities
 from .analysis import compare_runs, convergence, observable
+from .capabilities import Capabilities
 from .contracts import Project, SimulationError, ValidationReport, load_project, validate
 from .core import CancelToken, RunConfig, RunControl, RunRecord
 from .experiments import sweep, sweep_grid
@@ -26,10 +26,10 @@ __all__ = [
     "load_project",
     "load_run",
     "observable",
+    "recover_journal",
     "simulate",
     "state_digest",
     "sweep",
     "sweep_grid",
-    "recover_journal",
     "validate",
 ]

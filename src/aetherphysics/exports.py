@@ -283,7 +283,12 @@ def bundle(run, path, overwrite=False):
 
 
 def validate_exchange(exchange, run, manifest):
-    if not isinstance(exchange, dict) or exchange.get("format") != "aether.exchange" or type(exchange.get("version")) is not int or exchange.get("version") != 1:
+    if (
+        not isinstance(exchange, dict)
+        or exchange.get("format") != "aether.exchange"
+        or type(exchange.get("version")) is not int
+        or exchange.get("version") != 1
+    ):
         raise SimulationError("INVALID_SCHEMA", "unsupported exchange format/version")
     if exchange.get("run_id") != run.run_id:
         raise SimulationError("INVALID_SCHEMA", "exchange run identity mismatch")

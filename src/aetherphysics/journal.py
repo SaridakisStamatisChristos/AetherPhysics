@@ -1,4 +1,5 @@
 """Durable sampled-state journal, independent of the final portable NPZ."""
+
 from __future__ import annotations
 
 import hashlib
@@ -38,8 +39,8 @@ class Journal:
         self.path.mkdir()
         project = Project.model_validate_json(config.project_bytes)
         self.fields = FIELDS + RIGID_FIELDS if project.backend == "rigid2d" else FIELDS
-        planned = config.max_samples * 8 * (
-            12 * len(config.body_ids) + len(project.constraints) + 10
+        planned = (
+            config.max_samples * 8 * (12 * len(config.body_ids) + len(project.constraints) + 10)
         )
         if shutil.disk_usage(self.root).free < 2 * planned + 16 * 1024**2:
             self.path.rmdir()
@@ -108,9 +109,7 @@ class Journal:
             self.event_bytes = stream.tell()
         self.event_cursor += len(self.events)
         self.events = ()
-        self.chunks.append(
-            {"name": name, "size": dest.stat().st_size, "sha256": file_hash(dest)}
-        )
+        self.chunks.append({"name": name, "size": dest.stat().st_size, "sha256": file_hash(dest)})
         self.checkpoint()
         self.pending.clear()
 
@@ -128,6 +127,7 @@ def recover_journal(path, output_dir):
     try:
         if root.is_symlink() or not root.is_dir():
             raise ValueError("invalid journal directory")
+
         def safe(name):
             item = root / name
             if item.is_symlink() or not item.is_file():
@@ -157,7 +157,11 @@ def recover_journal(path, output_dir):
                 raise ValueError("invalid chunk sequence")
             file = safe(name)
             total += file.stat().st_size
-            if total > MAX_BYTES or file.stat().st_size != item["size"] or file_hash(file) != item["sha256"]:
+            if (
+                total > MAX_BYTES
+                or file.stat().st_size != item["size"]
+                or file_hash(file) != item["sha256"]
+            ):
                 raise ValueError("journal chunk hash/size mismatch")
             with zipfile.ZipFile(file) as archive:
                 if sorted(archive.namelist()) != sorted(k + ".npy" for k in fields):
@@ -169,7 +173,12 @@ def recover_journal(path, output_dir):
                         if np.lib.format.read_magic(stream) != (1, 0):
                             raise ValueError("invalid chunk header")
                         shape, order, dtype = np.lib.format.read_array_header_1_0(stream)
-                        if order or dtype != np.dtype("<f8") or math.prod(shape) * 8 != archive.getinfo(k + ".npy").file_size - stream.tell():
+                        if (
+                            order
+                            or dtype != np.dtype("<f8")
+                            or math.prod(shape) * 8
+                            != archive.getinfo(k + ".npy").file_size - stream.tell()
+                        ):
                             raise ValueError("invalid chunk array")
             with np.load(file, allow_pickle=False) as data:
                 for k in fields:
@@ -182,7 +191,17 @@ def recover_journal(path, output_dir):
         if not 1 <= count <= cfg.max_samples:
             raise ValueError("invalid recovered sample count")
         for k, a in values.items():
-            shape = (count, n, 2) if k in ("position", "velocity") else (count, 2) if k == "momentum" else (count, n) if k in ("angle", "omega") else (count, len(project.constraints)) if k == "constraint_error" else (count,)
+            shape = (
+                (count, n, 2)
+                if k in ("position", "velocity")
+                else (count, 2)
+                if k == "momentum"
+                else (count, n)
+                if k in ("angle", "omega")
+                else (count, len(project.constraints))
+                if k == "constraint_error"
+                else (count,)
+            )
             if a.shape != shape or not np.isfinite(a).all():
                 raise ValueError("invalid recovered array")
         if values["time"][0] != 0 or np.any(np.diff(values["time"]) <= 0):
@@ -195,7 +214,14 @@ def recover_journal(path, output_dir):
         if len(raw_events) != size or hashlib.sha256(raw_events).hexdigest() != meta["event_hash"]:
             raise ValueError("truncated event journal")
         events = tuple(canonical(strict_loads(line)) for line in raw_events.splitlines())
-        run = RunRecord(cfg, "FAILED", **values, reason="interrupted process; recovered checkpoint", events=events, run_id=meta["run_id"])
+        run = RunRecord(
+            cfg,
+            "FAILED",
+            **values,
+            reason="interrupted process; recovered checkpoint",
+            events=events,
+            run_id=meta["run_id"],
+        )
         seal(run, output_dir)
         return run
     except (OSError, ValueError, TypeError, KeyError, zipfile.BadZipFile) as exc:

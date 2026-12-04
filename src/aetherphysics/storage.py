@@ -92,7 +92,10 @@ def seal(run, output_dir):
                 "platform": platform.platform(),
                 "machine": platform.machine(),
                 "processor": platform.processor(),
-                "threads": {k: os.environ.get(k) for k in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS")},
+                "threads": {
+                    k: os.environ.get(k)
+                    for k in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS")
+                },
                 "numpy": version("numpy"),
                 "scipy": version("scipy"),
                 "pymunk": version("pymunk") if run.angle is not None else None,

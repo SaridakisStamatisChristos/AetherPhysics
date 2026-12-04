@@ -8,16 +8,15 @@ import sys
 from importlib.metadata import version
 from pathlib import Path
 
-from .capabilities import Capabilities
-
 from .analysis import compare_runs
+from .capabilities import Capabilities
 from .contracts import Project, SimulationError, canonical, load_project, strict_loads
 from .experiments import sweep, sweep_grid
 from .exports import FORMATS, bundle, export, import_bundle, output_file
+from .journal import recover_journal
 from .lab_catalogue import catalogue, example
 from .sdk import analyze, simulate
 from .storage import load_run, state_digest
-from .journal import recover_journal
 
 
 def doctor():
@@ -70,7 +69,17 @@ def main(argv=None):
     ):
         p = sub.add_parser(cmd)
         p.add_argument("--json", action="store_true")
-        if cmd in ("validate", "run", "analyze", "export", "bundle", "import", "sweep", "sweep-grid", "recover"):
+        if cmd in (
+            "validate",
+            "run",
+            "analyze",
+            "export",
+            "bundle",
+            "import",
+            "sweep",
+            "sweep-grid",
+            "recover",
+        ):
             p.add_argument("path")
         if cmd == "gui":
             p.add_argument("path", nargs="?")
@@ -155,7 +164,13 @@ def main(argv=None):
             if a.out:
                 write_json(a.out, result, a.overwrite)
         elif a.command == "sweep-grid":
-            result = sweep_grid(load_project(a.path), strict_loads(a.grid), a.out, seed_policy=a.seed_policy, rank=a.rank)
+            result = sweep_grid(
+                load_project(a.path),
+                strict_loads(a.grid),
+                a.out,
+                seed_policy=a.seed_policy,
+                rank=a.rank,
+            )
         elif a.command == "sweep":
             result = sweep(
                 load_project(a.path), a.parameter, [float(v) for v in a.values.split(",")], a.out

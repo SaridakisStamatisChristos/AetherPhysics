@@ -24,13 +24,13 @@ from . import (
     simulate,
     sweep,
 )
-from .contracts import SimulationError, canonical
-from .core import compile_project
-from .lab_catalogue import catalogue, example
-from .mechanics import evaluate
-from .journal import atomic_bytes
 from .analysis import observable
 from .contact_analysis import impulse_history
+from .contracts import SimulationError, canonical
+from .core import compile_project
+from .journal import atomic_bytes
+from .lab_catalogue import catalogue, example
+from .mechanics import evaluate
 from .scene_render import (
     COLORS,
     PALETTES,
@@ -50,7 +50,7 @@ def grid_ticks(lo, hi, step):
     last = math.floor(hi / step)
     if last - first > 200:
         return []
-    return [i*step for i in range(first, last+1)]
+    return [i * step for i in range(first, last + 1)]
 
 
 def lab_icon(project):
@@ -61,23 +61,35 @@ def lab_icon(project):
     paint.setRenderHint(G.QPainter.RenderHint.Antialiasing)
     cfg = compile_project(project)
     q = cfg.initial[0]
-    angles = None if project.backend == "point" else [b.angle for b in sorted(project.bodies,key=lambda x:x.id)]
+    angles = (
+        None
+        if project.backend == "point"
+        else [b.angle for b in sorted(project.bodies, key=lambda x: x.id)]
+    )
     center, span = bounds(project, q, angles, None)
-    camera = Camera(float(center[0]), float(center[1]), min(84/max(span[0],.1),52/max(span[1],.1)),96,64)
+    camera = Camera(
+        float(center[0]),
+        float(center[1]),
+        min(84 / max(span[0], 0.1), 52 / max(span[1], 0.1)),
+        96,
+        64,
+    )
+
     def pt(v):
         return C.QPointF(*camera.project(*v))
-    for item in primitives(project,q,angles):
-        color = G.QColor(item.get("color","#91a8bd"))
-        paint.setPen(G.QPen(color,1.5))
+
+    for item in primitives(project, q, angles):
+        color = G.QColor(item.get("color", "#91a8bd"))
+        paint.setPen(G.QPen(color, 1.5))
         paint.setBrush(color)
         kind = item["kind"]
-        if kind in ("point","circle"):
-            radius = max(3,item.get("radius",.02)*camera.scale)
-            paint.drawEllipse(pt(item["center"]),radius,radius)
+        if kind in ("point", "circle"):
+            radius = max(3, item.get("radius", 0.02) * camera.scale)
+            paint.drawEllipse(pt(item["center"]), radius, radius)
         elif kind == "polygon":
             paint.drawPolygon(G.QPolygonF([pt(x) for x in item["vertices"]]))
-        elif kind in ("spring","joint","segment"):
-            paint.drawLine(pt(item["a"]),pt(item["b"]))
+        elif kind in ("spring", "joint", "segment"):
+            paint.drawLine(pt(item["a"]), pt(item["b"]))
     paint.end()
     return G.QIcon(pix)
 
@@ -280,9 +292,9 @@ class Canvas(W.QWidget):
             com = np.sum(self.q * self.config.mass[:, None], axis=0) / np.sum(self.config.mass)
             center = pt(com)
             pen(palette["text"], 1.5)
-            p.drawLine(C.QPointF(center.x()-7, center.y()), C.QPointF(center.x()+7, center.y()))
-            p.drawLine(C.QPointF(center.x(), center.y()-7), C.QPointF(center.x(), center.y()+7))
-            p.drawText(C.QPointF(center.x()+9, center.y()+15), "COM")
+            p.drawLine(C.QPointF(center.x() - 7, center.y()), C.QPointF(center.x() + 7, center.y()))
+            p.drawLine(C.QPointF(center.x(), center.y() - 7), C.QPointF(center.x(), center.y() + 7))
+            p.drawText(C.QPointF(center.x() + 9, center.y() + 15), "COM")
         for contact in self.contacts:
             payload = contact["payload"]
             normal = np.asarray(payload["normal_a_to_b"])
@@ -293,10 +305,10 @@ class Canvas(W.QWidget):
                 pen("#edb76b", 2)
                 p.setBrush(C.Qt.BrushStyle.NoBrush)
                 p.drawEllipse(center, 4, 4)
-                arrow(origin, normal * 24/self.scale, "#edb76b")
+                arrow(origin, normal * 24 / self.scale, "#edb76b")
                 jt = payload["tangent_impulse_on_a"]
                 if abs(jt) > 1e-12:
-                    arrow(origin, tangent * np.sign(jt) * 18/self.scale, "#df8be9")
+                    arrow(origin, tangent * np.sign(jt) * 18 / self.scale, "#df8be9")
         vmax = float(np.max(np.linalg.norm(self.v, axis=1)))
         vscale = 65 / (max(1.0, vmax) * self.scale)
         for q, v in zip(self.q, self.v):
@@ -490,7 +502,9 @@ class Studio(W.QMainWindow):
         ll.addWidget(self.gallery)
         ll.addWidget(self.lab_text)
         ll.addWidget(self.metrics)
-        help_text = W.QLabel("Choose a lab → edit the inspector → F5 Run → inspect the timeline → Ctrl+E Export. Drag empty canvas to pan; wheel to zoom.")
+        help_text = W.QLabel(
+            "Choose a lab → edit the inspector → F5 Run → inspect the timeline → Ctrl+E Export. Drag empty canvas to pan; wheel to zoom."
+        )
         help_text.setWordWrap(True)
         ll.addWidget(help_text)
         self.dock("Guided laboratory", lab, C.Qt.DockWidgetArea.RightDockWidgetArea)
@@ -894,7 +908,9 @@ class Studio(W.QMainWindow):
         control = CancelToken() if scene.solver.method in ("RK45", "DOP853") else RunControl()
 
         def task(cb):
-            result = simulate(scene, output_dir=self.workspace, on_progress=cb, cancel_token=control)
+            result = simulate(
+                scene, output_dir=self.workspace, on_progress=cb, cancel_token=control
+            )
             return result, self.workspace / result.run_id
 
         self.launch(task, self.accept_run, control)
@@ -972,9 +988,15 @@ class Studio(W.QMainWindow):
         if self.project.project_id == "spring" and len(self.project.bodies) == 1:
             body = self.project.bodies[0]
             springs = [f for f in self.project.forces if f.type == "spring_anchor"]
-            if len(springs) == 1 and springs[0].k > 0 and springs[0].rest_length == 0 and springs[0].damping == 0 and len(self.project.forces) == 1:
-                expected = 2*math.pi*math.sqrt(body.mass/springs[0].k)
-                self.metrics.setText(self.metrics.text()+f"\nPredicted period: {expected:.6g}")
+            if (
+                len(springs) == 1
+                and springs[0].k > 0
+                and springs[0].rest_length == 0
+                and springs[0].damping == 0
+                and len(self.project.forces) == 1
+            ):
+                expected = 2 * math.pi * math.sqrt(body.mass / springs[0].k)
+                self.metrics.setText(self.metrics.text() + f"\nPredicted period: {expected:.6g}")
         self.draw_plot()
         self.seek(0, fit=True)
         self.controls()
@@ -1018,8 +1040,19 @@ class Studio(W.QMainWindow):
         elif name == "Velocity x":
             y = r.velocity[:, i, 0]
             yl = "vx (m/s)"
-        elif name in ("Position y", "Velocity y", "Force x", "Force y", "Acceleration x", "Acceleration y", "Angle", "Angular velocity"):
-            quantity = {"Angle": "angle", "Angular velocity": "omega"}.get(name, name.lower().replace(" ", "."))
+        elif name in (
+            "Position y",
+            "Velocity y",
+            "Force x",
+            "Force y",
+            "Acceleration x",
+            "Acceleration y",
+            "Angle",
+            "Angular velocity",
+        ):
+            quantity = {"Angle": "angle", "Angular velocity": "omega"}.get(
+                name, name.lower().replace(" ", ".")
+            )
             try:
                 y, units = observable(r, r.config.body_ids[i], quantity)
                 yl = f"{name} ({units})"
@@ -1146,7 +1179,15 @@ class Studio(W.QMainWindow):
         self.slider.blockSignals(True)
         self.slider.setValue(i)
         self.slider.blockSignals(False)
-        self.canvas.update_state(self.project, q, v, a, t=t, trails=r.position[: i + 1], contacts=self.contact_index.get(i, [])[:100])
+        self.canvas.update_state(
+            self.project,
+            q,
+            v,
+            a,
+            t=t,
+            trails=r.position[: i + 1],
+            contacts=self.contact_index.get(i, [])[:100],
+        )
         self.timeline.setText(
             f"Replay · {t:.4f} s / {r.time[-1]:.4f} s"
             + (" · causal sample" if a is not None else "")
@@ -1173,7 +1214,24 @@ class Studio(W.QMainWindow):
         token = CancelToken()
         options = {"cancel_token": token} if fmt == "mp4" else {}
         if fmt in ("svg", "png"):
-            view, ok = W.QInputDialog.getItem(self, "Scientific view", "Export view", ["scene", "energy", "phase", "position", "velocity", "momentum", "contact", "constraints", "plate"], 0, False)
+            view, ok = W.QInputDialog.getItem(
+                self,
+                "Scientific view",
+                "Export view",
+                [
+                    "scene",
+                    "energy",
+                    "phase",
+                    "position",
+                    "velocity",
+                    "momentum",
+                    "contact",
+                    "constraints",
+                    "plate",
+                ],
+                0,
+                False,
+            )
             if not ok:
                 return
             options["view"] = view
@@ -1195,13 +1253,13 @@ class Studio(W.QMainWindow):
             graph.addLegend()
             graph.setLabel("bottom", "Time")
             graph.setLabel("left", "Position x", units=m["units"])
-            graph.plot(a.time, a.position[:,0,0], pen=pg.mkPen("#58dce5",width=2), name="Run A")
-            graph.plot(b.time, b.position[:,0,0], pen=pg.mkPen("#ffba63",width=2), name="Run B")
+            graph.plot(a.time, a.position[:, 0, 0], pen=pg.mkPen("#58dce5", width=2), name="Run A")
+            graph.plot(b.time, b.position[:, 0, 0], pen=pg.mkPen("#ffba63", width=2), name="Run B")
             layout.addWidget(graph)
             summary = W.QLabel(json.dumps(m, indent=2))
             summary.setTextInteractionFlags(C.Qt.TextInteractionFlag.TextSelectableByMouse)
             layout.addWidget(summary)
-            dialog.resize(780,520)
+            dialog.resize(780, 520)
             dialog.exec()
         except (SimulationError, OSError, ValueError, RuntimeError) as e:
             self.notify(e)
@@ -1244,13 +1302,17 @@ class Studio(W.QMainWindow):
             ):
                 table.setItem(i, j, W.QTableWidgetItem(str(value if value is not None else "—")))
         lay.addWidget(table)
-        points = [(row["value"], row.get("metrics", {}).get("period", {}).get("value")) for row in result["rows"] if row["status"] == "COMPLETED"]
-        points = [(x,y) for x,y in points if y is not None]
+        points = [
+            (row["value"], row.get("metrics", {}).get("period", {}).get("value"))
+            for row in result["rows"]
+            if row["status"] == "COMPLETED"
+        ]
+        points = [(x, y) for x, y in points if y is not None]
         if points:
             graph = pg.PlotWidget()
             graph.setLabel("bottom", result["parameter"])
             graph.setLabel("left", "Estimated period")
-            graph.plot([x for x,y in points], [y for x,y in points], pen=None, symbol="o")
+            graph.plot([x for x, y in points], [y for x, y in points], pen=None, symbol="o")
             lay.addWidget(graph)
         lay.addWidget(W.QLabel(str(result.get("path", ""))))
         dialog.resize(720, 350)

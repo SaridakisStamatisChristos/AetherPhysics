@@ -288,7 +288,9 @@ def render_image(
         _, q, _, _ = replay_state(run, t)
         for body_id, xy in zip(run.config.body_ids, q, strict=True):
             x, y = axes[0].transData.transform(xy)
-            landmarks.append({"body_id":body_id,"world":xy.tolist(),"pixel":[float(x), float(height-y)]})
+            landmarks.append(
+                {"body_id": body_id, "world": xy.tolist(), "pixel": [float(x), float(height - y)]}
+            )
     fig.clear()
     return {
         "landmarks": landmarks,

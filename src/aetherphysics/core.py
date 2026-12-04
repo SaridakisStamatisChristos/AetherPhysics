@@ -181,7 +181,17 @@ def run_point(config, on_progress=None, cancel_token=None, sample_sink=None):
         work.append(cumulative_work)
         loss.append(cumulative_loss)
         if sample_sink is not None:
-            sample_sink({"time": t, "position": y[0], "velocity": y[1], "energy": energy, "momentum": momentum, "external_work": cumulative_work, "dissipation": cumulative_loss})
+            sample_sink(
+                {
+                    "time": t,
+                    "position": y[0],
+                    "velocity": y[1],
+                    "energy": energy,
+                    "momentum": momentum,
+                    "external_work": cumulative_work,
+                    "dissipation": cumulative_loss,
+                }
+            )
 
     with np.errstate(over="raise", invalid="raise", divide="raise"):
         try:

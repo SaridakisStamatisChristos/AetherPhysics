@@ -18,7 +18,13 @@ def run_adaptive(config, on_progress=None, cancel_token=None, sample_sink=None):
     y = np.concatenate((config.initial.reshape(-1), [0.0, 0.0]))
     times, samples = [], []
     energies = []
-    component_atol = np.concatenate((np.full(2*n, s.position_atol or s.atol), np.full(2*n, s.velocity_atol or s.atol), np.full(2, s.work_atol or s.atol)))
+    component_atol = np.concatenate(
+        (
+            np.full(2 * n, s.position_atol or s.atol),
+            np.full(2 * n, s.velocity_atol or s.atol),
+            np.full(2, s.work_atol or s.atol),
+        )
+    )
     events = []
     floor = project.world.floor
     t = 0.0
@@ -41,7 +47,18 @@ def run_adaptive(config, on_progress=None, cancel_token=None, sample_sink=None):
         q, v = z[:-2].reshape(2, n, 2)
         _, u, _, _ = diag(t, z)
         if sample_sink is not None:
-            sample_sink({"time": t, "position": q, "velocity": v, "energy": float(0.5 * np.sum(m[:, None] * v**2) + u), "momentum": np.sum(m[:, None] * v, axis=0), "external_work": z[-2], "dissipation": z[-1]}, events)
+            sample_sink(
+                {
+                    "time": t,
+                    "position": q,
+                    "velocity": v,
+                    "energy": float(0.5 * np.sum(m[:, None] * v**2) + u),
+                    "momentum": np.sum(m[:, None] * v, axis=0),
+                    "external_work": z[-2],
+                    "dissipation": z[-1],
+                },
+                events,
+            )
         energies.append(float(0.5 * np.sum(m[:, None] * v**2) + u))
         times.append(float(t))
         samples.append(z.copy())

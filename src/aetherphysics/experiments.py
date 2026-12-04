@@ -123,7 +123,10 @@ def sweep_grid(scene, grid, output_dir=None, cancel_token=None, seed_policy="fix
         count *= len(axis_values)
         if not 1 <= count <= 256:
             raise SimulationError("RESOURCE_LIMIT", "Cartesian grid exceeds 256 members")
-        if any(isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(v) for v in axis_values):
+        if any(
+            isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(v)
+            for v in axis_values
+        ):
             raise SimulationError("INVALID_SCHEMA", "grid values must be finite scalar numbers")
         values.append(axis_values)
     if seed_policy not in ("fixed", "increment"):
@@ -153,7 +156,12 @@ def sweep_grid(scene, grid, output_dir=None, cancel_token=None, seed_policy="fix
                 p = Project.model_validate(data)
             row["seed"] = p.solver.seed
             run = simulate(p, output_dir=root, cancel_token=cancel_token)
-            row.update(status=run.status, reason=run.reason, digest=state_digest(run), metrics=analyze(run, ["energy", "period"]))
+            row.update(
+                status=run.status,
+                reason=run.reason,
+                digest=state_digest(run),
+                metrics=analyze(run, ["energy", "period"]),
+            )
             if root is not None:
                 paths.append({"index": i, "path": run.run_id})
             if run.status == "CANCELLED":
@@ -170,11 +178,23 @@ def sweep_grid(scene, grid, output_dir=None, cancel_token=None, seed_policy="fix
         for row in rows:
             if row["status"] != "COMPLETED":
                 continue
-            metric = row["metrics"]["period"].get("value") if rank == "period" else row["metrics"]["energy"]["final"]
+            metric = (
+                row["metrics"]["period"].get("value")
+                if rank == "period"
+                else row["metrics"]["energy"]["final"]
+            )
             if metric is not None:
                 ranking.append({"index": row["index"], "value": metric})
         ranking.sort(key=lambda x: (x["value"], x["index"]))
-    semantic = {"axes": axes, "grid": values, "seed_policy": seed_policy, "status": status, "rows": rows, "rank": rank, "ranking": ranking}
+    semantic = {
+        "axes": axes,
+        "grid": values,
+        "seed_policy": seed_policy,
+        "status": status,
+        "rows": rows,
+        "rank": rank,
+        "ranking": ranking,
+    }
     result = {**semantic, "digest": hashlib.sha256(canonical(semantic)).hexdigest(), "runs": paths}
     if root is not None:
         tmp = root / "summary.tmp"

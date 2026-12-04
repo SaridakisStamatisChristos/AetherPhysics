@@ -60,7 +60,9 @@ def compare_runs(a, b):
         "end_s": float(hi),
         "samples": len(t),
         "position_rms": float(np.sqrt(np.mean(error**2))),
-        "alignment": "causal saved state" if a.angle is not None else "linear position interpolation",
+        "alignment": "causal saved state"
+        if a.angle is not None
+        else "linear position interpolation",
         "position_max_abs": float(np.max(np.abs(error))),
         "units": "m" if pa.units == "SI" else "1",
     }

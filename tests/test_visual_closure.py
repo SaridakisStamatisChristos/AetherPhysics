@@ -6,7 +6,7 @@ from aetherphysics.lab_catalogue import example
 
 
 def test_grid_coordinates():
-    assert grid_ticks(-.9,1.1,.5) == [-.5,0.,.5,1.]
+    assert grid_ticks(-0.9, 1.1, 0.5) == [-0.5, 0.0, 0.5, 1.0]
 
 
 def test_icons_and_contact_overlay():
