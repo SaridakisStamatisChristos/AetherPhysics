@@ -1,4 +1,5 @@
 """Installed command-line interface for the offline scientific workflow."""
+
 import argparse
 import importlib
 import json
@@ -6,13 +7,13 @@ import shutil
 import sys
 from importlib.metadata import version
 
+from .analysis import compare_runs
 from .contracts import Project, SimulationError, canonical, load_project
+from .experiments import sweep
+from .exports import FORMATS, bundle, export, import_bundle, output_file
+from .lab_catalogue import catalogue, example
 from .sdk import analyze, simulate
 from .storage import load_run, seal, state_digest
-from .analysis import compare_runs
-from .experiments import sweep
-from .exports import FORMATS, export, bundle, import_bundle, output_file
-from .lab_catalogue import catalogue, example
 
 
 def doctor():
@@ -28,9 +29,12 @@ def doctor():
             diagnostics[key] = str(exc)
     return {
         "python": sys.version.split()[0],
-        "numpy": version("numpy"), "scipy": version("scipy"),
-        "optional": optional, "diagnostics": diagnostics,
-        "ffmpeg": shutil.which("ffmpeg"), "ffprobe": shutil.which("ffprobe"),
+        "numpy": version("numpy"),
+        "scipy": version("scipy"),
+        "optional": optional,
+        "diagnostics": diagnostics,
+        "ffmpeg": shutil.which("ffmpeg"),
+        "ffprobe": shutil.which("ffprobe"),
         "supported_runtime": ["point fixed step", "point adaptive RK45/DOP853"]
         + (["rigid2d"] if optional["pymunk"] else []),
     }
@@ -44,8 +48,19 @@ def write_json(path, value, overwrite=False):
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="aetherphysics")
     sub = parser.add_subparsers(dest="command", required=True)
-    for cmd in ("doctor", "validate", "run", "analyze", "schema", "gui",
-                "compare", "sweep", "export", "bundle", "import"):
+    for cmd in (
+        "doctor",
+        "validate",
+        "run",
+        "analyze",
+        "schema",
+        "gui",
+        "compare",
+        "sweep",
+        "export",
+        "bundle",
+        "import",
+    ):
         p = sub.add_parser(cmd)
         p.add_argument("--json", action="store_true")
         if cmd in ("validate", "run", "analyze", "export", "bundle", "import", "sweep"):
@@ -111,8 +126,12 @@ def main(argv=None):
         elif a.command == "run":
             run = simulate(load_project(a.path))
             path = seal(run, a.out)
-            result = {"status": run.status, "path": str(path),
-                      "state_digest": state_digest(run), "reason": run.reason}
+            result = {
+                "status": run.status,
+                "path": str(path),
+                "state_digest": state_digest(run),
+                "reason": run.reason,
+            }
             print(json.dumps(result, allow_nan=False))
             return {"COMPLETED": 0, "FAILED": 4, "CANCELLED": 130}[run.status]
         elif a.command == "analyze":
@@ -122,17 +141,23 @@ def main(argv=None):
             if a.out:
                 write_json(a.out, result, a.overwrite)
         elif a.command == "sweep":
-            result = sweep(load_project(a.path), a.parameter,
-                           [float(v) for v in a.values.split(",")], a.out)
+            result = sweep(
+                load_project(a.path), a.parameter, [float(v) for v in a.values.split(",")], a.out
+            )
         elif a.command == "bundle":
             result = bundle(load_run(a.path), a.out, a.overwrite)
         elif a.command == "import":
             run = import_bundle(a.path, a.out)
-            result = {"run_id": run.run_id, "status": run.status,
-                      "state_digest": state_digest(run)}
+            result = {"run_id": run.run_id, "status": run.status, "state_digest": state_digest(run)}
         else:
             options = {}
-            keys = ("width", "height", "theme", "fps", "start", "end", "speed", "ffmpeg", "ffprobe") if a.format == "mp4" else ("width", "height", "theme") if a.format in ("svg", "png") else ()
+            keys = (
+                ("width", "height", "theme", "fps", "start", "end", "speed", "ffmpeg", "ffprobe")
+                if a.format == "mp4"
+                else ("width", "height", "theme")
+                if a.format in ("svg", "png")
+                else ()
+            )
             for key in keys:
                 if getattr(a, key) is not None:
                     options[key] = getattr(a, key)
@@ -143,9 +168,15 @@ def main(argv=None):
         return 0
     except SimulationError as e:
         print(json.dumps({"code": e.code, "message": str(e)}), file=sys.stderr)
-        return {"INVALID_SCHEMA": 2, "UNSUPPORTED_MODEL": 3, "DEPENDENCY_UNAVAILABLE": 3,
-                "RESOURCE_LIMIT": 4, "NUMERIC_FAILURE": 4, "SINGULARITY": 4,
-                "IO_ERROR": 5}.get(e.code, 4)
+        return {
+            "INVALID_SCHEMA": 2,
+            "UNSUPPORTED_MODEL": 3,
+            "DEPENDENCY_UNAVAILABLE": 3,
+            "RESOURCE_LIMIT": 4,
+            "NUMERIC_FAILURE": 4,
+            "SINGULARITY": 4,
+            "IO_ERROR": 5,
+        }.get(e.code, 4)
     except ValueError as e:
         print(json.dumps({"code": "INVALID_SCHEMA", "message": str(e)}), file=sys.stderr)
         return 2

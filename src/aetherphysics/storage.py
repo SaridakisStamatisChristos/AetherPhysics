@@ -1,35 +1,34 @@
 """Atomic small-run persistence; no pickle and no untrusted archive extraction."""
+
 from __future__ import annotations
 
 import hashlib
-import json
 import os
 import platform
 import shutil
 import tempfile
-import uuid
+import zipfile
 from importlib.metadata import version
 from pathlib import Path
-import zipfile
 
 import numpy as np
 
 from .contracts import Project, SimulationError, canonical, strict_loads
 from .core import RunRecord, compile_project, immutable
 
-FIELDS = ("time","position","velocity","energy","momentum","external_work","dissipation")
-RIGID_FIELDS = ("angle","omega","penetration","constraint_error")
-MAX_BYTES = 2*1024**3
+FIELDS = ("time", "position", "velocity", "energy", "momentum", "external_work", "dissipation")
+RIGID_FIELDS = ("angle", "omega", "penetration", "constraint_error")
+MAX_BYTES = 2 * 1024**3
 
 
 def run_fields(run):
-    return FIELDS+RIGID_FIELDS if run.angle is not None else FIELDS
+    return FIELDS + RIGID_FIELDS if run.angle is not None else FIELDS
 
 
 def file_hash(path):
     h = hashlib.sha256()
     with Path(path).open("rb") as f:
-        for chunk in iter(lambda:f.read(1024**2),b""):
+        for chunk in iter(lambda: f.read(1024**2), b""):
             h.update(chunk)
     return h.hexdigest()
 
@@ -37,122 +36,177 @@ def file_hash(path):
 def state_digest(run):
     h = hashlib.sha256(run.config.project_bytes)
     for key in run_fields(run):
-        h.update(getattr(run,key).tobytes())
-    h.update(canonical({"status":run.status,"reason":run.reason}))
+        h.update(getattr(run, key).tobytes())
+    h.update(canonical({"status": run.status, "reason": run.reason}))
     for event in run.events:
-        h.update(event+b"\n")
+        h.update(event + b"\n")
     return h.hexdigest()
 
 
 def seal(run, output_dir):
     root = Path(output_dir)
-    root.mkdir(parents=True,exist_ok=True)
+    root.mkdir(parents=True, exist_ok=True)
     fields = run_fields(run)
-    planned = sum(getattr(run,x).nbytes for x in fields)
-    if shutil.disk_usage(root).free < planned+16*1024**2:
-        raise SimulationError("RESOURCE_LIMIT","insufficient disk reserve")
+    planned = sum(getattr(run, x).nbytes for x in fields)
+    if shutil.disk_usage(root).free < planned + 16 * 1024**2:
+        raise SimulationError("RESOURCE_LIMIT", "insufficient disk reserve")
     uid = run.run_id
-    if not isinstance(uid,str) or len(uid)!=32 or any(c not in '0123456789abcdef' for c in uid):
-        raise SimulationError('INVALID_SCHEMA','invalid run ID')
-    if (root/uid).exists():
-        raise SimulationError('IO_ERROR','run already exists')
-    stage = Path(tempfile.mkdtemp(prefix=".staging-",dir=root))
+    if not isinstance(uid, str) or len(uid) != 32 or any(c not in "0123456789abcdef" for c in uid):
+        raise SimulationError("INVALID_SCHEMA", "invalid run ID")
+    if (root / uid).exists():
+        raise SimulationError("IO_ERROR", "run already exists")
+    stage = Path(tempfile.mkdtemp(prefix=".staging-", dir=root))
     try:
-        (stage/"project.json").write_bytes(run.config.project_bytes)
-        np.savez(stage/"trajectory.npz",**{k:getattr(run,k) for k in fields})
-        (stage/"events.jsonl").write_bytes(b"".join(x+b"\n" for x in run.events))
-        (stage/"diagnostics.json").write_bytes(canonical({"reason":run.reason}))
-        (stage/"metrics.json").write_bytes(canonical({"energy_initial":float(run.energy[0]),
-                                                       "energy_final":float(run.energy[-1])}))
-        files = {f.name:{"sha256":file_hash(f),"size":f.stat().st_size}
-                 for f in stage.iterdir()}
-        manifest = {"schema_version":1,"run_id":uid,"status":run.status,
-                    "body_ids":list(run.config.body_ids),"state_digest":state_digest(run),
-                    "scene_hash":hashlib.sha256(run.config.project_bytes).hexdigest(),
-                    "start_s":float(run.time[0]),"end_s":float(run.time[-1]),
-                    "reason":run.reason,"files":files,
-                    "source_revision":os.environ.get("GITHUB_SHA"),"configuration_hash":hashlib.sha256(run.config.project_bytes).hexdigest(),
-                    "solver":Project.model_validate_json(run.config.project_bytes).solver.model_dump(mode="json"),
-                    "unit_system":Project.model_validate_json(run.config.project_bytes).units,
-                    "environment":{"python":platform.python_version(),"platform":platform.platform(),
-                                   "numpy":version("numpy"),"scipy":version("scipy"),
-                                   "pymunk":version("pymunk") if run.angle is not None else None},
-                    "unsupported_fields":["dissipation"] if run.angle is not None else [],
-                    "arrays":{k:{"shape":list(getattr(run,k).shape),"dtype":"<f8"} for k in fields}}
-        (stage/"manifest.json").write_bytes(canonical(manifest))
-        dest = root/uid
-        os.rename(stage,dest)
+        (stage / "project.json").write_bytes(run.config.project_bytes)
+        np.savez(stage / "trajectory.npz", **{k: getattr(run, k) for k in fields})
+        (stage / "events.jsonl").write_bytes(b"".join(x + b"\n" for x in run.events))
+        (stage / "diagnostics.json").write_bytes(canonical({"reason": run.reason}))
+        (stage / "metrics.json").write_bytes(
+            canonical(
+                {"energy_initial": float(run.energy[0]), "energy_final": float(run.energy[-1])}
+            )
+        )
+        files = {
+            f.name: {"sha256": file_hash(f), "size": f.stat().st_size} for f in stage.iterdir()
+        }
+        manifest = {
+            "schema_version": 1,
+            "run_id": uid,
+            "status": run.status,
+            "body_ids": list(run.config.body_ids),
+            "state_digest": state_digest(run),
+            "scene_hash": hashlib.sha256(run.config.project_bytes).hexdigest(),
+            "start_s": float(run.time[0]),
+            "end_s": float(run.time[-1]),
+            "reason": run.reason,
+            "files": files,
+            "source_revision": os.environ.get("GITHUB_SHA"),
+            "configuration_hash": hashlib.sha256(run.config.project_bytes).hexdigest(),
+            "solver": Project.model_validate_json(run.config.project_bytes).solver.model_dump(
+                mode="json"
+            ),
+            "unit_system": Project.model_validate_json(run.config.project_bytes).units,
+            "environment": {
+                "python": platform.python_version(),
+                "platform": platform.platform(),
+                "numpy": version("numpy"),
+                "scipy": version("scipy"),
+                "pymunk": version("pymunk") if run.angle is not None else None,
+            },
+            "unsupported_fields": ["dissipation"] if run.angle is not None else [],
+            "arrays": {k: {"shape": list(getattr(run, k).shape), "dtype": "<f8"} for k in fields},
+        }
+        (stage / "manifest.json").write_bytes(canonical(manifest))
+        dest = root / uid
+        os.rename(stage, dest)
         return dest
     except BaseException:
-        shutil.rmtree(stage,ignore_errors=True)
+        shutil.rmtree(stage, ignore_errors=True)
         raise
 
 
 def load_run(path):
     root = Path(path)
     try:
+
         def safe(name):
-            p = root/name
+            p = root / name
             if p.is_symlink() or not p.is_file():
                 raise ValueError(f"unsafe or missing file: {name}")
             return p
+
         mf = safe("manifest.json")
         if mf.stat().st_size > 1024**2:
             raise ValueError("manifest too large")
         m = strict_loads(mf.read_bytes())
-        if m["schema_version"] != 1 or m["status"] not in ("COMPLETED","FAILED","CANCELLED"):
+        if m["schema_version"] != 1 or m["status"] not in ("COMPLETED", "FAILED", "CANCELLED"):
             raise ValueError("unknown run version/status")
-        expected = {"project.json","trajectory.npz","events.jsonl","diagnostics.json","metrics.json"}
+        expected = {
+            "project.json",
+            "trajectory.npz",
+            "events.jsonl",
+            "diagnostics.json",
+            "metrics.json",
+        }
         if set(m["files"]) != expected:
             raise ValueError("unexpected files")
         for name, info in m["files"].items():
             f = safe(name)
-            if f.stat().st_size != info["size"] or f.stat().st_size > MAX_BYTES or file_hash(f) != info["sha256"]:
+            if (
+                f.stat().st_size != info["size"]
+                or f.stat().st_size > MAX_BYTES
+                or file_hash(f) != info["sha256"]
+            ):
                 raise ValueError(f"artifact verification failed: {name}")
         project = Project.model_validate(strict_loads(safe("project.json").read_bytes()))
         cfg = compile_project(project)
-        fields = FIELDS+RIGID_FIELDS if project.backend=="rigid2d" else FIELDS
-        if list(cfg.body_ids) != m["body_ids"] or hashlib.sha256(cfg.project_bytes).hexdigest()!=m["scene_hash"]:
+        fields = FIELDS + RIGID_FIELDS if project.backend == "rigid2d" else FIELDS
+        if (
+            list(cfg.body_ids) != m["body_ids"]
+            or hashlib.sha256(cfg.project_bytes).hexdigest() != m["scene_hash"]
+        ):
             raise ValueError("project/run identity mismatch")
         with zipfile.ZipFile(safe("trajectory.npz")) as z:
             names = [x.filename for x in z.infolist()]
-            if sorted(names)!=sorted(k+".npy" for k in fields):
+            if sorted(names) != sorted(k + ".npy" for k in fields):
                 raise ValueError("unexpected NPZ members")
             if sum(x.file_size for x in z.infolist()) > MAX_BYTES:
                 raise ValueError("NPZ expansion limit exceeded")
             for key in fields:
-                with z.open(key+".npy") as f:
+                with z.open(key + ".npy") as f:
                     ver = np.lib.format.read_magic(f)
-                    if ver != (1,0):
+                    if ver != (1, 0):
                         raise ValueError("unsupported NPY version")
                     shape, order, dtype = np.lib.format.read_array_header_1_0(f)
-                    if dtype != np.dtype("<f8") or order or list(shape)!=m["arrays"][key]["shape"]:
+                    if (
+                        dtype != np.dtype("<f8")
+                        or order
+                        or list(shape) != m["arrays"][key]["shape"]
+                    ):
                         raise ValueError("invalid array header")
                     import math
-                    if math.prod(shape)*8 > MAX_BYTES or math.prod(shape)*8 != z.getinfo(key+".npy").file_size-f.tell():
+
+                    if (
+                        math.prod(shape) * 8 > MAX_BYTES
+                        or math.prod(shape) * 8 != z.getinfo(key + ".npy").file_size - f.tell()
+                    ):
                         raise ValueError("invalid declared array size")
-        with np.load(safe("trajectory.npz"),allow_pickle=False) as data:
-            arrays = {k:immutable(data[k]) for k in fields}
-        n,t = len(cfg.body_ids),len(arrays["time"])
-        if not 1<=t<=cfg.max_samples or arrays["time"].shape!=(t,):
+        with np.load(safe("trajectory.npz"), allow_pickle=False) as data:
+            arrays = {k: immutable(data[k]) for k in fields}
+        n, t = len(cfg.body_ids), len(arrays["time"])
+        if not 1 <= t <= cfg.max_samples or arrays["time"].shape != (t,):
             raise ValueError("invalid sample count")
         for key in fields:
-            shape = ((t,n,2) if key in ("position","velocity") else (t,2) if key=="momentum"
-                     else (t,n) if key in ("angle","omega") else (t,len(project.constraints))
-                     if key=="constraint_error" else (t,))
-            if arrays[key].shape!=shape or not np.isfinite(arrays[key]).all():
+            shape = (
+                (t, n, 2)
+                if key in ("position", "velocity")
+                else (t, 2)
+                if key == "momentum"
+                else (t, n)
+                if key in ("angle", "omega")
+                else (t, len(project.constraints))
+                if key == "constraint_error"
+                else (t,)
+            )
+            if arrays[key].shape != shape or not np.isfinite(arrays[key]).all():
                 raise ValueError("invalid trajectory")
-        if arrays["time"][0]!=0 or np.any(np.diff(arrays["time"])<=0):
+        if arrays["time"][0] != 0 or np.any(np.diff(arrays["time"]) <= 0):
             raise ValueError("invalid time grid")
-        if safe("events.jsonl").stat().st_size>128*1024**2:
+        if safe("events.jsonl").stat().st_size > 128 * 1024**2:
             raise ValueError("event stream exceeds budget")
-        events=tuple(canonical(strict_loads(line)) for line in safe("events.jsonl").read_bytes().splitlines())
-        uid=m["run_id"]
-        if not isinstance(uid,str) or len(uid)!=32 or any(c not in "0123456789abcdef" for c in uid):
+        events = tuple(
+            canonical(strict_loads(line)) for line in safe("events.jsonl").read_bytes().splitlines()
+        )
+        uid = m["run_id"]
+        if (
+            not isinstance(uid, str)
+            or len(uid) != 32
+            or any(c not in "0123456789abcdef" for c in uid)
+        ):
             raise ValueError("invalid run ID")
-        run = RunRecord(cfg,m["status"],**arrays,reason=m["reason"],events=events,run_id=uid)
-        if state_digest(run)!=m["state_digest"]:
+        run = RunRecord(cfg, m["status"], **arrays, reason=m["reason"], events=events, run_id=uid)
+        if state_digest(run) != m["state_digest"]:
             raise ValueError("semantic state digest mismatch")
         return run
-    except (OSError,ValueError,TypeError,KeyError,AttributeError,zipfile.BadZipFile) as e:
-        raise SimulationError("IO_ERROR",str(e)) from e
+    except (OSError, ValueError, TypeError, KeyError, AttributeError, zipfile.BadZipFile) as e:
+        raise SimulationError("IO_ERROR", str(e)) from e

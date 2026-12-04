@@ -1,4 +1,5 @@
 """Authoritative SI project models. No engine or GUI dependencies."""
+
 from __future__ import annotations
 
 import hashlib
@@ -28,7 +29,7 @@ class Model(BaseModel):
 
 class World(Model):
     dimension: Literal[2] = 2
-    gravity: Vec = Field(default_factory=lambda: [0., -9.80665])
+    gravity: Vec = Field(default_factory=lambda: [0.0, -9.80665])
     floor: Real | None = None
 
 
@@ -65,17 +66,17 @@ class Polygon(Model):
     @model_validator(mode="after")
     def convex(self):
         v = self.vertices
-        scale = max(abs(a-b) for x in v for y in v for a,b in zip(x,y))
+        scale = max(abs(a - b) for x in v for y in v for a, b in zip(x, y))
         if not scale:
             raise ValueError("degenerate polygon")
         # Every non-edge vertex must lie strictly left of each directed edge.
         for i, a in enumerate(v):
-            b = v[(i+1) % len(v)]
-            dx, dy = (b[0]-a[0])/scale, (b[1]-a[1])/scale
+            b = v[(i + 1) % len(v)]
+            dx, dy = (b[0] - a[0]) / scale, (b[1] - a[1]) / scale
             for j, c in enumerate(v):
-                if j in (i, (i+1) % len(v)):
+                if j in (i, (i + 1) % len(v)):
                     continue
-                cross = dx*(c[1]-a[1])/scale-dy*(c[0]-a[0])/scale
+                cross = dx * (c[1] - a[1]) / scale - dy * (c[0] - a[0]) / scale
                 if cross <= 1e-12:
                     raise ValueError("polygon must be strictly convex CCW")
         return self
@@ -85,7 +86,7 @@ Geometry = Annotated[Circle | Segment | Polygon, Field(discriminator="type")]
 
 
 class Material(Model):
-    restitution: Unit = 0.
+    restitution: Unit = 0.0
     friction: Nonnegative = 0.5
 
 
@@ -136,7 +137,7 @@ class AnchorSpring(ForceBase):
     anchor: Vec
     k: Nonnegative
     rest_length: Nonnegative
-    damping: Nonnegative = 0.
+    damping: Nonnegative = 0.0
 
 
 class PairSpring(ForceBase):
@@ -145,7 +146,7 @@ class PairSpring(ForceBase):
     other: ID
     k: Nonnegative
     rest_length: Nonnegative
-    damping: Nonnegative = 0.
+    damping: Nonnegative = 0.0
 
 
 class Sine(ForceBase):
@@ -153,18 +154,19 @@ class Sine(ForceBase):
     body: ID
     amplitude: Vec
     omega: Nonnegative
-    phase: Real = 0.
+    phase: Real = 0.0
 
 
 class Gravity(ForceBase):
     type: Literal["mutual_gravity"]
     G: Positive = 6.67430e-11
-    softening: Nonnegative = 0.
-    min_separation: Nonnegative = 0.
+    softening: Nonnegative = 0.0
+    min_separation: Nonnegative = 0.0
 
 
-Force = Annotated[Constant | Drag | AnchorSpring | PairSpring | Sine | Gravity,
-                  Field(discriminator="type")]
+Force = Annotated[
+    Constant | Drag | AnchorSpring | PairSpring | Sine | Gravity, Field(discriminator="type")
+]
 
 
 class Joint(Model):
@@ -186,8 +188,12 @@ class Joint(Model):
             if self.distance is None or self.minimum is not None or self.maximum is not None:
                 raise ValueError("pin requires only distance")
         elif self.type == "slide":
-            if (self.minimum is None or self.maximum is None or
-                    self.minimum > self.maximum or self.distance is not None):
+            if (
+                self.minimum is None
+                or self.maximum is None
+                or self.minimum > self.maximum
+                or self.distance is not None
+            ):
                 raise ValueError("slide requires ordered limits")
         elif any(x is not None for x in (self.distance, self.minimum, self.maximum)):
             raise ValueError("pivot does not take distance limits")
@@ -197,8 +203,16 @@ class Joint(Model):
 class Probe(Model):
     id: ID
     body: ID
-    quantity: Literal["position.x", "position.y", "velocity.x", "velocity.y",
-                      "force.x", "force.y", "acceleration.x", "acceleration.y"]
+    quantity: Literal[
+        "position.x",
+        "position.y",
+        "velocity.x",
+        "velocity.y",
+        "force.x",
+        "force.y",
+        "acceleration.x",
+        "acceleration.y",
+    ]
 
 
 class Solver(Model):
@@ -206,7 +220,7 @@ class Solver(Model):
     dt: Annotated[Real, Field(ge=1e-12, le=1e6)]
     steps: Annotated[int, Field(ge=1, le=10_000_000)]
     sample_stride: Annotated[int, Field(ge=1, le=10_000_000)] = 1
-    seed: Annotated[int, Field(ge=0, le=2**64-1)] = 0
+    seed: Annotated[int, Field(ge=0, le=2**64 - 1)] = 0
     atol: Positive = 1e-10
     rtol: Positive = 1e-10
     iterations: Annotated[int, Field(ge=1, le=500)] = 20
@@ -227,8 +241,10 @@ class Project(Model):
     units: Literal["SI", "dimensionless"] = "SI"
     world: World = Field(default_factory=World)
     backend: Literal["point", "rigid2d"] = "point"
-    bodies: Annotated[list[Annotated[Point | Rigid, Field(discriminator="kind")]],
-                      Field(min_length=1, max_length=2000)]
+    bodies: Annotated[
+        list[Annotated[Point | Rigid, Field(discriminator="kind")]],
+        Field(min_length=1, max_length=2000),
+    ]
     forces: Annotated[list[Force], Field(max_length=10000)] = Field(default_factory=list)
     constraints: Annotated[list[Joint], Field(max_length=10000)] = Field(default_factory=list)
     probes: Annotated[list[Probe], Field(max_length=10000)] = Field(default_factory=list)
@@ -238,7 +254,7 @@ class Project(Model):
     @model_validator(mode="after")
     def semantic(self):
         ids = [x.id for x in self.bodies]
-        all_ids = ids + [x.id for x in self.forces+self.constraints+self.probes]
+        all_ids = ids + [x.id for x in self.forces + self.constraints + self.probes]
         if len(set(all_ids)) != len(all_ids):
             raise ValueError("duplicate IDs")
         if self.backend == "point":
@@ -266,10 +282,11 @@ class Project(Model):
                 raise ValueError("offset force requires rigid body")
             if self.backend == "rigid2d" and not isinstance(f, Constant):
                 raise ValueError("rigid backend currently supports only constant forces")
-            if self.solver.method == "verlet" and (isinstance(f, Drag) or
-                    getattr(f, "damping", 0) > 0):
+            if self.solver.method == "verlet" and (
+                isinstance(f, Drag) or getattr(f, "damping", 0) > 0
+            ):
                 raise ValueError("velocity-dependent force incompatible with Verlet")
-        for x in self.constraints+self.probes:
+        for x in self.constraints + self.probes:
             if x.body not in ids or (getattr(x, "other", None) is not None and x.other not in ids):
                 raise ValueError("unresolved joint/probe reference")
         return self
@@ -283,8 +300,9 @@ class ValidationReport(Model):
 def canonical(value) -> bytes:
     if isinstance(value, BaseModel):
         value = value.model_dump(mode="json", exclude_none=True)
-    return json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False,
-                      allow_nan=False).encode("utf-8")
+    return json.dumps(
+        value, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False
+    ).encode("utf-8")
 
 
 def digest(value) -> str:
@@ -311,8 +329,10 @@ def validate(value) -> ValidationReport:
         Project.model_validate(value.model_dump() if isinstance(value, Project) else value)
         return ValidationReport(valid=True, issues=[])
     except ValidationError as e:
-        issues = [{"path": list(x["loc"]), "message": x["msg"], "type": x["type"]}
-                  for x in e.errors(include_url=False)]
+        issues = [
+            {"path": list(x["loc"]), "message": x["msg"], "type": x["type"]}
+            for x in e.errors(include_url=False)
+        ]
         return ValidationReport(valid=False, issues=issues)
 
 
