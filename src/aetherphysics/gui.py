@@ -232,6 +232,7 @@ class Studio(W.QMainWindow):
         self.action("Compare",self.compare,"",self.replay_bar)
         self.action("Sweep",self.start_sweep,"",self.replay_bar)
         self.action("Load run",self.open_run,"",self.replay_bar)
+        self.action("Export",self.export_run,"",self.replay_bar)
         self.history_box=W.QComboBox();self.history_box.setAccessibleName("Run history")
         self.history_box.currentIndexChanged.connect(self.choose_history);self.replay_bar.addWidget(self.history_box)
         self.create_bar=self.addToolBar("Scene construction")
@@ -285,6 +286,7 @@ class Studio(W.QMainWindow):
         self.gallery.setEnabled(not running);self.inspect_host.setEnabled(not running)
         self.actions["Play replay"].setEnabled(not running and self.run is not None)
         self.actions["Compare"].setEnabled(not running and len(self.history)>1)
+        self.actions["Export"].setEnabled(not running and self.run is not None)
         self.actions["Reset"].setEnabled(not running)
         self.history_box.setEnabled(not running)
 
@@ -557,6 +559,24 @@ class Studio(W.QMainWindow):
         self.timeline.setText(f"Replay · {t:.4f} s / {r.time[-1]:.4f} s"+(" · causal sample" if a is not None else ""))
         if self.cursor is not None:self.cursor.setValue(t)
         if t>=r.time[-1]:self.stop_replay()
+
+    def export_run(self):
+        if self.run is None or self.thread is not None:
+            return
+        from .exports import export, FORMATS
+        fmt, ok = W.QInputDialog.getItem(self, "Export run", "Format", list(FORMATS), 0, False)
+        if not ok:
+            return
+        path, _ = W.QFileDialog.getSaveFileName(self, "Export artifact", "experiment."+fmt, "*."+fmt)
+        if not path:
+            return
+        run = self.run
+        token = CancelToken()
+        options = {"cancel_token": token} if fmt == "mp4" else {}
+        self.launch(lambda cb: export(run, fmt, path, **options), self.export_finished, token)
+    @C.Slot(object)
+    def export_finished(self, result):
+        self.notify("Export complete: "+result["format"])
 
     def compare(self):
         try:

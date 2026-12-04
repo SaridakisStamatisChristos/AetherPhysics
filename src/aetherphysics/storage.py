@@ -71,7 +71,7 @@ def seal(run, output_dir):
                     "scene_hash":hashlib.sha256(run.config.project_bytes).hexdigest(),
                     "start_s":float(run.time[0]),"end_s":float(run.time[-1]),
                     "reason":run.reason,"files":files,
-                    "configuration_hash":hashlib.sha256(run.config.project_bytes).hexdigest(),
+                    "source_revision":os.environ.get("GITHUB_SHA"),"configuration_hash":hashlib.sha256(run.config.project_bytes).hexdigest(),
                     "solver":Project.model_validate_json(run.config.project_bytes).solver.model_dump(mode="json"),
                     "unit_system":Project.model_validate_json(run.config.project_bytes).units,
                     "environment":{"python":platform.python_version(),"platform":platform.platform(),
