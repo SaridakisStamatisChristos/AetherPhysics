@@ -32,7 +32,7 @@ def compile_project(scene):
     except ValueError as e:
         raise SimulationError("INVALID_SCHEMA",str(e)) from e
     count = (project.solver.steps-1)//project.solver.sample_stride+2
-    if count > 10000 or count*len(project.bodies)*8*12 > 2*1024**3:
+    if count > 10000 or count*8*(len(project.bodies)*12+len(project.constraints)+10) > 2*1024**3:
         raise SimulationError("RESOURCE_LIMIT","increase sample stride; max 10000 samples / 2 GiB")
     if project.world.floor is not None and project.solver.method not in ("RK45","DOP853"):
         raise SimulationError("UNSUPPORTED_MODEL","floor crossing requires RK45 or DOP853")

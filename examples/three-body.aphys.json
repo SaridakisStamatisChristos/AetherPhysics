@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "project_id": "three-body",
+  "title": "Three-body finite-horizon dynamics",
+  "units": "dimensionless",
+  "world": {
+    "gravity": [
+      0,
+      0
+    ]
+  },
+  "bodies": [
+    {
+      "id": "a",
+      "kind": "point",
+      "mass": 1,
+      "position": [
+        -0.97000436,
+        0.24308753
+      ],
+      "velocity": [
+        0.466203685,
+        0.43236573
+      ]
+    },
+    {
+      "id": "b",
+      "kind": "point",
+      "mass": 1,
+      "position": [
+        0.97000436,
+        -0.24308753
+      ],
+      "velocity": [
+        0.466203685,
+        0.43236573
+      ]
+    },
+    {
+      "id": "c",
+      "kind": "point",
+      "mass": 1,
+      "position": [
+        0,
+        0
+      ],
+      "velocity": [
+        -0.93240737,
+        -0.86473146
+      ]
+    }
+  ],
+  "forces": [
+    {
+      "id": "g",
+      "type": "mutual_gravity",
+      "G": 1,
+      "min_separation": 0.01
+    }
+  ],
+  "solver": {
+    "method": "DOP853",
+    "dt": 0.02,
+    "steps": 320,
+    "sample_stride": 1
+  }
+}

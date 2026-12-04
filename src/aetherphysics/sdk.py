@@ -21,7 +21,7 @@ def simulate(scene, output_dir=None, on_progress=None, cancel_token=None):
 
 
 def analyze(run, metrics=None):
-    from .analysis import period
+    from .analysis import period, invariants, orbital_elements, summarize_observable
     project = Project.model_validate_json(run.config.project_bytes)
     unit = "J" if project.units == "SI" else "1"
     selected = metrics or ["energy","momentum","work"]
@@ -46,6 +46,24 @@ def analyze(run, metrics=None):
                            "external":float(run.external_work[-1]),
                            "dissipation":float(run.dissipation[-1]),
                            "residual":float(run.energy[-1]-run.energy[0]-run.external_work[-1]+run.dissipation[-1])}
+        elif key == "com":
+            c,_=invariants(run)
+            result[key]={"support":"supported","initial":c[0].tolist(),"final":c[-1].tolist(),"units":"m" if project.units=="SI" else "1"}
+        elif key == "angular_momentum":
+            _,a=invariants(run)
+            result[key]={"support":"supported","initial":float(a[0]),"final":float(a[-1]),"units":"kg m²/s" if project.units=="SI" else "1"}
+        elif key == "orbit":
+            try:
+                result[key]={"support":"supported",**orbital_elements(run)}
+            except SimulationError as e:
+                result[key]={"support":"unsupported","reason":str(e)}
+        elif key == "probes":
+            result[key]={}
+            for probe in project.probes:
+                try:
+                    result[key][probe.id]=summarize_observable(run,probe.body,probe.quantity)
+                except SimulationError as e:
+                    result[key][probe.id]={"support":"unsupported","reason":str(e)}
         elif key == "period":
             value = period(run.time,run.position[:,0,0])
             result[key] = {"support":"estimated" if value is not None else "unsupported","value":value,"units":"s" if project.units=="SI" else "1","scope":run.config.body_ids[0]+".position.x","algorithm":"midrange upward crossing, median period"}
