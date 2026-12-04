@@ -113,10 +113,13 @@ def compile_evaluator(project, index, mass):
     about axis, mass, anchor, or time step. Generic path retains ordered updates.
     """
     forces = project.forces
-    if not forces or not all(
-        isinstance(f, AnchorSpring) and f.rest_length == 0 and f.damping == 0
-        for f in forces
-    ) or len({f.body for f in forces}) != len(forces):
+    if (
+        not forces
+        or not all(
+            isinstance(f, AnchorSpring) and f.rest_length == 0 and f.damping == 0 for f in forces
+        )
+        or len({f.body for f in forces}) != len(forces)
+    ):
         return lambda q, v, t: evaluate(project, index, mass, q, v, t)
     k = np.zeros(len(mass))
     anchors = np.zeros((len(mass), 2))
@@ -129,7 +132,7 @@ def compile_evaluator(project, index, mass):
     def evaluate_springs(q, v, t):
         d = anchors - q
         force = gravity_force + k[:, None] * d
-        potential = -float(np.sum(gravity_force * q)) + .5 * float(np.sum(k[:,None] * d*d))
+        potential = -float(np.sum(gravity_force * q)) + 0.5 * float(np.sum(k[:, None] * d * d))
         if not np.isfinite(force).all() or not np.isfinite(potential):
             raise SimulationError("NUMERIC_FAILURE", "nonfinite independent spring state")
         return force, potential, 0.0, 0.0

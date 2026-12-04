@@ -1,4 +1,5 @@
 """Copy-only schema migration boundary. No future schema is guessed."""
+
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
@@ -41,7 +42,14 @@ def migrate_project(source, destination, target_version=1):
         with output_file(destination) as temp:
             temp.write_bytes(canonical(project))
         import hashlib
-        return {"source_version": 1, "target_version": 1, "source_sha256": hashlib.sha256(raw).hexdigest(),
-                "semantic_hash": digest(project), "destination": str(destination), "changed_source": False}
+
+        return {
+            "source_version": 1,
+            "target_version": 1,
+            "source_sha256": hashlib.sha256(raw).hexdigest(),
+            "semantic_hash": digest(project),
+            "destination": str(destination),
+            "changed_source": False,
+        }
     except (OSError, ValueError) as exc:
         raise SimulationError("INVALID_SCHEMA", str(exc)) from exc

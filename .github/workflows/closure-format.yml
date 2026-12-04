@@ -20,12 +20,12 @@ jobs:
       - run: python -m pip install --require-hashes -r requirements/linux-3.12-full.txt
       - name: Produce reviewed candidate formatting (not acceptance)
         run: |
-          ruff check --fix src tests requirements || true
-          ruff format src tests requirements
+          ruff check --fix src tests requirements scripts || true
+          ruff format src tests requirements scripts
           PYTHONPATH=src python - <<'PY'
           import json, subprocess
           from pathlib import Path
-          from aetherphysics import Project, Capabilities
+          from aetherphysics import Project
           for name in subprocess.check_output(["git","diff","--name-only"],text=True).splitlines():
               if name.endswith(".py"):
                   lines = Path(name).read_text(encoding="utf-8").splitlines(keepends=True)
@@ -33,6 +33,6 @@ jobs:
                       print("AETHER_FORMAT="+json.dumps({"path":name,"offset":i,"content":"".join(lines[i:i+30])}))
           print("AETHER_PROJECT_SCHEMA="+json.dumps(Project.model_json_schema(),separators=(",",":")))
           PY
-      - run: ruff check src tests requirements
-      - run: ruff format --check src tests requirements
+      - run: ruff check src tests requirements scripts
+      - run: ruff format --check src tests requirements scripts
       - run: mypy --python-version 3.12 src/aetherphysics

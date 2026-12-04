@@ -29,15 +29,16 @@ def main():
             target.parent.mkdir(parents=True,exist_ok=True)
             target.write_bytes(raw)
             licenses.append({"installed_path":str(entry),"sha256":digest,"artifact":str(target.relative_to(root))})
-        expression=dist.metadata.get("License-Expression")
-        declared=dist.metadata.get("License")
+        expression=str(dist.metadata.get("License-Expression") or "")
+        declared=str(dist.metadata.get("License") or "")
         classifiers=[s for s in dist.metadata.get_all("Classifier",[]) if s.startswith("License ::")]
         inventory.append({"name":name,"version":dist.version,"expression":expression,
                           "declared":declared,"classifiers":classifiers,"files":licenses,
                           "disposition":"owner license unassigned" if name.lower()=="aetherphysics" else "metadata and bundled text require review"})
     tag=f"{platform.system().lower()}-{sys.version_info.major}.{sys.version_info.minor}"
     locked=json.loads(Path("requirements",tag+"-full.json").read_text(encoding="utf-8"))
-    norm=lambda name:re.sub(r"[-_.]+","-",name).lower()
+    def norm(name):
+        return re.sub(r"[-_.]+","-",name).lower()
     installed={norm(row["name"]):row["version"] for row in inventory}
     for row in locked:
         assert installed.get(norm(row["name"]))==row["version"],row["name"]

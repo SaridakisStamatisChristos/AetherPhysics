@@ -60,7 +60,9 @@ def seal(run, output_dir):
         (stage / "project.json").write_bytes(run.config.project_bytes)
         np.savez(stage / "trajectory.npz", **{k: getattr(run, k) for k in fields})
         (stage / "events.jsonl").write_bytes(b"".join(x + b"\n" for x in run.events))
-        (stage / "diagnostics.json").write_bytes(canonical({"reason": run.reason, "solver": run.solver_diagnostics}))
+        (stage / "diagnostics.json").write_bytes(
+            canonical({"reason": run.reason, "solver": run.solver_diagnostics})
+        )
         (stage / "metrics.json").write_bytes(
             canonical(
                 {"energy_initial": float(run.energy[0]), "energy_final": float(run.energy[-1])}
@@ -212,7 +214,15 @@ def load_run(path):
         ):
             raise ValueError("invalid run ID")
         diagnostics = strict_loads(safe("diagnostics.json").read_bytes())
-        run = RunRecord(cfg, m["status"], **arrays, reason=m["reason"], events=events, run_id=uid, solver_diagnostics=diagnostics.get("solver", {}))
+        run = RunRecord(
+            cfg,
+            m["status"],
+            **arrays,
+            reason=m["reason"],
+            events=events,
+            run_id=uid,
+            solver_diagnostics=diagnostics.get("solver", {}),
+        )
         if state_digest(run) != m["state_digest"]:
             raise ValueError("semantic state digest mismatch")
         return run

@@ -47,7 +47,7 @@ def rigid_workload():
         "velocity":rng.uniform(-.2,.2,2).tolist()} for i in range(100)]
     p["world"]["gravity"] = [0.,-9.80665]
     floor = {"id":"floor","kind":"static","position":[0.,0.],"velocity":[0.,0.],
-        "angle":0.,"angular_velocity":0.,"geometry":{"type":"segment","a":[-30.,0.],"b":[30.,0.],"radius":.1},
+        "angle":0.,"angular_velocity":0.,"geometry":{"type":"segment","a":[-30.,0.],"b":[30.,0.],"radius":.2},
         "material":{"restitution":.1,"friction":.5}}
     p["bodies"].append(floor)
     for body in p["bodies"][:-1]:

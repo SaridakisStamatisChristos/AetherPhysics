@@ -49,7 +49,7 @@ def run_adaptive(config, on_progress=None, cancel_token=None, sample_sink=None):
             return
         q, v = z[:-2].reshape(2, n, 2)
         _, u, _, _ = diag(t, z)
-        energy = float(0.5 * np.sum(m[:,None] * v**2) + u)
+        energy = float(0.5 * np.sum(m[:, None] * v**2) + u)
         if not np.isfinite(energy):
             raise SimulationError("NUMERIC_FAILURE", "nonfinite adaptive energy")
         if sample_sink is not None:
@@ -167,5 +167,13 @@ def run_adaptive(config, on_progress=None, cancel_token=None, sample_sink=None):
         immutable(z[:, -1]),
         reason,
         tuple(events),
-        solver_diagnostics={"segments": segments, "rhs_evaluations": nfev, "accepted_steps": accepted_steps, "max_step": s.dt, "atol_position": s.position_atol or s.atol, "atol_velocity": s.velocity_atol or s.atol, "atol_work": s.work_atol or s.atol},
+        solver_diagnostics={
+            "segments": segments,
+            "rhs_evaluations": nfev,
+            "accepted_steps": accepted_steps,
+            "max_step": s.dt,
+            "atol_position": s.position_atol or s.atol,
+            "atol_velocity": s.velocity_atol or s.atol,
+            "atol_work": s.work_atol or s.atol,
+        },
     )

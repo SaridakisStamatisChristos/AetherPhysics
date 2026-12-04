@@ -34,7 +34,11 @@ def analyze(run, metrics=None):
     result = {}
     for key in selected:
         if key == "solver":
-            result[key] = {"support": "supported", "method": project.solver.method, **run.solver_diagnostics}
+            result[key] = {
+                "support": "supported",
+                "method": project.solver.method,
+                **run.solver_diagnostics,
+            }
         elif key == "energy":
             result[key] = {
                 "units": unit,
